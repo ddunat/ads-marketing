@@ -1,0 +1,62 @@
+{
+ "out_dir": "../renders/au-s1-looked-perfect",
+ "cards": [
+  {
+   "photo": "../img-ai/au-v1c1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "It looked perfect|at the open.",
+   "sub": "Here's what reports often find",
+   "pos": "bottom",
+   "size": 66
+  },
+  {
+   "photo": "../img-ai/au-v1c2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Fresh paint|over moisture",
+   "sub": "Stains can be painted out before a sale",
+   "pos": "bottom",
+   "size": 66
+  },
+  {
+   "photo": "../img-ai/au-v1c3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Damp under the floor.|Termites behind skirting.",
+   "sub": "Places you can't see in 15 minutes",
+   "pos": "top",
+   "size": 56
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "OUR GUARANTEE",
+   "headline": "Your report the same day we inspect, or your money back.",
+   "lines": [
+    "Building & timber pest inspection",
+    "BPC registered inspectors & trades"
+   ],
+   "sub": "",
+   "size": 54,
+   "hsize": 80,
+   "top": 190
+  },
+  {
+   "cta": true,
+   "headline": "See inspection times",
+   "lines": [
+    "Rated 4.9 from 529 Google reviews",
+    "Same-day report or your money back"
+   ],
+   "sub": "Tap below",
+   "hsize": 86
+  }
+ ]
+}

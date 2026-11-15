@@ -37,6 +37,15 @@
  },
  {
   "market": "au",
+  "path": "/looked-perfect",
+  "file": "au/looked-perfect.html",
+  "key": "lp-r6-looked-perfect",
+  "ad": "R6 looked perfect at the open (story)",
+  "service": "pre-purchase",
+  "hot": "Signed|Auction|offer this week"
+ },
+ {
+  "market": "au",
   "path": "/same-day",
   "file": "au/same-day.html",
   "key": "lp-p5-same-day",

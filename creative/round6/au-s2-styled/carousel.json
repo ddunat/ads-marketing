@@ -1,0 +1,62 @@
+{
+ "out_dir": "../renders/au-s2-styled",
+ "cards": [
+  {
+   "photo": "../img-ai/au-v2c1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Fresh paint. New carpet.|Styled for the open.",
+   "sub": "Great for the photos",
+   "pos": "top",
+   "size": 58
+  },
+  {
+   "photo": "../img-ai/au-v2c2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "What styling|can hide",
+   "sub": "Moisture · damp · cracks · termite damage",
+   "pos": "top",
+   "size": 66
+  },
+  {
+   "photo": "../img-ai/au-v2c3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "We look where|styling doesn't",
+   "sub": "Roof space · subfloor · wet areas",
+   "pos": "bottom",
+   "size": 66
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "OUR GUARANTEE",
+   "headline": "Your report the same day we inspect, or your money back.",
+   "lines": [
+    "Building & timber pest inspection",
+    "BPC registered inspectors & trades"
+   ],
+   "sub": "",
+   "size": 54,
+   "hsize": 80,
+   "top": 190
+  },
+  {
+   "cta": true,
+   "headline": "See inspection times",
+   "lines": [
+    "Rated 4.9 from 529 Google reviews",
+    "Same-day report or your money back"
+   ],
+   "sub": "Tap below",
+   "hsize": 86
+  }
+ ]
+}

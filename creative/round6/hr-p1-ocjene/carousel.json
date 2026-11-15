@@ -1,0 +1,60 @@
+{
+ "out_dir": "../renders/hr-p1-ocjene",
+ "cards": [
+  {
+   "photo": "../img-ai/hr-v1c1-thermal-real.jpg",
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "headline": "Sve Google ocjene:|5 zvjezdica",
+   "sub": "Termovizija pokaže vlagu prije razbijanja",
+   "pos": "top",
+   "size": 66
+  },
+  {
+   "photo": "../img-ai/hr-v1c2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Akustika čuje|gdje curi",
+   "sub": "Bez razbijanja pločica",
+   "pos": "top",
+   "size": 66
+  },
+  {
+   "photo": "../img-ai/hr-v1c3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Plin za praćenje|potvrdi mjesto",
+   "sub": "Otvaramo samo gdje je kvar",
+   "pos": "top",
+   "size": 66
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "JAMSTVO",
+   "headline": "Ne pronađemo izvor?|Detekciju ne plaćate.",
+   "lines": [
+    "Za aktivno curenje vode",
+    "Otvaramo samo gdje je kvar"
+   ],
+   "sub": "",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "Zatražite|besplatnu ponudu",
+   "lines": [
+    "Hitno curenje? Dolazimo isti dan.",
+    "25+ godina iskustva",
+    "Google ocjene: sve 5 zvjezdica"
+   ],
+   "sub": "Kratki obrazac"
+  }
+ ]
+}

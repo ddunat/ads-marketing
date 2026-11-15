@@ -53,7 +53,7 @@ Source: an Instagram reel David sent on 2026-11-05 ("Why your new ads keep losin
 
 | | Unaware | Problem aware | Solution aware | Product aware | Most aware |
 |---|---|---|---|---|---|
-| Safety (money/damage) | | B2 (water bill), H1 | **A2**, **F1** (no tile breaking) | | |
+| Safety (money/damage) | | B2 (water bill), H1 | **A2**, **F1** (no tile breaking) | **P1–P3 (R6, proof)** | |
 | Comfort (home back to normal) | **S1–S3 (R5, story)** | C2 (mould returns), D1 | **E1** (3 mistakes) | | E3, G1 (what happens after you tap) |
 | Approval (neighbours) | | **N1–N3 (R4, neighbour below)** | | | |
 | Family | | | | | |
@@ -73,7 +73,7 @@ These are new cells, not new versions. The weekly run takes them from the top.
    - "4.9 from 529 Google reviews. Here's what they keep saying."
    - Built from real review themes (same-day report, plain-English report), with no reviewer names.
    - David OK'd quoting real Google review snippets (2026-11-05). Quote word for word from the public review, first name or initial only, never a surname, address or job details.
-2. **Unaware × Family: story.**
+2. **Unaware × Family: story.** Built 15 Nov as AU S1–S3 + page /looked-perfect; NOT in Meta yet (waits for the AU lead-route decision; Jeremy: wakes next batch).
    - "The house looked perfect at the open. Here's what the report found."
    - A story ad about a typical hidden defect.
    - Facts must be generic and typical, never a customer's real job.
@@ -97,7 +97,7 @@ These are new cells, not new versions. The weekly run takes them from the top.
    - "Mrlja na stropu je bila mala. Prije 3 mjeseca." (The ceiling stain was small. 3 months ago.)
    - Story of a stain that grows; the moral is "find the source early".
    - Only generic facts; no claims about specific jobs.
-3. **Product aware × Safety: proof.**
+3. ~~**Product aware × Safety: proof.**~~ Built 15 Nov as HR P1–P3 (ad set 120254818026880195, paused). Jeremy: lead with "Sve Google ocjene: 5 zvjezdica", not the count.
    - "13 Google recenzija, sve 5 zvjezdica" (13 Google reviews, all 5 stars), plus our methods: thermal imaging, acoustic detection, tracer gas.
    - Real photos only (David's thermal shot).
 4. **Solution aware × Family: rising damp in the kids' room.**

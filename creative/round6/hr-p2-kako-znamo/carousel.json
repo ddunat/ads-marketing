@@ -1,0 +1,61 @@
+{
+ "out_dir": "../renders/hr-p2-kako-znamo",
+ "cards": [
+  {
+   "photo": "../img-ai/hr-v2c1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Kako znamo gdje curi|prije nego otvorimo pod?",
+   "sub": "Tri koraka, bez razbijanja",
+   "pos": "top",
+   "size": 58
+  },
+  {
+   "photo": "../img-ai/hr-v2c2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "1. Termovizija",
+   "sub": "Pokaže vlagu u zidu i podu",
+   "pos": "top",
+   "size": 66
+  },
+  {
+   "photo": "../img-ai/hr-v2c3.jpg",
+   "focus": [
+    0.62,
+    0.62
+   ],
+   "headline": "2. Akustika · 3. Plin",
+   "sub": "Potvrde točno mjesto curenja",
+   "pos": "bottom",
+   "size": 66,
+   "zoom": 1.6
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "JAMSTVO",
+   "headline": "Ne pronađemo izvor?|Detekciju ne plaćate.",
+   "lines": [
+    "Za aktivno curenje vode",
+    "Otvaramo samo gdje je kvar"
+   ],
+   "sub": "",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "Zatražite|besplatnu ponudu",
+   "lines": [
+    "Hitno curenje? Dolazimo isti dan.",
+    "25+ godina iskustva",
+    "Google ocjene: sve 5 zvjezdica"
+   ],
+   "sub": "Kratki obrazac"
+  }
+ ]
+}

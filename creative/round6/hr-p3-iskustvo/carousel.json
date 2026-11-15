@@ -1,0 +1,60 @@
+{
+ "out_dir": "../renders/hr-p3-iskustvo",
+ "cards": [
+  {
+   "photo": "../img-ai/hr-v3c1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "25+ godina iskustva|u detekciji curenja",
+   "sub": "Međunarodno iskustvo",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/hr-v3c2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Prava oprema",
+   "sub": "Termovizija · akustika · plin · CCTV",
+   "pos": "top",
+   "size": 66
+  },
+  {
+   "photo": "../img-ai/hr-v3c3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Otvaramo samo|gdje je kvar",
+   "sub": "Ne razbijamo cijelu kupaonicu",
+   "pos": "top",
+   "size": 66
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "JAMSTVO",
+   "headline": "Ne pronađemo izvor?|Detekciju ne plaćate.",
+   "lines": [
+    "Za aktivno curenje vode",
+    "Otvaramo samo gdje je kvar"
+   ],
+   "sub": "",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "Zatražite|besplatnu ponudu",
+   "lines": [
+    "Hitno curenje? Dolazimo isti dan.",
+    "25+ godina iskustva",
+    "Google ocjene: sve 5 zvjezdica"
+   ],
+   "sub": "Kratki obrazac"
+  }
+ ]
+}

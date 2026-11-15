@@ -90,7 +90,7 @@ async function handleLead(req, res) {
   const hot = lander.hot.test(clean(d.stage));
   const lead = {
     first_name, phone: mobile.replace(/^0/, M.phone_prefix).replace(/^(\d)/, '+$1'), email, market: mk,
-    property_type: clean(d.property_type), bedrooms: clean(d.bedrooms), stage: clean(d.stage), suburb: clean(d.suburb),
+    property_type: clean(d.property_type), bedrooms: clean(d.bedrooms), stage: clean(d.stage), suburb: clean(d.suburb), when: clean(d.when),
     lead_temp: hot ? 'hot' : 'warm', service: lander.service, landing_page: lander.key,
     tags: ['meta-lead', lander.key, lander.service, hot ? 'hot' : 'warm'].concat(hot ? [] : ['just-looking']),
     source: `Meta ad: ${lander.ad}`, page: clean(d.page), event_id: clean(d.event_id),
