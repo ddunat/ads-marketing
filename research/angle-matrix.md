@@ -100,7 +100,7 @@ These are new cells, not new versions. The weekly run takes them from the top.
 3. ~~**Product aware × Safety: proof.**~~ Built 15 Nov as HR P1–P3 (ad set 120254818026880195, paused). Jeremy: lead with "Sve Google ocjene: 5 zvjezdica", not the count.
    - "13 Google recenzija, sve 5 zvjezdica" (13 Google reviews, all 5 stars), plus our methods: thermal imaging, acoustic detection, tracer gas.
    - Real photos only (David's thermal shot).
-4. **Solution aware × Family: rising damp in the kids' room.**
+4. **Solution aware × Family: rising damp in the kids' room.** Built 22 Nov as HR K1–K3 (creative/round7); NOT in Meta yet: Jeremy MCP was down (setup_required), so unscored.
    - Comfort and home framing only, no health claims.
    - Same-day written report line, not the leak guarantee.
 5. **Most aware × Safety: just the offer.**

@@ -1,0 +1,60 @@
+{
+ "out_dir": "../renders/hr-k2-iza-kreveta",
+ "cards": [
+  {
+   "photo": "../img-ai/hr-r7-b2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Pomaknite krevet|u dječjoj sobi",
+   "sub": "Je li donji dio zida taman i ljušti se?",
+   "pos": "top",
+   "size": 58
+  },
+  {
+   "photo": "../img-ai/hr-r7-b3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Tamna linija uz pod",
+   "sub": "Tipičan znak kapilarne vlage",
+   "pos": "top",
+   "size": 64
+  },
+  {
+   "photo": "../img-ai/hr-r7-w3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Vidimo koliko je|visoko došla",
+   "sub": "Termovizijom, prije nego što išta otvorimo",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "PISANI IZVJEŠTAJ",
+   "headline": "Pisani izvještaj|isti dan",
+   "lines": [
+    "Koliko je visoko došla vlaga",
+    "Odakle dolazi i kako je riješiti"
+   ],
+   "sub": "",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "Zatražite|besplatnu ponudu",
+   "lines": [
+    "Rješavamo i sanaciju",
+    "25+ godina iskustva",
+    "Google ocjene: sve 5 zvjezdica"
+   ],
+   "sub": "Kratki obrazac"
+  }
+ ]
+}

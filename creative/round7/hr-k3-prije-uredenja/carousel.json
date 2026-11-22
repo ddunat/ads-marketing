@@ -1,0 +1,60 @@
+{
+ "out_dir": "../renders/hr-k3-prije-uredenja",
+ "cards": [
+  {
+   "photo": "../img-ai/hr-r7-r1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Uređujete sobu za dijete?|Prvo provjerite zid.",
+   "sub": "Nova boja na vlažnom zidu ne traje",
+   "pos": "top",
+   "size": 54
+  },
+  {
+   "photo": "../img-ai/hr-r7-r2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Mrlje i ljuštenje uz pod",
+   "sub": "Znak da vlaga dolazi iz zida",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/hr-r7-r3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Prvo izmjerimo,|onda uređujete",
+   "sub": "Termovizija i mjerač vlage",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "PISANI IZVJEŠTAJ",
+   "headline": "Pisani izvještaj|isti dan",
+   "lines": [
+    "Koliko je visoko došla vlaga",
+    "Odakle dolazi i kako je riješiti"
+   ],
+   "sub": "",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "Zatražite|besplatnu ponudu",
+   "lines": [
+    "Rješavamo i sanaciju",
+    "25+ godina iskustva",
+    "Google ocjene: sve 5 zvjezdica"
+   ],
+   "sub": "Kratki obrazac"
+  }
+ ]
+}

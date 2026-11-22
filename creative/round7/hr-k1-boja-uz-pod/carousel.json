@@ -1,0 +1,60 @@
+{
+ "out_dir": "../renders/hr-k1-boja-uz-pod",
+ "cards": [
+  {
+   "photo": "../img-ai/hr-r7-w1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Ljušti se boja uz pod|u dječjoj sobi?",
+   "sub": "To nije loša boja. To je vlaga iz zida.",
+   "pos": "top",
+   "size": 56
+  },
+  {
+   "photo": "../img-ai/hr-r7-w2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Boja to samo prekrije",
+   "sub": "Vlaga se vrati jer izvor nije riješen",
+   "pos": "top",
+   "size": 64
+  },
+  {
+   "photo": "../img-ai/hr-r7-b1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Prvo mjerimo",
+   "sub": "Termovizijom i mjeračem vlage utvrdimo odakle dolazi",
+   "pos": "top",
+   "size": 66
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "PISANI IZVJEŠTAJ",
+   "headline": "Pisani izvještaj|isti dan",
+   "lines": [
+    "Koliko je visoko došla vlaga",
+    "Odakle dolazi i kako je riješiti"
+   ],
+   "sub": "",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "Zatražite|besplatnu ponudu",
+   "lines": [
+    "Rješavamo i sanaciju",
+    "25+ godina iskustva",
+    "Google ocjene: sve 5 zvjezdica"
+   ],
+   "sub": "Kratki obrazac"
+  }
+ ]
+}
