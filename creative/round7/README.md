@@ -14,3 +14,9 @@ Images: Arcads nano-banana-2-1 (project a48d48ea), AI illustrations only (no fac
 
 ## AU — nothing new this week (deliberate)
 AU killed 2 this week (P4 $33.78/lead; P5 $62.02, 0 leads). Their replacement is the R6 story cell (S1–S3 + /looked-perfect), already built and on the AU desk, which can't go into Meta until David picks the AU lead route (new higher-intent form ID, or approve the landing-page versions). 8 AU cards already wait for review; building more AU creative on a blocked route would only add to that pile.
+
+## Weekly run 29 Nov 2026: no new build, nothing sent to Meta
+- **Jeremy:** `persona_info` now answers ("Jeremy AI"), but `send_message` with K1–K3 still returns `setup_required` ("Finish setting up in the app first"). The ≥ 8 gate still can't be met, so K1–K3 stay held. They are ready to go the moment Jeremy scores them.
+- **Kills this week (ISO 2026-48):** 0 AU, 0 HR. Nothing needs replacing.
+- **AU:** still blocked on the lead route (new higher-intent form ID, or approval of the landing-page versions). 8 AU cards are already waiting on the desk.
+- **Decision:** I'm not adding more unscored creative on top of a blocked gate. Next run: retry Jeremy first; if he scores K1–K3 ≥ 8, create them paused in a duplicated HR test ad set and write the desk cards.
