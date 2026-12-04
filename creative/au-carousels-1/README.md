@@ -33,3 +33,10 @@ David: every AU Instant Form lead was unusable. Jeremy: stop using the Instant F
   - P5 → /same-day (new page, Jeremy 8.5): ad set 120253185710630220
 - Payloads: `lp-switch-create.json`. Old Instant Form ads stay paused.
 - C-series waits for a construction-stage page (needs David: is $3,095 incl. or ex GST?).
+
+## 4 Dec 2026: call-ad versions (David: "don't use landing pages, make them call ads, Mon–Fri business hours")
+- Higher-intent forms found on the AU page (100943435016413): Pre-purchase `1146848588307085`, Construction stages `4351356345162854`. David chose **call-only ads** instead.
+- Campaign `120253742625300220` "AU Calls · Mon–Fri 8am–6pm (desk)", Leads objective, no campaign budget. Ad sets (QUALITY_CALL, Melb 50km, 25–65, day-parted Mon–Fri 8:00–18:00 advertiser time, $1,680 lifetime each, ends 2 Jan 2027): Pre-purchase `120253742627380220` (P2), Construction `120253742628980220` (C7–C10).
+- Ads (same cards; last line "📞 Call us now, Mon–Fri 8am–6pm 👇"; CALL_NOW → 0483 936 872): P2 `120253742636720220`, C7 `120253742645310220`, C8 `120253742646940220`, C9 `120253742648460220`, C10 `120253742650210220`. Jeremy 8.5 (conversation 1eda3400).
+- **All paused** (David: leave paused to check first). Desk cards `au-call-*` in review. On approval: turn on the call ad + ad set + campaign, and pause the matching old lead-form ad.
+- Jeremy's go-live checks: ad calls must log in GHL, someone answers 8am–6pm, missed-call text-back.
