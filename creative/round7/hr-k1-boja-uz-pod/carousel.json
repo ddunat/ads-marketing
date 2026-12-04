@@ -38,23 +38,23 @@
    "cta": true,
    "bg": "ink",
    "badge": "PISANI IZVJEŠTAJ",
-   "headline": "Pisani izvještaj|isti dan",
+   "headline": "Mjerenje bez rušenja",
    "lines": [
     "Koliko je visoko došla vlaga",
     "Odakle dolazi i kako je riješiti"
    ],
-   "sub": "",
+   "sub": "Termovizijom, prije nego što išta otvorimo",
    "size": 60
   },
   {
    "cta": true,
-   "headline": "Zatražite|besplatnu ponudu",
+   "headline": "13 Google ocjena,|sve 5 zvjezdica",
    "lines": [
     "Rješavamo i sanaciju",
-    "25+ godina iskustva",
-    "Google ocjene: sve 5 zvjezdica"
+    "Pisani izvještaj isti dan",
+    "Zatražite besplatnu ponudu"
    ],
-   "sub": "Kratki obrazac"
+   "sub": "25+ godina iskustva"
   }
  ]
 }

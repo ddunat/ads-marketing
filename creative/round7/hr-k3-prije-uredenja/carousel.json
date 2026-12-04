@@ -19,7 +19,7 @@
     0.5
    ],
    "headline": "Mrlje i ljuštenje uz pod",
-   "sub": "Znak da vlaga dolazi iz zida",
+   "sub": "Vlaga se vraća kroz svaki novi sloj boje",
    "pos": "top",
    "size": 60
   },
@@ -29,7 +29,7 @@
     0.5,
     0.5
    ],
-   "headline": "Prvo izmjerimo,|onda uređujete",
+   "headline": "Prvo mjerenje,|pa sanacija",
    "sub": "Termovizija i mjerač vlage",
    "pos": "top",
    "size": 60
@@ -38,23 +38,23 @@
    "cta": true,
    "bg": "ink",
    "badge": "PISANI IZVJEŠTAJ",
-   "headline": "Pisani izvještaj|isti dan",
+   "headline": "Izvještaj isti dan",
    "lines": [
     "Koliko je visoko došla vlaga",
     "Odakle dolazi i kako je riješiti"
    ],
-   "sub": "",
+   "sub": "Znate točno što je prije bilo koje odluke",
    "size": 60
   },
   {
    "cta": true,
-   "headline": "Zatražite|besplatnu ponudu",
+   "headline": "13 Google ocjena,|sve 5 zvjezdica",
    "lines": [
     "Rješavamo i sanaciju",
-    "25+ godina iskustva",
-    "Google ocjene: sve 5 zvjezdica"
+    "Pisani izvještaj isti dan",
+    "Zatražite besplatnu ponudu"
    ],
-   "sub": "Kratki obrazac"
+   "sub": "25+ godina iskustva"
   }
  ]
 }
