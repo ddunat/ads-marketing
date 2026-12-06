@@ -27,3 +27,11 @@ AU killed 2 this week (P4 $33.78/lead; P5 $62.02, 0 leads). Their replacement is
 - Card images went to Meta from Arcads signed URLs (Windsor's upload host is blocked from this session); Meta copies them at creation.
 - **Desk:** cards `hr-k1-boja-uz-pod`, `hr-k2-iza-kreveta`, `hr-k3-prije-uredenja`, status review. David is the native-language check. Approving turns on the ad and the R7 ad set.
 - Jeremy's follow-ups: real Google review screenshots on the proof card; a real photo of a dark line behind a bed for K2 card 1 when we have one; judge K3 on cost per lead and fatigue, not raw volume.
+
+## Weekly run 6 Dec 2026: batch already built this week, nothing new added
+- **Kills in 2026-49:** 0 AU, 0 HR. Nothing to replace.
+- **This week's batch was built on 4 Dec** (counts as this run):
+  - **HR:** new angle cell R7 (Solution aware × Family, kids'-room rising damp), 3 versions K1–K3, Jeremy 8.5 each, paused in ad set `120255160684580195`, on the HR desk.
+  - **AU:** David's 4 Dec instruction replaces the AU recipe: **call ads, no landing pages, Mon–Fri 8am–6pm**. The 5 winning carousels (P2, C7–C10) were rebuilt as call ads (Jeremy 8.5), paused in campaign `120253742625300220`, on the AU desk. The recipe's AU step (HeyGen video + own landing page) is on hold because it conflicts with that instruction.
+- **Decision:** no extra creative this week. 8 call/HR cards from 4 Dec are unreviewed; adding more before David reviews them would only pile up. Next week: if the call ads are approved and running, build new AU angles as call ads (static carousels or video, no landing page), and the next HR cell from the Angle Matrix.
+- Recipe needs updating: `make-ad` SKILL / PLAN.md still say every AU ad gets a landing page. Flagged to David.
