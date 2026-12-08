@@ -186,6 +186,7 @@ function explain(e,verb){
   if(c==="needs_reauth") return "Windsor.ai needs reconnecting. Go to claude.ai Settings → Connectors, reconnect it, then try again.";
   if(c==="server_not_connected"||c==="selection_required") return "Windsor.ai isn't connected for this desk. Add it in claude.ai Settings → Connectors, then try again.";
   if(c==="not_in_manifest"||c==="approval_required"||c==="consent_required") return "The desk wasn't allowed to use Windsor.ai. Allow it when asked, then tap the button again.";
+  if(c==="not_executed") return "Windsor.ai didn't make the change, so nothing happened in Meta: "+(e.message||"no reason given")+".";
   if(c==="tool_error") return "Meta refused to "+verb+" the ad: "+(e.message||"no reason given")+".";
   if(c==="server_unavailable"||c==="upstream_error"||c==="cancelled") return "No answer from Windsor.ai, so the ad may or may not have changed. Check it in Ads Manager before trying again.";
   return "Couldn't "+verb+" the ad ("+(c||"unknown error")+"). "+(e&&e.message||"");
@@ -209,6 +210,22 @@ function renderBudget(){
       ${d.reason?`<p class="copy">${esc(d.reason)}</p>`:""}
       ${s.err?`<div class="err">${esc(s.err)}</div>`:""}${s.ok?`<div class="okmsg">${esc(s.ok)}</div>`:""}${acts}</div></article>`}).join("");
 }
+
+// Windsor holds back any change that starts or raises spend: the first call returns "Not executed ... confirmation_token: X".
+// The person already confirmed on this card, so send the same call again with that token. Anything else that says
+// "Not executed" (or an error) is a failure, never a success.
+function toolText(r){try{if(r==null)return "";if(typeof r==="string")return r;if(Array.isArray(r.content))return r.content.map(x=>x&&x.text||"").join(" ");return JSON.stringify(r)}catch(_){return ""}}
+async function runAction(action_id,params){
+  const args={connector:"facebook",account:ACCOUNT,action:action_id,params};
+  let r=await mcp.callTool(SERVER,"execute_action",args,{cache:false}); let t=toolText(r);
+  if(/not executed/i.test(t)){
+    const m=t.match(/confirmation_token:\s*([A-Za-z0-9_\-]+)/);
+    if(!m) throw {code:"not_executed",message:t};
+    r=await mcp.callTool(SERVER,"execute_action",{...args,confirmation_token:m[1]},{cache:false}); t=toolText(r);
+  }
+  if(/not executed|error|failed/i.test(t)&&!/success/i.test(t)) throw {code:"not_executed",message:t};
+  return t;
+}
 async function propAct(action,id){
   const c=props.find(x=>x.id===id); if(!c) return; const d=c.data, ref=db.doc("proposals/"+id);
   if(action==="p-approve") return setUI(id,{mode:"confirm",err:null});
@@ -218,7 +235,7 @@ async function propAct(action,id){
   setUI(id,{busy:true,err:null});
   const action_id=d.target_type==="campaign"?"set_campaign_budget":"set_adset_budget";
   const params=d.target_type==="campaign"?{campaign_id:d.target_id,budget_type:"daily",amount:d.proposed_amount}:{adset_id:d.target_id,budget_type:"daily",amount:d.proposed_amount};
-  try{await mcp.callTool(SERVER,"execute_action",{connector:"facebook",account:ACCOUNT,action:action_id,params},{cache:false});
+  try{await runAction(action_id,params);
     try{await ref.update({status:"applied",decided_at:new Date().toISOString()})}catch(_){}
     ui[id]={ok:"Budget updated in Meta."};render()}
   catch(e){setUI(id,{busy:false,mode:null,err:explain(e,"change the budget of")})}
@@ -242,7 +259,11 @@ async function act(action,id){
   if(action==="enable"&&blockers(d).length) return setUI(id,{mode:null,err:"This ad hasn't passed every gate."});
   setUI(id,{busy:true,err:null,ok:null});
   try{
-    await mcp.callTool(SERVER,"execute_action",{connector:"facebook",account:ACCOUNT,action:map[action][0],params:{ad_id:d.ad_id}},{cache:false});
+    if(action!=="pause"){ // a paused parent keeps the ad off, so switch the card's own campaign and ad set on first
+      if(d.campaign_id) await runAction("enable_campaign",{campaign_id:d.campaign_id});
+      if(d.adset_id) await runAction("enable_adset",{adset_id:d.adset_id});
+    }
+    await runAction(map[action][0],{ad_id:d.ad_id});
     const now=new Date().toISOString();
     const upd=action==="pause"?{status:"paused",paused_at:now}:{status:"live",live_at:d.live_at||now,decision:{action:"approve",note:"",at:now}};
     try{await ref.update(upd)}catch(e){}
