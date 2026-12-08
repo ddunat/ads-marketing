@@ -1,0 +1,61 @@
+{
+ "out_dir": "../renders/hr-o2-dolazimo",
+ "cards": [
+  {
+   "photo": "../img-ai/hr-r8-o2-1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Curi voda?",
+   "sub": "Dolazimo isti dan.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/hr-r8-o2-2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Bez razbijanja|pločica",
+   "sub": "Termovizija, akustika, plin za praćenje",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/hr-r8-o2-3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Otvaramo samo|gdje je kvar",
+   "sub": "Nigdje drugdje",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "BEZ RIZIKA",
+   "headline": "Bez izvora?|Detekciju ne plaćate.",
+   "lines": [
+    "Termovizija",
+    "Akustična detekcija",
+    "Plin za praćenje"
+   ],
+   "sub": "Takav je dogovor.",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "13 Google ocjena,|sve 5 zvjezdica",
+   "lines": [
+    "Bez razbijanja pločica",
+    "Dolazimo isti dan za hitna curenja",
+    "Zatražite besplatnu ponudu"
+   ],
+   "sub": "25+ godina iskustva"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "hr-o1-hitno": {
+  "title": "HR O1 · Hitno curenje: dolazimo isti dan (carousel)",
+  "primary_text": "Hitno curenje vode? Dolazimo isti dan. 🚨\n\nIzvor pronalazimo bez razbijanja pločica: termovizijom, akustičnom detekcijom i plinom za praćenje. Otvaramo samo ondje gdje je kvar.\n\n✅ Ako ne pronađemo izvor curenja vode, detekciju ne plaćate.\n📄 Pisani izvještaj isti dan.\n⭐ 13 Google ocjena, sve 5 zvjezdica · 25+ godina iskustva\n\nZatražite besplatnu ponudu 👇",
+  "headline": "Hitno curenje? Dolazimo isti dan.",
+  "description": "Bez izvora? Detekciju ne plaćate.",
+  "jeremy": 9,
+  "cta": "GET_QUOTE",
+  "form_id": "2898956873609451",
+  "cards": [
+   "Hitno curenje?|Dolazimo isti dan.",
+   "Izvor bez razbijanja|pločica|Termovizija, akustika, plin za praćenje",
+   "Bez izvora?|Detekciju ne plaćate.|Takav je dogovor.",
+   "Pisani izvještaj|isti dan|Termovizija, akustika, plin za praćenje",
+   "13 Google ocjena,|sve 5 zvjezdica|25+ godina iskustva"
+  ]
+ },
+ "hr-o2-dolazimo": {
+  "title": "HR O2 · Curi voda? Ponuda u 3 koraka (carousel)",
+  "primary_text": "Curi voda? Dolazimo isti dan. 👇\n\n1️⃣ Hitno curenje? Dolazimo isti dan.\n2️⃣ Izvor pronalazimo bez razbijanja pločica: termovizijom, akustičnom detekcijom i plinom za praćenje.\n3️⃣ Ne pronađemo izvor? Detekciju ne plaćate.\n\n📄 Pisani izvještaj isti dan.\n⭐ 13 Google ocjena, sve 5 zvjezdica · 25+ godina iskustva\n\nZatražite besplatnu ponudu 👇",
+  "headline": "Curi voda? Dolazimo isti dan.",
+  "description": "Bez izvora? Detekciju ne plaćate.",
+  "jeremy": 9,
+  "cta": "GET_QUOTE",
+  "form_id": "2898956873609451",
+  "cards": [
+   "Curi voda?|Dolazimo isti dan.",
+   "Bez razbijanja|pločica|Termovizija, akustika, plin za praćenje",
+   "Otvaramo samo|gdje je kvar|Nigdje drugdje",
+   "Bez izvora?|Detekciju ne plaćate.|Takav je dogovor.",
+   "13 Google ocjena,|sve 5 zvjezdica|25+ godina iskustva"
+  ]
+ },
+ "hr-o3-bez-rizika": {
+  "title": "HR O3 · Bez izvora? Detekciju ne plaćate (carousel)",
+  "primary_text": "Detekcija curenja u kojoj vi ne riskirate. ✅\n\nAko ne pronađemo izvor curenja vode, detekciju ne plaćate.\n\nHitno curenje? Dolazimo isti dan. Izvor tražimo termovizijom, akustičnom detekcijom i plinom za praćenje, bez razbijanja pločica.\n\n📄 Pisani izvještaj isti dan.\n⭐ 13 Google ocjena, sve 5 zvjezdica · 25+ godina iskustva\n\nZatražite besplatnu ponudu 👇",
+  "headline": "Bez izvora? Detekciju ne plaćate.",
+  "description": "Hitno curenje? Dolazimo isti dan.",
+  "jeremy": 9,
+  "cta": "GET_QUOTE",
+  "form_id": "2898956873609451",
+  "cards": [
+   "Bez izvora?|Detekciju ne plaćate.|Detekcija bez rizika za vas",
+   "Hitno?|Dolazimo isti dan.|Za hitna curenja",
+   "Bez razbijanja|pločica|Termovizija, akustika, plin",
+   "Pisani izvještaj|isti dan|Znate točno gdje i što",
+   "13 Google ocjena,|sve 5 zvjezdica|25+ godina iskustva"
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "out_dir": "../renders/hr-o1-hitno",
+ "cards": [
+  {
+   "photo": "../img-ai/hr-r8-o1-1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Hitno curenje?",
+   "sub": "Dolazimo isti dan.",
+   "pos": "bottom",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/hr-r8-o1-2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Izvor bez razbijanja|pločica",
+   "sub": "Termovizija, akustika, plin za praćenje",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/hr-r8-o1-3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Bez izvora?|Detekciju ne plaćate.",
+   "sub": "Takav je dogovor.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "PISANI IZVJEŠTAJ",
+   "headline": "Pisani izvještaj|isti dan",
+   "lines": [
+    "Termovizija",
+    "Akustična detekcija",
+    "Plin za praćenje"
+   ],
+   "sub": "Termovizija, akustika, plin za praćenje",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "13 Google ocjena,|sve 5 zvjezdica",
+   "lines": [
+    "Bez razbijanja pločica",
+    "Dolazimo isti dan za hitna curenja",
+    "Zatražite besplatnu ponudu"
+   ],
+   "sub": "25+ godina iskustva"
+  }
+ ]
+}

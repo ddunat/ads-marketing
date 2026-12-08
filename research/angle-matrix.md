@@ -103,7 +103,7 @@ These are new cells, not new versions. The weekly run takes them from the top.
 4. **Solution aware × Family: rising damp in the kids' room.** Built 22 Nov as HR K1–K3 (creative/round7); NOT in Meta yet: Jeremy MCP was down (setup_required), so unscored.
    - Comfort and home framing only, no health claims.
    - Same-day written report line, not the leak guarantee.
-5. **Most aware × Safety: just the offer.**
+5. ~~**Most aware × Safety: just the offer.**~~ Built 8 Dec as HR O1–O3 (creative/round8, ad set 120255218246400195, paused).
    - "Hitno curenje? Dolazimo isti dan. Bez izvora, detekciju ne plaćate." (Urgent leak? We come the same day. No source found, you don't pay for the detection.)
 
 ## Testing structure

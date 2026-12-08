@@ -1,0 +1,61 @@
+{
+ "out_dir": "../renders/hr-o3-bez-rizika",
+ "cards": [
+  {
+   "photo": "../img-ai/hr-r8-o3-1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Bez izvora?|Detekciju ne plaćate.",
+   "sub": "Detekcija bez rizika za vas",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/hr-r8-o3-2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Hitno?|Dolazimo isti dan.",
+   "sub": "Za hitna curenja",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/hr-r8-o3-3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Bez razbijanja|pločica",
+   "sub": "Termovizija, akustika, plin",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "PISANI IZVJEŠTAJ",
+   "headline": "Pisani izvještaj|isti dan",
+   "lines": [
+    "Termovizija",
+    "Akustična detekcija",
+    "Plin za praćenje"
+   ],
+   "sub": "Znate točno gdje i što",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "13 Google ocjena,|sve 5 zvjezdica",
+   "lines": [
+    "Bez razbijanja pločica",
+    "Dolazimo isti dan za hitna curenja",
+    "Zatražite besplatnu ponudu"
+   ],
+   "sub": "25+ godina iskustva"
+  }
+ ]
+}
