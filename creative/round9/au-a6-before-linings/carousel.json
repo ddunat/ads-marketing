@@ -1,0 +1,59 @@
+{
+ "out_dir": "../renders/au-a6-before-linings",
+ "cards": [
+  {
+   "photo": "../img-ai/a6-1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Frame going up?",
+   "sub": "Book before the linings go on.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/a6-2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Once it's lined,|it's hidden.",
+   "sub": "Bracing, tie-downs, trusses.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/a6-3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "$3,095 covers|every stage.",
+   "sub": "Slab to handover.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "GUARANTEE",
+   "headline": "Same-day report.|Or your money back.",
+   "lines": [
+    "Every stage inspected",
+    "Report the same day"
+   ],
+   "sub": "In writing.",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "529 Google reviews|4.9 stars",
+   "lines": [
+    "All-stages package $3,095",
+    "Call us Mon–Fri 8am–6pm"
+   ],
+   "sub": "BPC registered inspectors"
+  }
+ ]
+}

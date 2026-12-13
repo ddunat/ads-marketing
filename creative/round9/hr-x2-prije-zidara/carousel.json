@@ -1,0 +1,61 @@
+{
+ "out_dir": "../renders/hr-x2-prije-zidara",
+ "cards": [
+  {
+   "photo": "../img-ai/x2-1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Prije nego što|zovete zidara",
+   "sub": "Izmjerite vlagu",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/x2-2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Nova žbuka|ne traje",
+   "sub": "Ako vlaga i dalje dolazi",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/x2-3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Prvo mjerenje",
+   "sub": "Termovizija i mjerač vlage, bez razbijanja",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "PISANI IZVJEŠTAJ",
+   "headline": "Pisani izvještaj|isti dan",
+   "lines": [
+    "Termovizija",
+    "Mjerač vlage",
+    "Bez razbijanja"
+   ],
+   "sub": "Odlučujete s podacima, ne s osjećajem",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "13 Google ocjena,|sve 5 zvjezdica",
+   "lines": [
+    "Rješavamo i sanaciju",
+    "Pisani izvještaj isti dan",
+    "Zatražite besplatnu ponudu"
+   ],
+   "sub": "25+ godina iskustva"
+  }
+ ]
+}
