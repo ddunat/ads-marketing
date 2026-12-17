@@ -1,0 +1,26 @@
+{
+ "vo": "vo.wav",
+ "fonts": "../fonts",
+ "segments": [
+  {"src": "overflow.mp4", "start": 0.0, "end": 4.89, "ai": true, "hook": "The gutter that floods houses\\Nfrom the inside"},
+  {"src": "diag.mp4", "in": 0.0, "start": 4.89, "end": 14.99},
+  {"src": "diag.mp4", "in": 10.1, "start": 14.99, "end": 31.29},
+  {"src": "inspector.mp4", "start": 31.29, "end": 38.40, "ai": true},
+  {"src": "overflow.mp4", "in": 1.5, "start": 38.40, "end": 42.60, "ai": true}
+ ],
+ "tail": {"src": "diag.mp4", "in": 26.4, "dur": 3.0},
+ "captions": [
+  [0.0, 2.45, "This is the gutter that floods houses from the inside."],
+  [3.02, 4.48, "A box gutter sits within the roof —"],
+  [4.89, 7.64, "between two roof sections, or tucked behind a parapet wall."],
+  [8.04, 11.29, "When an ordinary eaves gutter overflows, the water spills outside."],
+  [11.70, 15.0, "When a box gutter overflows, it spills into your ceiling and walls."],
+  [15.6, 19.9, "That's why the Australian stormwater standard, AS/NZS 3500.3,"],
+  [20.19, 21.11, "asks for two things."],
+  [21.66, 25.11, "A fall of at least 1:200, so the water actually drains."],
+  [25.47, 26.61, "And an overflow —"],
+  [26.97, 30.76, "a rainhead or sump that dumps the extra water outside, before it backs up."],
+  [31.32, 38.09, "On an inspection, we check the fall, look for ponding, rusted joints and blocked outlets, and confirm the overflow is actually there."],
+  [38.46, 42.47, "Because a box gutter with no overflow only needs one big Melbourne storm."]
+ ]
+}

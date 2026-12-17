@@ -1,0 +1,16 @@
+{
+  "topic": 1,
+  "title": "Explainer: box gutters, the gutter that floods from the inside",
+  "drafted": "2026-12-17",
+  "voice_script": "This is the gutter that floods houses from the inside.\n\nA box gutter sits within the roof — between two roof sections, or tucked behind a parapet wall.\n\nWhen an ordinary eaves gutter overflows, the water spills outside. When a box gutter overflows, it spills into your ceiling and walls.\n\nThat's why the Australian stormwater standard, A S N Z S thirty-five hundred point three, asks for two things. A fall of at least one in two hundred, so the water actually drains. And an overflow — a rainhead or sump that dumps the extra water outside, before it backs up.\n\nOn an inspection, we check the fall, look for ponding, rusted joints and blocked outlets, and confirm the overflow is actually there.\n\nBecause a box gutter with no overflow only needs one big Melbourne storm.",
+  "figures": {"box gutter fall": "1:200 (AS/NZS 3500.3)"},
+  "arcads": {
+    "voiceover": "fc72cb04-e435-4217-b1f6-bc4cc44c2a0d",
+    "broll_overflow": "7d120ba6-1b3a-4458-854c-8af93cbc589f",
+    "broll_inspector": "ad27f593-98d7-4396-ba68-a408f429492b",
+    "diagrams": "bb5e231e-ba20-4d65-8675-65651c6d8e97"
+  },
+  "ghl_post_id": "6b23efaac37b9d859c2d9bb7",
+  "ghl_media_url": "https://files.leadconnectorhq.com/file/6b23ef9c261c75039a3ba82d/dc-explainer-01-box-gutters.mp4",
+  "credits": 530
+}

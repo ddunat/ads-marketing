@@ -1,0 +1,97 @@
+# Daily AU explainer videos
+
+David, 17 Dec 2026: *"start making me videos, explainer videos for building
+inspections in Australia. Keep the look, tone, feel of the brand ... refer to the
+branding document ... an Australian English voice with a voiceover. Use Arcads ...
+reference the relevant standard ... create videos on a daily basis for me to
+approve on the desk."*
+
+One video a day, drafted onto the **Draft Desk AU**
+(`https://claude.ai/code/artifact/db7dc05b-ff42-4317-a975-21119c5553f2`, titled
+"Draft Desk AU - Socials"). Nothing is published until David approves it there.
+The desk-sweep Routines (:26, :41, :56) then release it to Instagram `dc_inspect`,
+TikTok and YouTube.
+
+Topics, their order, and which figures are cleared are in `topics-au.md`. A
+topic with any figure marked `confirm` is **skipped** until David clears it.
+
+## The look, from the brand guide
+
+Brand guide: Drive, *Logos & Branding / Branding / DC Building Inspectors.pdf*.
+
+- Colours: primary `#3483FA` (blue) and `#22C3FF` (cyan), `#FAFBFF` (white),
+  `#1E1E24` (near-black ground), greys `#BCBFCC #9DA2B3 #6E7180`.
+- Type: **Manrope**, ExtraBold for headings and captions. On-screen text in
+  sentence case.
+- Tagline on the end card: **Inspect Confidently, Build Fearlessly**.
+- Voice: engaging and authoritative, friendly, a touch of humour, reassuring;
+  breaks complex detail into simple insight. No selling, no hashtags, no CTA.
+- Logo: white mark on transparent, Arcads asset `58774318-0d61-49e2-92bc-d7eb5f069804`.
+
+## Fixed IDs
+
+| | |
+|---|---|
+| Arcads brand (productId) | `4bdc3af2-9a92-40e0-a844-8fb35c64e3c4` (DC Building Inspectors) |
+| Arcads project | `8d65e6aa-0a98-4391-a470-9b01cb9f4332` (DC AU explainer videos) |
+| Voice | `fRIFksKSP4VhNfOhW2M4`, "Matthew", Australian, middle-aged male, calm |
+| Logo asset | `58774318-0d61-49e2-92bc-d7eb5f069804` |
+| GoHighLevel AU sub-account | `YGgCKbEtY4u8fRX0Zvfo` |
+
+## Recipe, one video
+
+Work in a scratch directory. `NN-slug/` in this folder is the record of each
+video: spec, caption, diagram HTML, `record.json`.
+
+1. **Pick the topic.** First row in `topics-au.md` with status `todo` and no
+   `confirm` figure.
+2. **Script** (~95–110 words, about 40 s). Hook line that carries the risk; what
+   the thing is; what the named standard asks for; what an inspector checks;
+   a closing consequence line. Australian English, Australian trade terms. Spell
+   standards out phonetically for the voice ("A S N Z S thirty-five hundred
+   point three") and write them normally in captions ("AS/NZS 3500.3"). Only the
+   figures cleared in `topics-au.md`. The scare is physics (water, salt,
+   termites, soil), never a forecast about a real building.
+3. **Voice-over**: `arcads_text_to_speech` with the voice above, brand, project.
+4. **Illustration shots**: two `arcads_generate_video_seedance_25` calls, 9:16,
+   720p, 6 s, `audioEnabled: false`. One hook shot of the subject, one inspector
+   shot (face out of frame). Prompts end with "No text, no logos, no signage."
+   They take 5–15 minutes; start them first.
+5. **Diagram scenes**: write one HTML animation (1080×1920, `window.render(t)`)
+   in the style of `01-box-gutters/diagrams.html`: eyebrow, heading, line diagram
+   in blue/cyan on `#1E1E24`, labels **above y≈1350** (the captions sit below),
+   then the end card (logo `{{image:0}}` + tagline) as the last 3 s. Check frames
+   locally with Playwright (`executable_path='/opt/pw-browsers/chromium'`),
+   fix, then `arcads_html_to_video` once with `images: [logo asset id]`.
+   Diagrams carry the standard and its figures; generated footage never does.
+6. **Timing**: `ffmpeg -i vo.wav -af silencedetect=noise=-38dB:d=0.28` gives the
+   phrase boundaries (Hugging Face is blocked here, so no Whisper). Write the
+   phrases with their start/end into `captions`, and lay the segments out on
+   the voice's clock in `spec.json`.
+7. **Assemble**: `python3 assemble.py spec.json out.mp4` (fonts from `fonts/`).
+   Look at a contact sheet of the result before going further.
+8. **Caption** for the post: line one answers the question people search, line
+   two is the consequence, blank line, `Melbourne.`. **No digits**: the release
+   gate refuses figures in captions, and the standard is on screen anyway. Run
+   `gates.review_caption(caption, profile=profiles.AU)` from the DC-Inspect-App
+   pipeline.
+9. **Draft in GoHighLevel**, from a DC-Inspect-App checkout (read-only is fine):
+   export the AU values from `pipeline/.env.example` (`GHL_ACCOUNT_IDS_AU`,
+   `GHL_USER_ID_AU`, `DRIVE_INBOX_FOLDER_ID_AU`, `DRIVE_QUARANTINE_FOLDER_ID_AU`,
+   `GOOGLE_CREDENTIALS_FILE`), plus `DC_ACCOUNT=au DRIVE_SINGLE_FOLDER=true
+   DRY_RUN=false GHL_TOKEN_AU=proxy-injected`. The real token is a network secret
+   the proxy puts on requests to `services.leadconnectorhq.com`; the variable
+   only has to be non-empty. Then `ghl.check_targets` (stop if anything is
+   missing), `ghl.upload_media`, `ghl.create_draft`. Without `DRY_RUN=false` it
+   silently dry-runs.
+10. **Desk**: read the desk artifact, run `pipeline/update_desk.py --account au
+    --add POST_ID::TITLE::CAPTION_FILE::PREVIEW::CDN` (preview from
+    `dcreel.preview.make`). The page is titled "Draft Desk AU - Socials" and the
+    script anchors on `<title>Draft Desk AU</title>`: swap the title on a copy,
+    run, swap it back. Move the new card to the top of `drafts`, check
+    `to_publish()`/`to_clear()` are unchanged, and republish to the same URL.
+11. **Record**: add `NN-slug/` (spec, caption, diagram HTML, record.json), mark
+    the topic `drafted YYYY-MM-DD` in `topics-au.md`, commit and push.
+
+Cost per video is about 530 Arcads credits: two Seedance shots at 252 each,
+voice-over about 16, diagrams 5.
