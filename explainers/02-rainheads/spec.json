@@ -1,0 +1,26 @@
+{
+ "vo": "vo.wav",
+ "fonts": "../fonts",
+ "segments": [
+  {"src": "overflow.mp4", "start": 0.0, "end": 3.0, "ai": true, "hook": "If the downpipe blocks,\\Nwhere does the water go?"},
+  {"src": "diag.mp4", "in": 0.0, "start": 3.0, "end": 8.9},
+  {"src": "diag.mp4", "in": 5.9, "start": 8.9, "end": 17.8},
+  {"src": "overflow.mp4", "in": 1.0, "start": 17.8, "end": 22.8, "ai": true},
+  {"src": "diag.mp4", "in": 14.8, "start": 22.8, "end": 28.0},
+  {"src": "inspector.mp4", "start": 28.0, "end": 33.3, "ai": true}
+ ],
+ "tail": {"src": "diag.mp4", "in": 20.0, "dur": 3.0},
+ "captions": [
+  [0.10, 2.58, "If this downpipe blocks, where does the water go?"],
+  [3.06, 6.64, "A rainhead is the metal box on the outside wall where a box gutter drains,"],
+  [6.88, 8.60, "before the water heads down the downpipe."],
+  [8.96, 12.42, "The stormwater standard, AS/NZS 3500.3,"],
+  [12.76, 14.12, "wants it to have an overflow —"],
+  [14.48, 17.48, "a slot on the front face, set lower than where the gutter comes in."],
+  [17.80, 20.90, "So when the downpipe chokes on leaves, the water spills out the front,"],
+  [21.16, 22.48, "outside, where you can see it."],
+  [22.84, 23.48, "No overflow?"],
+  [23.84, 27.66, "It backs up into the box gutter, and from there into the roof and the walls."],
+  [28.08, 32.88, "On an inspection, we look for the overflow, check it's clear, and check it sits below the inlet."]
+ ]
+}

@@ -16,8 +16,8 @@ Status: `todo` → `drafted YYYY-MM-DD` → `live` / `rejected`.
 
 | # | Topic | Standard(s) named | Figures | Status |
 |---|---|---|---|---|
-| 1 | Box gutters: the gutter that floods from the inside | AS/NZS 3500.3, HB 39 | fall ≥ 1:200 (firm); overflow required (firm) | drafted 2026-12-17 |
-| 2 | Rainheads and why they need an overflow | AS/NZS 3500.3 | none | todo |
+| 1 | Box gutters: the gutter that floods from the inside | AS/NZS 3500.3, HB 39 | fall ≥ 1:200 (firm); overflow required (firm) | live 2026-12-17: [IG](https://www.instagram.com/reel/DhD-YfzAjWn/) · [TikTok](https://www.tiktok.com/@dc.inspect/video/7720363322742295829) · [YouTube](https://www.youtube.com/shorts/Eqr3lbXr_GI) |
+| 2 | Rainheads and why they need an overflow | AS/NZS 3500.3 | none | drafted 2026-12-18 |
 | 3 | Parapet cappings must fall back onto the roof | HB 39 | 3° fall to the roof side (David, 17 Dec 2026, firm) | todo |
 | 4 | Capillary breaks in roof flashings and laps | HB 39, AS 1562.1 | none | todo |
 | 5 | Ridge capping: bedding, pointing and weep gaps | AS 2050 | none: **David to say what he means by "roofing ridge weep holes"** (confirm) | todo |

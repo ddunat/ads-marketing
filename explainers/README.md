@@ -64,10 +64,15 @@ video: spec, caption, diagram HTML, `record.json`.
    locally with Playwright (`executable_path='/opt/pw-browsers/chromium'`),
    fix, then `arcads_html_to_video` once with `images: [logo asset id]`.
    Diagrams carry the standard and its figures; generated footage never does.
-6. **Timing**: `ffmpeg -i vo.wav -af silencedetect=noise=-38dB:d=0.28` gives the
-   phrase boundaries (Hugging Face is blocked here, so no Whisper). Write the
-   phrases with their start/end into `captions`, and lay the segments out on
-   the voice's clock in `spec.json`.
+6. **Timing**: `arcads_transcribe` on the voice-over asset id with
+   `mediaType: audio, format: words` returns every word's start and end, and
+   is free within the daily transcription allowance (Hugging Face is blocked
+   here, so no local Whisper; `silencedetect` alone mis-places sentences).
+   Write the phrases with their start/end into `captions`, and lay the
+   segments out on the voice's clock in `spec.json`.
+   In the diagram HTML, set **every** element's opacity in **every** scene:
+   Arcads renders frames in parallel, so anything left to carry over from an
+   earlier scene can flicker on and off mid-scene.
 7. **Assemble**: `python3 assemble.py spec.json out.mp4` (fonts from `fonts/`).
    Look at a contact sheet of the result before going further.
 8. **Caption** for the post: line one answers the question people search, line

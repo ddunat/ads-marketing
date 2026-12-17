@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.lbl{position:absolute;font-size:36px;font-weight:700;line-height:1.15}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;color:#FAFBFF;font-weight:800}
+.ok{color:#22C3FF}
+svg{position:absolute;left:0;top:0}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb">Building inspection explainer</div>
+  <div class="h" id="hd">What is a rainhead?</div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(-90,0)">
+    <!-- wall -->
+    <g stroke="#9DA2B3" stroke-width="22" stroke-linecap="butt">
+      <path d="M652 690 V812 M652 888 V1350"/>
+    </g>
+    <text x="560" y="1390" fill="#6E7180" font-size="30" font-weight="700" text-anchor="middle" font-family="Manrope">inside</text>
+    <text x="760" y="1390" fill="#6E7180" font-size="30" font-weight="700" text-anchor="middle" font-family="Manrope">outside</text>
+    <!-- ceiling line inside -->
+    <path d="M150 1000 H640" stroke="#6E7180" stroke-width="6"/>
+    <!-- box gutter (side section, running to the wall) -->
+    <path d="M150 820 V880 H664" stroke="#3483FA" stroke-width="10" fill="none" stroke-linejoin="round"/>
+    <rect id="gW" x="155" y="876" width="505" height="0" fill="#22C3FF" opacity=".85"/>
+    <path id="flow" d="M180 860 H640" stroke="#22C3FF" stroke-width="7" stroke-dasharray="26 20" fill="none"/>
+    <!-- rainhead -->
+    <path d="M664 760 V980 L740 1030 V1350" stroke="#3483FA" stroke-width="10" fill="none" stroke-linejoin="round"/>
+    <path id="frontSlot" d="M880 760 V895 M880 930 V980 L800 1030 V1350" stroke="#3483FA" stroke-width="10" fill="none" stroke-linejoin="round"/>
+    <path id="frontSolid" d="M880 760 V980 L800 1030 V1350" stroke="#3483FA" stroke-width="10" fill="none" stroke-linejoin="round"/>
+    <rect id="slot" x="872" y="895" width="16" height="35" fill="none" stroke="#22C3FF" stroke-width="5"/>
+    <rect id="rhW" x="669" y="980" width="206" height="0" fill="#22C3FF" opacity=".85"/>
+    <rect id="dpW" x="745" y="1030" width="50" height="320" fill="#22C3FF" opacity="0"/>
+    <!-- leaves blocking downpipe -->
+    <g id="leaves" fill="#6E7180"><circle cx="756" cy="1090" r="14"/><circle cx="780" cy="1078" r="16"/><circle cx="770" cy="1104" r="15"/><circle cx="790" cy="1098" r="11"/></g>
+    <!-- level lines -->
+    <g id="levels" font-family="Manrope" font-size="30" font-weight="700">
+      <path d="M560 880 H900" stroke="#FAFBFF" stroke-width="3" stroke-dasharray="10 8"/>
+      <text x="905" y="872" fill="#FAFBFF" font-size="28">gutter inlet</text>
+      <path d="M700 913 H900" stroke="#22C3FF" stroke-width="3" stroke-dasharray="10 8"/>
+      <text x="905" y="945" fill="#22C3FF" font-size="28">overflow, lower</text>
+    </g>
+    <g id="dropsOut" fill="#22C3FF"></g>
+    <g id="dropsIn" fill="#22C3FF"></g>
+    <ellipse id="stain" cx="420" cy="1010" rx="0" ry="0" fill="rgba(34,195,255,.35)"/>
+  </g></svg>
+  <div class="lbl" id="lGut" style="left:110px;top:740px"><span class="pill">Box gutter</span></div>
+  <div class="lbl" id="lRh" style="left:610px;top:680px"><span class="pill">Rainhead</span></div>
+  <div class="lbl" id="lDp" style="left:740px;top:1200px"><span class="pill">Downpipe</span></div>
+  <div class="lbl" id="std" style="left:90px;top:400px"><span class="pill" style="font-size:52px">AS/NZS 3500.3</span></div>
+  <div class="lbl" id="l1" style="left:90px;top:520px;width:900px"><span class="ok">An overflow</span> on the front face</div>
+  <div class="lbl" id="l2" style="left:90px;top:580px;width:900px">set <span class="ok">lower</span> than the gutter inlet</div>
+  <div class="lbl" id="l3" style="left:90px;top:520px;width:900px">Downpipe blocked &rarr; water backs up</div>
+  <div class="lbl" id="l4" style="left:90px;top:580px;width:900px">into the <span class="ok">roof and walls</span></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:690px;width:520px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=5.9, B=8.9, C=5.2;   /* scene lengths: what it is / the standard / no overflow; then 3 s end card */
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+function drops(g,n,x0,x1,y0,t,speed,len,seed){var h='';for(var i=0;i<n;i++){var ph=((i*0.37+seed)%1);var y=y0+((t*speed+ph*len)%len);var x=x0+(x1-x0)*((i*0.618+seed)%1);h+='<rect x="'+x+'" y="'+y+'" width="8" height="26" rx="4"/>'}g.innerHTML=h}
+function base(){['std','l1','l2','l3','l4','levels','leaves','slot','frontSolid','stain'].forEach(function(i){op(i,0)});
+  el('dropsOut').innerHTML='';el('dropsIn').innerHTML='';el('gW').setAttribute('height',0);el('rhW').setAttribute('height',0);el('dpW').style.opacity=0;
+  el('frontSlot').style.opacity=1;el('flow').style.opacity=1;}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';base();
+  if(t<A){
+    el('eb').textContent='Building inspection explainer';el('hd').innerHTML='What is a rainhead?';
+    op('hd',p(t,0,.5));op('lGut',p(t,.6,1.1));op('lRh',p(t,1.6,2.1));op('lDp',p(t,3.6,4.1));
+    el('flow').style.strokeDashoffset=-(t*140);el('dpW').style.opacity=.35*p(t,3.6,4.2);
+    return;}
+  t-=A;
+  if(t<B){
+    el('eb').textContent='What the standard asks for';el('hd').innerHTML='The rainhead overflow';
+    op('lGut',1);op('lRh',1);op('lDp',1);op('hd',1);op('std',p(t,0,.5));el('flow').style.strokeDashoffset=-(t*140);
+    op('l1',p(t,3.6,4.1));op('slot',p(t,3.6,4.1));
+    op('l2',p(t,5.6,6.1));op('levels',p(t,5.6,6.1));
+    return;}
+  t-=B;
+  if(t<C){
+    el('eb').textContent='What happens without one';el('hd').innerHTML='No overflow?';
+    op('lGut',1);op('lRh',1);op('lDp',1);op('hd',1);op('frontSolid',1);el('frontSlot').style.opacity=0;op('leaves',1);el('flow').style.opacity=0;
+    var r=p(t,0.3,2.2);el('rhW').setAttribute('y',980-220*r);el('rhW').setAttribute('height',220*r);
+    var g=p(t,1.8,3.0);el('gW').setAttribute('y',876-56*g);el('gW').setAttribute('height',56*g);
+    op('l3',p(t,0.4,0.9));op('l4',p(t,2.4,2.9));
+    if(t>=2.6) drops(el('dropsIn'),7,300,560,882,t-2.6,380,120,.31);
+    var s=p(t,2.9,4.8);el('stain').setAttribute('rx',200*s);el('stain').setAttribute('ry',30*s);op('stain',1);
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=C;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>

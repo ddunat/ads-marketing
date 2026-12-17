@@ -39,7 +39,8 @@ def cues(captions, max_words=4):
         words = text.split()
         chunks = [words[i:i + max_words] for i in range(0, len(words), max_words)]
         if len(chunks) > 1 and len(chunks[-1]) == 1:      # no orphan word
-            chunks[-2] += chunks.pop()
+            last = chunks.pop()
+            chunks[-1] += last
         total = sum(len(" ".join(c)) for c in chunks)
         t = a
         for c in chunks:
