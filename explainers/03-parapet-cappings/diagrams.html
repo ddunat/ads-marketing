@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.lbl{position:absolute;font-size:36px;font-weight:700;line-height:1.15}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;color:#FAFBFF;font-weight:800}
+.ok{color:#22C3FF}
+svg{position:absolute;left:0;top:0}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb">Building inspection explainer</div>
+  <div class="h" id="hd">What is a parapet?</div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+    <!-- roof sheet, low pitch falling left to the gutter -->
+    <path d="M150 1190 L655 1150" stroke="#9DA2B3" stroke-width="12" fill="none"/>
+    <path d="M150 1190 v40 h-40 v-40" stroke="#3483FA" stroke-width="8" fill="none"/>
+    <!-- parapet wall -->
+    <rect x="660" y="830" width="100" height="520" fill="#40424D" stroke="#9DA2B3" stroke-width="6"/>
+    <rect id="wet" x="760" y="830" width="22" height="0" fill="rgba(34,195,255,.45)"/>
+    <!-- capping, rotated per scene -->
+    <g id="cap">
+      <path d="M640 870 V812 H780 V870" stroke="#22C3FF" stroke-width="10" fill="none" stroke-linejoin="round"/>
+    </g>
+    <!-- fall arrow -->
+    <g id="fallArrow">
+      <path d="M770 760 L640 772" stroke="#FAFBFF" stroke-width="5" fill="none"/>
+      <path d="M640 772 l22 -14 M640 772 l24 10" stroke="#FAFBFF" stroke-width="5" fill="none"/>
+    </g>
+    <g id="rain" fill="#22C3FF"></g>
+    <g id="runIn" fill="#22C3FF"></g>
+    <g id="runOut" fill="#22C3FF"></g>
+    <text x="400" y="1310" fill="#6E7180" font-size="30" font-weight="700" text-anchor="middle" font-family="Manrope">roof side</text>
+    <text x="900" y="1310" fill="#6E7180" font-size="30" font-weight="700" text-anchor="middle" font-family="Manrope">street side</text>
+    <text id="nts" x="790" y="1250" fill="#6E7180" font-size="24" font-weight="600" text-anchor="start" font-family="Manrope">not to scale</text>
+  </svg>
+  <div class="lbl" id="lRoof" style="left:200px;top:1040px"><span class="pill">Roof</span></div>
+  <div class="lbl" id="lPar" style="left:800px;top:1000px"><span class="pill">Parapet</span></div>
+  <div class="lbl" id="lCap" style="left:800px;top:650px"><span class="pill">Capping</span></div>
+  <div class="lbl" id="std" style="left:90px;top:400px"><span class="pill" style="font-size:52px">HB 39</span></div>
+  <div class="lbl" id="l1" style="left:90px;top:520px;width:900px">Capping falls <span class="ok">back to the roof</span></div>
+  <div class="lbl" id="l2" style="left:90px;top:580px;width:900px">at <span class="ok">3&deg;</span>, so rain runs off the inside edge</div>
+  <div class="lbl" id="l3" style="left:90px;top:520px;width:900px">Flat or tipped out &rarr; water runs</div>
+  <div class="lbl" id="l4" style="left:90px;top:580px;width:900px">down the <span class="ok">face of the wall</span></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:690px;width:520px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=5.5, B=10.6, C=4.8;   /* scenes: what it is / the standard / the wrong way; then 3 s end card */
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+function col(g,n,x0,x1,y0,len,t,speed,seed,w,h){var s='';for(var i=0;i<n;i++){function hh(k){var v=Math.sin(k*127.1+seed*311.7)*43758.5453;return v-Math.floor(v)}var ph=hh(i+0.5);var y=y0+((t*speed+ph*len)%len);var x=x0+(x1-x0)*hh(i+7.3);s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w+'" height="'+h+'" rx="4"/>'}g.innerHTML=s}
+function capAngle(a){el('cap').setAttribute('transform','rotate('+a+' 710 812)')}
+function all0(){['hd','lRoof','lPar','lCap','std','l1','l2','l3','l4','fallArrow','nts'].forEach(function(i){op(i,0)});
+  el('rain').innerHTML='';el('runIn').innerHTML='';el('runOut').innerHTML='';el('wet').setAttribute('height',0);capAngle(0);}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    el('eb').textContent='Building inspection explainer';el('hd').innerHTML='What is a parapet?';
+    op('hd',p(t,0,.5));op('lRoof',p(t,.6,1.1));op('lPar',p(t,1.2,1.7));op('lCap',p(t,3.7,4.2));
+    col(el("rain"),8,625,790,650,150,t,520,.13,6,30);
+    return;}
+  t-=A;
+  if(t<B){
+    el('eb').textContent='What the standard asks for';el('hd').innerHTML='Fall back to the roof';
+    op('hd',1);op('lRoof',1);op('lPar',1);op('lCap',1);op('std',p(t,0,.5));op('nts',1);
+    var r=p(t,3.3,4.7);capAngle(-8*r);op('fallArrow',r);
+    op('l1',p(t,3.3,3.8));op('l2',p(t,5.0,5.5));
+    col(el("rain"),8,625,790,650,150,t,520,.13,6,30);
+    if(t>6.6) col(el('runIn'),6,618,628,830,300,t-6.6,420,.41,10,26);
+    return;}
+  t-=B;
+  if(t<C){
+    el('eb').textContent='Laid flat, or the wrong way';el('hd').innerHTML='Where the water goes';
+    op('hd',1);op('lRoof',1);op('lPar',1);op('lCap',1);op('nts',1);
+    capAngle(8*p(t,0.2,1.4));
+    op('l3',p(t,0.3,0.8));op('l4',p(t,3.3,3.8));
+    col(el("rain"),8,625,790,650,150,t,520,.13,6,30);
+    if(t>2.6) col(el('runOut'),7,786,796,850,490,t-2.6,380,.27,10,26);
+    el('wet').setAttribute('height',500*p(t,2.8,C-0.2));
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=C;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>

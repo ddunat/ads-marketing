@@ -1,0 +1,4 @@
+A parapet capping should fall back towards the roof, so rain runs off the inside edge and away.
+Laid flat or tipped outward, the water runs down the face of the wall and into every joint and crack.
+
+Melbourne.

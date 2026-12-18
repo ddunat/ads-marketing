@@ -1,0 +1,28 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "rain.mp4", "start": 0.0, "end": 5.3, "ai": true, "hook": "Rain hits this wall first.\\NWhere does it go next?"},
+  {"src": "diag.mp4", "in": 0.0, "start": 5.3, "end": 10.8},
+  {"src": "diag.mp4", "in": 5.5, "start": 10.8, "end": 21.4},
+  {"src": "diag.mp4", "in": 16.1, "start": 21.4, "end": 26.2},
+  {"src": "rain.mp4", "in": 1.5, "start": 26.2, "end": 30.6, "ai": true},
+  {"src": "inspector.mp4", "start": 30.6, "end": 35.45, "ai": true}
+ ],
+ "tail": {"src": "diag.mp4", "in": 20.9, "dur": 3.0},
+ "captions": [
+  [0.06, 2.96, "Every time it rains, the top of this wall gets hit first."],
+  [3.36, 5.04, "So where does that water go next?"],
+  [5.44, 8.42, "A parapet is the part of the wall that rises above the roof,"],
+  [8.66, 10.54, "and the metal capping on top is its lid."],
+  [10.90, 12.98, "The roofing handbook, HB 39,"],
+  [13.34, 16.68, "says that capping should fall back towards the roof, at 3°."],
+  [17.10, 19.12, "That way the rain runs off the inside edge,"],
+  [19.34, 21.18, "onto the roof, and away down the gutter."],
+  [21.62, 23.52, "Laid flat, or tipped the wrong way,"],
+  [23.90, 26.00, "the water runs down the face of the wall instead,"],
+  [26.26, 28.54, "and it finds every joint and crack on the way."],
+  [28.94, 31.54, "On an inspection, we check which way the capping falls,"],
+  [31.82, 35.28, "and we check the laps and the fixings, from the roof and from the street."]
+ ]
+}
