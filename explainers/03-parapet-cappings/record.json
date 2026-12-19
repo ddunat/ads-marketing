@@ -4,6 +4,17 @@
  "drafted": "2026-12-18",
  "ghl_post_id": "6b25904694fd27469aab9d8b",
  "cdn": "https://files.leadconnectorhq.com/file/6b259045dd5f6a8bea5b7227/dc-explainer-03-parapet-cappings.mp4",
- "arcads": {"voice": "d52b9d12-71da-4ef0-837f-79c87bb094ce", "rain_shot": "166e8788-d1ed-4816-9491-e2025212e3d5", "inspector_shot": "6efa6ad7-b048-496d-95d1-76b76f773247", "diagrams": "fae00f0e-3acb-48e9-9499-0dd48284c2fd"},
- "notes": "Inspector shot trimmed to its first 4.85 s: a glove brand mark shows after ~5 s. Diagram fall angle drawn exaggerated, labelled not to scale; 3 degrees per HB 39 (David, 17 Dec 2026)."
+ "arcads": {
+  "voice": "d52b9d12-71da-4ef0-837f-79c87bb094ce",
+  "rain_shot": "166e8788-d1ed-4816-9491-e2025212e3d5",
+  "inspector_shot": "6efa6ad7-b048-496d-95d1-76b76f773247",
+  "diagrams": "fae00f0e-3acb-48e9-9499-0dd48284c2fd"
+ },
+ "notes": "Inspector shot trimmed to its first 4.85 s: a glove brand mark shows after ~5 s. Diagram fall angle drawn exaggerated, labelled not to scale; 3 degrees per HB 39 (David, 17 Dec 2026).",
+ "live": {
+  "released": "2026-12-19T19:49Z",
+  "instagram": "https://www.instagram.com/reel/DhJHzhXIFpW/",
+  "tiktok": "https://www.tiktok.com/@dc.inspect/video/7721105223581781255",
+  "youtube": "https://www.youtube.com/shorts/-ohP4kzqz40"
+ }
 }

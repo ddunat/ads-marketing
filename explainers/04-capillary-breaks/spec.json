@@ -1,0 +1,28 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "lap.mp4", "start": 0.0, "end": 4.1, "ai": true, "hook": "Rain can run uphill.\\NHere's how it gets in."},
+  {"src": "diag.mp4", "in": 0.0, "start": 4.1, "end": 11.8},
+  {"src": "diag.mp4", "in": 7.7, "start": 11.8, "end": 26.4},
+  {"src": "diag.mp4", "in": 22.3, "start": 26.4, "end": 31.4},
+  {"src": "inspector.mp4", "in": 0.1, "start": 31.4, "end": 37.2, "ai": true}
+ ],
+ "tail": {"src": "diag.mp4", "in": 27.3, "dur": 3.0},
+ "captions": [
+  [0.06, 1.60, "Here's something most people don't know:"],
+  [2.16, 3.70, "water can climb uphill."],
+  [4.26, 6.14, "Press two sheets of metal tight together,"],
+  [6.40, 9.68, "and rain gets drawn into the gap between them, and keeps on travelling."],
+  [10.12, 11.36, "That's capillary action."],
+  [11.90, 15.22, "So wherever roof sheets lap, and wherever a flashing sits on the roof,"],
+  [15.54, 17.24, "the metal needs a capillary break:"],
+  [17.58, 20.60, "a small fold or gap that's too wide for the water to bridge."],
+  [21.02, 23.04, "The roofing handbook, HB 39,"],
+  [23.20, 26.22, "and AS 1562.1 both call for it."],
+  [26.62, 28.76, "Leave it out, and water creeps past the lap,"],
+  [29.10, 31.16, "under the flashing, and into the roof space."],
+  [31.64, 34.32, "On an inspection, we check the laps and the flashing edges,"],
+  [34.62, 37.04, "and we look underneath for the stains it leaves behind."]
+ ]
+}

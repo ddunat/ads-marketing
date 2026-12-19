@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.lbl{position:absolute;font-size:36px;font-weight:700;line-height:1.15}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;color:#FAFBFF;font-weight:800}
+.ok{color:#22C3FF}
+svg{position:absolute;left:0;top:0}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb">Building inspection explainer</div>
+  <div class="h" id="hd">Water can climb uphill</div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(540 950) scale(1.25) translate(-540 -950)">
+    <!-- water in the gap (drawn first, under the sheets) -->
+    <polygon id="gapW" points="" fill="#22C3FF"/>
+    <!-- lower (downhill) sheet: plain, and with a capillary break -->
+    <path id="lowPlain" d="M440 920.8 L960 983.2" stroke="#9DA2B3" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path id="lowBreak" d="M440 920.8 L540 932.8 L555 962.8 L590 967 L605 941.8 L960 983.2" stroke="#9DA2B3" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- upper (uphill) sheet laps over it -->
+    <path d="M120 864 L640 926.4" stroke="#3483FA" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <!-- ceiling line of the roof space -->
+    <path d="M120 1250 H960" stroke="#6E7180" stroke-width="6"/>
+    <text x="540" y="1300" fill="#6E7180" font-size="30" font-weight="700" text-anchor="middle" font-family="Manrope">roof space</text>
+    <text x="150" y="830" fill="#6E7180" font-size="28" font-weight="700" font-family="Manrope">uphill</text>
+    <text x="960" y="1040" fill="#6E7180" font-size="28" font-weight="700" text-anchor="end" font-family="Manrope">downhill</text>
+    <!-- uphill arrow -->
+    <g id="upArrow"><path d="M640 990 L470 970" stroke="#FAFBFF" stroke-width="5" fill="none"/><path d="M470 970 l24 -12 M470 970 l20 16" stroke="#FAFBFF" stroke-width="5" fill="none"/></g>
+    <circle id="breakRing" cx="572" cy="952" r="52" fill="none" stroke="#22C3FF" stroke-width="6"/>
+    <g id="rain" fill="#22C3FF"></g>
+    <g id="drip" fill="#22C3FF"></g>
+    <ellipse id="stain" cx="440" cy="1250" rx="0" ry="0" fill="rgba(34,195,255,.35)"/>
+  </g></svg>
+  <div class="lbl" id="lTop" style="left:150px;top:690px"><span class="pill">Roof sheet</span></div>
+  <div class="lbl" id="lLow" style="left:690px;top:1080px"><span class="pill">Next sheet</span></div>
+  <div class="lbl" id="std" style="left:90px;top:400px"><span class="pill" style="font-size:52px">HB 39</span> <span class="pill" style="font-size:52px">AS 1562.1</span></div>
+  <div class="lbl" id="l0" style="left:90px;top:400px;width:900px">A tight gap <span class="ok">pulls water in</span></div>
+  <div class="lbl" id="l1" style="left:90px;top:520px;width:900px">A <span class="ok">capillary break</span> at every lap</div>
+  <div class="lbl" id="l2" style="left:90px;top:580px;width:900px">and flashing: a gap <span class="ok">too wide to bridge</span></div>
+  <div class="lbl" id="l3" style="left:90px;top:400px;width:900px">Water creeps past the lap</div>
+  <div class="lbl" id="l4" style="left:90px;top:460px;width:900px">and into the <span class="ok">roof space</span></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:690px;width:520px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=7.7, B=14.6, C=5.0;   /* scenes: capillary action / the standard / no break; then 3 s end card */
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+function yl(x){return 920.8+(x-440)*0.12}
+function gap(xa){ /* water film between sheets from x=640 back uphill to xa */
+  var pts=[];for(var x=640;x>=xa;x-=20)pts.push(x+','+(yl(x)-4).toFixed(1));pts.push(xa+','+(yl(xa)-4).toFixed(1));
+  for(var x=xa;x<=640;x+=20)pts.push(x+','+(yl(x)-17).toFixed(1));pts.push('640,'+(yl(640)-17).toFixed(1));
+  el('gapW').setAttribute('points',xa<640?pts.join(' '):'');}
+function col(g,n,x0,x1,y0,len,t,speed,seed,w,h){var s='';function hh(k){var v=Math.sin(k*127.1+seed*311.7)*43758.5453;return v-Math.floor(v)}
+  for(var i=0;i<n;i++){var y=y0+((t*speed+hh(i+0.5)*len)%len);var x=x0+(x1-x0)*hh(i+7.3);s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w+'" height="'+h+'" rx="4"/>'}g.innerHTML=s}
+function all0(){['hd','lTop','lLow','std','l0','l1','l2','l3','l4','upArrow','breakRing','lowBreak','stain'].forEach(function(i){op(i,0)});
+  el('lowPlain').style.opacity=1;el('rain').innerHTML='';el('drip').innerHTML='';gap(640);el('stain').setAttribute('rx',0);el('stain').setAttribute('ry',0);}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    el('eb').textContent='Building inspection explainer';el('hd').innerHTML='Water can climb uphill';
+    op('hd',p(t,0,.5));op('lTop',p(t,.8,1.3));op('lLow',p(t,1.2,1.7));
+    col(el('rain'),8,200,900,560,240,t,520,.21,6,30);
+    var g=p(t,A*0.35,A-0.3);gap(640-150*g);op('l0',p(t,A*0.35,A*0.35+.5));op('upArrow',p(t,A*0.35,A*0.35+.5));
+    return;}
+  t-=A;
+  if(t<B){
+    el('eb').textContent='What the standard asks for';el('hd').innerHTML='The capillary break';
+    op('hd',1);op('lTop',1);op('lLow',1);op('std',p(t,10.4,10.9));
+    var k=p(t,4.5,5.5);op('lowBreak',k);el('lowPlain').style.opacity=1-k;
+    op('l1',p(t,4.5,5.0));op('l2',p(t,7.3,7.8));op('breakRing',p(t,7.3,7.8));op('l0',1-p(t,4.0,4.5));
+    col(el('rain'),8,200,900,740,110,t,520,.21,6,30);
+    gap(490+110*p(t,5.0,7.0));
+    return;}
+  t-=B;
+  if(t<C){
+    el('eb').textContent='Without one';el('hd').innerHTML='No break?';
+    op('hd',1);op('lTop',1);op('lLow',1);
+    op('l3',p(t,0.2,0.7));op('l4',p(t,3.6,4.1));
+    col(el('rain'),8,200,900,740,110,t,520,.21,6,30);
+    gap(640-200*p(t,0.2,2.0));
+    if(t>2.0) col(el('drip'),4,432,448,930,300,t-2.0,360,.57,10,26);
+    var s=p(t,2.6,C-0.2);op('stain',1);el('stain').setAttribute('rx',150*s);el('stain').setAttribute('ry',22*s);
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=C;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>
