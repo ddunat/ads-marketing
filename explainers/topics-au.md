@@ -21,7 +21,7 @@ Status: `todo` → `drafted YYYY-MM-DD` → `live` / `rejected`.
 | 3 | Parapet cappings must fall back onto the roof | HB 39 | 3° fall to the roof side (David, 17 Dec 2026, firm) | live 2026-12-19: [IG](https://www.instagram.com/reel/DhJHzhXIFpW/) · [TikTok](https://www.tiktok.com/@dc.inspect/video/7721105223581781255) · [YouTube](https://www.youtube.com/shorts/-ohP4kzqz40) |
 | 4 | Capillary breaks in roof flashings and laps | HB 39, AS 1562.1 | none | drafted 2026-12-20 |
 | 5 | Ridge capping: bedding, pointing and weep gaps | AS 2050 | none: **David to say what he means by "roofing ridge weep holes"** (confirm) | todo |
-| 6 | Weep holes: what they do and why burying them is a defect | NCC Housing Provisions, AS 4773 | none | todo |
+| 6 | Weep holes: what they do and why burying them is a defect | NCC Housing Provisions, AS 4773 | none | drafted 2026-12-21 |
 | 7 | Weep hole and DPC clearance to finished ground | NCC Housing Provisions | 150 mm to ground, 75 mm to paving (confirm) | todo |
 | 8 | Damp-proof course: how it should be installed | AS 4773.2 / AS 3700, NCC | none | todo |
 | 9 | Bridged DPCs: garden beds, paving and render | NCC Housing Provisions | none | todo |

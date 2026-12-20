@@ -1,0 +1,28 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "drain.mp4", "start": 0.0, "end": 3.6, "ai": true, "hook": "Block these gaps\\Nand the wall can't drain."},
+  {"src": "diag.mp4", "in": 0.0, "start": 3.6, "end": 11.3},
+  {"src": "diag.mp4", "in": 7.7, "start": 11.3, "end": 21.0},
+  {"src": "diag.mp4", "in": 17.4, "start": 21.0, "end": 28.4},
+  {"src": "inspector.mp4", "in": 0.9, "start": 28.4, "end": 33.15, "ai": true}
+ ],
+ "tail": {"src": "diag.mp4", "in": 24.8, "dur": 3.0},
+ "captions": [
+  [0.10, 2.22, "See those little gaps in the bottom row of the brickwork?"],
+  [2.64, 3.42, "They're not a mistake."],
+  [3.72, 5.86, "They're weep holes, and on a brick veneer home,"],
+  [6.00, 7.14, "they matter more than you'd think."],
+  [7.78, 10.54, "Rain soaks through the bricks, runs down the cavity behind them,"],
+  [10.80, 12.66, "and lands on a flashing at the base of the wall."],
+  [13.14, 15.16, "The weep holes are how that water gets back out."],
+  [15.72, 17.76, "The National Construction Code's Housing Provisions,"],
+  [17.96, 20.66, "and AS 4773, both call for them."],
+  [21.22, 24.34, "Fill them with mortar, render over them, or bury them under a garden bed,"],
+  [24.64, 26.00, "and the water has nowhere to go,"],
+  [26.34, 28.02, "except into the frame and the floor."],
+  [28.66, 30.60, "On an inspection, we walk every wall"],
+  [30.64, 32.96, "and check the weep holes are there, open and clear."]
+ ]
+}

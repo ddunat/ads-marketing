@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.lbl{position:absolute;font-size:36px;font-weight:700;line-height:1.15}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;color:#FAFBFF;font-weight:800}
+.ok{color:#22C3FF}
+svg{position:absolute;left:0;top:0}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb">Building inspection explainer</div>
+  <div class="h" id="hd">What is a weep hole?</div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(560 1020) scale(1.25) translate(-560 -1000)">
+    <!-- slab and footing -->
+    <rect x="140" y="1180" width="380" height="90" fill="#40424D"/>
+    <rect x="510" y="1210" width="140" height="60" fill="#40424D"/>
+    <!-- ground outside -->
+    <path d="M650 1240 H980" stroke="#6E7180" stroke-width="6"/>
+    <!-- timber frame -->
+    <rect x="380" y="650" width="60" height="530" fill="none" stroke="#9DA2B3" stroke-width="6"/>
+    <rect id="wetFrame" x="383" y="1180" width="54" height="0" fill="rgba(34,195,255,.45)"/>
+    <!-- brick skin -->
+    <g id="bricks" stroke="#1E1E24" stroke-width="6" fill="#6E7180"></g>
+    <!-- water pooling in the cavity -->
+    <rect id="pool" x="443" y="1150" width="77" height="0" fill="#22C3FF" opacity=".85"/>
+    <!-- flashing -->
+    <path d="M446 1030 V1115 L520 1146 H648" stroke="#3483FA" stroke-width="8" fill="none" stroke-linejoin="round"/>
+    <!-- weep hole: open gap in the bottom course -->
+    <rect id="weep" x="566" y="1152" width="18" height="56" fill="#1E1E24"/>
+    <rect id="weepFill" x="566" y="1152" width="18" height="56" fill="#9DA2B3"/>
+    <circle id="weepRing" cx="575" cy="1180" r="48" fill="none" stroke="#22C3FF" stroke-width="6"/>
+    <!-- garden bed -->
+    <path id="bed" d="M630 1240 L630 1120 Q 760 1100 980 1150 L980 1240 Z" fill="#40424D" stroke="#6E7180" stroke-width="4"/>
+    <g id="run" fill="#22C3FF"></g>
+    <g id="out" fill="#22C3FF"></g>
+    <text x="260" y="1295" fill="#6E7180" font-size="30" font-weight="700" text-anchor="middle" font-family="Manrope">inside</text>
+    <text x="820" y="1295" fill="#6E7180" font-size="30" font-weight="700" text-anchor="middle" font-family="Manrope">outside</text>
+  </g></svg>
+  <div class="lbl" id="lFrame" style="left:120px;top:720px"><span class="pill">Frame</span></div>
+  <div class="lbl" id="lBrick" style="left:700px;top:720px"><span class="pill">Bricks</span></div>
+  <div class="lbl" id="lFlash" style="left:700px;top:1040px"><span class="pill">Flashing</span></div>
+  <div class="lbl" id="lWeep" style="left:700px;top:1040px"><span class="pill">Weep hole</span></div>
+  <div class="lbl" id="std" style="left:90px;top:390px"><span class="pill" style="font-size:44px">NCC Housing Provisions</span> <span class="pill" style="font-size:44px">AS 4773</span></div>
+  <div class="lbl" id="l0" style="left:90px;top:400px;width:900px">Rain soaks <span class="ok">through the bricks</span></div>
+  <div class="lbl" id="l1" style="left:90px;top:470px;width:900px">The <span class="ok">flashing</span> catches it,</div>
+  <div class="lbl" id="l2" style="left:90px;top:515px;width:900px">the <span class="ok">weep holes</span> let it out</div>
+  <div class="lbl" id="l3" style="left:90px;top:400px;width:900px">Mortar, render or a garden bed</div>
+  <div class="lbl" id="l4" style="left:90px;top:450px;width:900px">traps the water <span class="ok">against the frame</span></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:690px;width:520px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=7.7, B=9.7, C=7.4;   /* scenes: what it is / the standard / blocked; then 3 s end card */
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+(function(){var s='';for(var r=0;r<9;r++){var y=650+r*62,off=(r%2)*55;for(var x=520-off;x<630;x+=110){var x0=Math.max(x,520),x1=Math.min(x+110,630);if(x1-x0>4)s+='<rect x="'+x0+'" y="'+y+'" width="'+(x1-x0)+'" height="62"/>';}}el('bricks').innerHTML=s;})();
+function hh(k,seed){var v=Math.sin(k*127.1+seed*311.7)*43758.5453;return v-Math.floor(v)}
+function stream(g,n,t,pathFn,seed){var s='';for(var i=0;i<n;i++){var u=((t*0.45)+hh(i+0.5,seed))%1;var q=pathFn(u);if(q)s+='<rect x="'+(q[0]-4).toFixed(1)+'" y="'+(q[1]-12).toFixed(1)+'" width="9" height="22" rx="4"/>';}g.innerHTML=s}
+/* water down the back of the bricks, along the flashing, out the weep hole */
+function pathOut(u){if(u<0.6){return [507,700+u/0.6*430];}if(u<0.8){var k=(u-0.6)/0.2;return [507+k*68,1130+k*10];}var k=(u-0.8)/0.2;return [600+k*20,1150+k*80];}
+/* blocked: water down the back of the bricks into the cavity */
+function pathIn(u){return [507,700+u*430];}
+function all0(){['hd','lFrame','lBrick','lFlash','lWeep','std','l0','l1','l2','l3','l4','weepRing','weepFill','bed'].forEach(function(i){op(i,0)});
+  el('run').innerHTML='';el('out').innerHTML='';el('pool').setAttribute('height',0);el('pool').setAttribute('y',1150);el('wetFrame').setAttribute('height',0);el('wetFrame').setAttribute('y',1180);}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    el('eb').textContent='Building inspection explainer';el('hd').innerHTML='What is a weep hole?';
+    op('hd',p(t,0,.5));op('lBrick',p(t,1.5,1.5+.5));op('lFrame',p(t,1.5+.3,1.5+.8));
+    op('weepRing',p(t,0.6,1.1));
+    op('l0',p(t,4.2,4.2+.5));
+    if(t>4.2) stream(el('run'),8,t-4.2,function(u){return u<0.6?pathOut(u):null},.3);
+    return;}
+  t-=A;
+  if(t<B){
+    el('eb').textContent='What the standard asks for';el('hd').innerHTML='The way out';
+    op('hd',1);op('lBrick',1);op('lFrame',1);op('l0',0);
+    op('lFlash',p(t,0,.5)*(1-p(t,2.0,2.0+.4)));op('lWeep',p(t,2.0,2.0+.5));op('weepRing',p(t,2.0,2.0+.5));
+    op('l1',p(t,0,.5));op('l2',p(t,2.0,2.0+.5));
+    op('std',0);
+    stream(el('out'),10,t,pathOut,.3);
+    if(t>4.5){op('l1',1-p(t,4.5,4.5+.3));op('l2',1-p(t,4.5,4.5+.3));op('std',p(t,4.5+.3,4.5+.8));}
+    return;}
+  t-=B;
+  if(t<C){
+    el('eb').textContent='When they are blocked';el('hd').innerHTML='Blocked weep holes?';
+    op('hd',1);op('lBrick',1);op('lFrame',1);op('lWeep',1);
+    var b=p(t,0.2,1.2);op('bed',b);op('weepFill',b);
+    op('l3',p(t,0.2,0.7));op('l4',p(t,4.4,4.4+.5));
+    stream(el('run'),10,t,pathIn,.3);
+    var w=p(t,1.0,C-0.3);el('pool').setAttribute('y',1150-80*w);el('pool').setAttribute('height',80*w);
+    var f=p(t,4.4,C-0.2);el('wetFrame').setAttribute('y',1180-160*f);el('wetFrame').setAttribute('height',160*f);
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=C;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>
