@@ -80,7 +80,7 @@ These are new cells, not new versions. The weekly run takes them from the top.
 3. **Problem aware × Approval.**
    - "Your parents/partner will ask: did you get it inspected?"
    - Social proof of doing it properly.
-4. **Solution aware × Comfort.**
+4. ~~**Solution aware × Comfort.**~~ Built 21 Dec as AU P6 (call ad, creative/round10, pre-purchase call ad set 120253742627380220, paused).
    - Contrast: we deliver the report the same day we inspect, while a typical report takes days.
    - No competitor names.
 5. **Most aware × Winning: just the offer.**
@@ -105,6 +105,11 @@ These are new cells, not new versions. The weekly run takes them from the top.
    - Same-day written report line, not the leak guarantee.
 5. ~~**Most aware × Safety: just the offer.**~~ Built 8 Dec as HR O1–O3 (creative/round8, ad set 120255218246400195, paused).
    - "Hitno curenje? Dolazimo isti dan. Bez izvora, detekciju ne plaćate." (Urgent leak? We come the same day. No source found, you don't pay for the detection.)
+
+6. ~~**Unaware × Loss: before you renovate the bathroom.**~~ Built 21 Dec as HR R1–R2 (creative/round10, ad set 120255432023020195, paused). Jeremy 8 each.
+   - "Nove pločice preko vlage?" / "Majstor dolazi za dva tjedna?"
+   - Renovators with no active leak yet: check under the old tiles before new ones go on. Same-day written report line, NOT the leak guarantee.
+7. **Next HR cell (open):** to be picked next run.
 
 ## Testing structure
 - **New ads:** each new angle gets its own ad set, holding 3 versions of that angle.
