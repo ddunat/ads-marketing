@@ -1,0 +1,44 @@
+{
+ "hr-r1-nove-plocice": {
+  "market": "HR",
+  "title": "HR R1 · Renovacija: nove pločice na staru cijev? (carousel)",
+  "primary_text": "Renovirate kupaonicu? Prije nego što padnu nove pločice, provjerite što je ispod. 🛁\n\nSkrivena vlaga ili curenje ispod starih pločica ne nestaje s renovacijom. Samo se zatvori ispod nove.\n\nTermovizijom, mjeračem vlage i kamerom za odvode provjerimo zidove, pod i odvode, bez razbijanja. Pisani izvještaj dobijete isti dan, pa majstoru date jasan plan.\n\n⭐ 13 Google ocjena, sve 5 zvjezdica · 25+ godina iskustva\n\nZatražite besplatnu ponudu 👇",
+  "headline": "Provjera prije novih pločica",
+  "cards": [
+   "Nove pločice|preko vlage?|Provjerite prije renovacije.",
+   "Vlaga ispod pločica|ne nestaje|Samo se zatvori ispod nove.",
+   "Provjerimo zidove,|pod i odvode|Termovizija, mjerač vlage, kamera. Bez razbijanja.",
+   "Pisani izvještaj|isti dan|Majstoru date jasan plan.",
+   "13 Google ocjena,|sve 5 zvjezdica|25+ godina iskustva"
+  ],
+  "jeremy": 8
+ },
+ "hr-r2-prije-majstora": {
+  "market": "HR",
+  "title": "HR R2 · Renovacija: prije majstora za pločice (carousel)",
+  "primary_text": "Majstor za pločice dolazi za dva tjedna? Prvo provjerite što je ispod starih. 🔍\n\nAko ispod pločica postoji vlaga ili curenje, nova kupaonica to samo prekrije. Otkriva se tek kad se pojavi mrlja na novim pločicama.\n\nProvjerimo termovizijom, mjeračem vlage i kamerom za odvode, bez razbijanja. Isti dan dobijete pisani izvještaj, pa majstoru date jasan plan.\n\n⭐ 13 Google ocjena, sve 5 zvjezdica · 25+ godina iskustva\n\nZatražite besplatnu ponudu 👇",
+  "headline": "Prvo provjera, onda pločice",
+  "cards": [
+   "Majstor dolazi|za dva tjedna?|Prvo provjerite što je ispod.",
+   "Nova kupaonica|samo prekrije|Vlagu i curenje ispod starih pločica.",
+   "Mrlja na|novim pločicama|Vlaga je ostala ispod.",
+   "Provjera bez|razbijanja|Pisani izvještaj isti dan. Majstoru date jasan plan.",
+   "13 Google ocjena,|sve 5 zvjezdica|25+ godina iskustva"
+  ],
+  "jeremy": 8
+ },
+ "au-p6-same-day": {
+  "market": "AU",
+  "title": "AU P6 · Same-day report vs waiting days (call ad)",
+  "primary_text": "Buying a home? The report shouldn't be the thing you're waiting on. ⏱️\n\nA lot of pre-purchase reports take days to arrive. Cooling-off runs out fast, and auction day won't move.\n\nWe hand you your report the same day we inspect, in plain English.\n\n✅ Your report the same day we inspect, or your money back.\n⭐ BPC registered building inspectors and qualified trades · 529 Google reviews, 4.9 stars\n\nDavid Dunat, Director · DBU-66182\n\n📞 Call us now, Mon–Fri 8am–6pm 👇",
+  "headline": "Your report the same day we inspect",
+  "cards": [
+   "Waiting days|for a report?|Your deadline won't wait.",
+   "Auction day|won't move.|Your report has to be ready before you bid.",
+   "Your report|the same day|we inspect. Plain English.",
+   "Same-day report.|Or your money back.|In writing.",
+   "529 Google reviews,|4.9 stars|BPC registered inspectors"
+  ],
+  "jeremy": 8
+ }
+}

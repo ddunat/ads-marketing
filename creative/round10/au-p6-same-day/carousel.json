@@ -1,0 +1,59 @@
+{
+ "out_dir": "../renders/au-p6-same-day",
+ "cards": [
+  {
+   "photo": "../img-ai/p6-1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Waiting days|for a report?",
+   "sub": "Your deadline won't wait.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/p6-2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Auction day|won't move.",
+   "sub": "Your report has to be ready before you bid.",
+   "pos": "top",
+   "size": 56
+  },
+  {
+   "photo": "../img-ai/p6-3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Your report|the same day",
+   "sub": "we inspect. Plain English.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "GUARANTEE",
+   "headline": "Same-day report.|Or your money back.",
+   "lines": [
+    "Pre-purchase inspection",
+    "Report the same day"
+   ],
+   "sub": "In writing.",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "529 Google reviews|4.9 stars",
+   "lines": [
+    "Same-day report",
+    "Call us Mon–Fri 8am–6pm"
+   ],
+   "sub": "BPC registered inspectors"
+  }
+ ]
+}

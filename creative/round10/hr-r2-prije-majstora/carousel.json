@@ -1,0 +1,60 @@
+{
+ "out_dir": "../renders/hr-r2-prije-majstora",
+ "cards": [
+  {
+   "photo": "../img-ai/r2-1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Majstor dolazi|za dva tjedna?",
+   "sub": "Prvo provjerite što je ispod.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "ISPOD PLOČICA",
+   "headline": "Nova kupaonica|samo prekrije",
+   "lines": [
+    "Vlagu ispod starih pločica",
+    "Curenje u zidu ili podu"
+   ],
+   "sub": "Ne nestaje s renovacijom",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/r2-2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Mrlja na|novim pločicama",
+   "sub": "Vlaga je ostala ispod.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/r2-3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Provjera bez|razbijanja",
+   "sub": "Isti dan: izvještaj i plan za majstora.",
+   "pos": "top",
+   "size": 56
+  },
+  {
+   "cta": true,
+   "headline": "13 Google ocjena,|sve 5 zvjezdica",
+   "lines": [
+    "Termovizija i mjerač vlage",
+    "Kamera za odvode",
+    "Zatražite besplatnu ponudu"
+   ],
+   "sub": "25+ godina iskustva"
+  }
+ ]
+}

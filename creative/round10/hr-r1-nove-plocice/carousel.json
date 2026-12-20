@@ -1,0 +1,61 @@
+{
+ "out_dir": "../renders/hr-r1-nove-plocice",
+ "cards": [
+  {
+   "photo": "../img-ai/r1-1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Nove pločice|preko vlage?",
+   "sub": "Provjerite prije renovacije.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/r1-2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Vlaga ispod pločica|ne nestaje",
+   "sub": "Samo se zatvori ispod nove.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/r1-3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Provjerimo zidove,|pod i odvode",
+   "sub": "Termovizija, mjerač vlage, kamera.",
+   "pos": "top",
+   "size": 56
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "PISANI IZVJEŠTAJ",
+   "headline": "Pisani izvještaj|isti dan",
+   "lines": [
+    "Termovizija",
+    "Mjerač vlage",
+    "Kamera za odvode"
+   ],
+   "sub": "Majstoru date jasan plan",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "13 Google ocjena,|sve 5 zvjezdica",
+   "lines": [
+    "Provjera bez razbijanja",
+    "Pisani izvještaj isti dan",
+    "Zatražite besplatnu ponudu"
+   ],
+   "sub": "25+ godina iskustva"
+  }
+ ]
+}
