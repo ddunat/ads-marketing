@@ -1,0 +1,27 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "damp.mp4", "start": 0.0, "end": 3.2, "ai": true, "hook": "This is water climbing\\Nup through the bricks."},
+  {"src": "diag.mp4", "in": 0.0, "start": 3.2, "end": 9.5},
+  {"src": "diag.mp4", "in": 6.3, "start": 9.5, "end": 23.6},
+  {"src": "diag.mp4", "in": 20.4, "start": 23.6, "end": 28.8},
+  {"src": "inspector.mp4", "in": 0.9, "start": 28.8, "end": 33.4, "ai": true}
+ ],
+ "tail": {"src": "diag.mp4", "in": 25.6, "dur": 3.0},
+ "captions": [
+  [0.10, 1.06, "Bricks drink water."],
+  [1.52, 4.62, "Stand a brick wall in wet ground, and the moisture soaks upwards,"],
+  [4.88, 5.70, "just like a sponge."],
+  [6.08, 7.10, "That's rising damp."],
+  [7.46, 10.54, "The fix is built in from day one: a damp-proof course."],
+  [10.86, 13.20, "It's a membrane laid right through the wall near the base,"],
+  [13.44, 16.60, "the full width of the brickwork, lapped and sealed at every join,"],
+  [16.80, 18.38, "and kept clear of the ground outside."],
+  [18.74, 23.56, "AS 4773.2 and AS 3700 set out how it goes in."],
+  [23.84, 26.80, "Leave a gap, stop it short, or let the soil climb over it,"],
+  [27.06, 28.62, "and the damp walks straight past."],
+  [28.98, 31.60, "On an inspection, we look for it at the base of every wall,"],
+  [31.86, 33.22, "and we check nothing's bridging it."]
+ ]
+}
