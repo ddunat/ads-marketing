@@ -4,6 +4,17 @@
  "drafted": "2026-12-22",
  "ghl_post_id": "6b29840a3935dd1e8d38fcf0",
  "cdn": "https://files.leadconnectorhq.com/file/6b29840a4175dfc20abf3af1/dc-explainer-08-damp-proof-course.mp4",
- "arcads": {"voice": "6ef54429-b29a-4360-bffc-04430a48d014", "damp_shot": "d08c67c9-3a7f-4f3d-9820-65df5a17db52", "inspector_shot": "696a12c3-2edc-47bc-afc0-c35c3af3bfea", "diagrams": "0475b05d-22d9-442a-9713-d8db53cc7196"},
- "notes": "No figures. Standards named: AS 4773.2, AS 3700. Topic 7 skipped: its clearances are still marked confirm."
+ "arcads": {
+  "voice": "6ef54429-b29a-4360-bffc-04430a48d014",
+  "damp_shot": "d08c67c9-3a7f-4f3d-9820-65df5a17db52",
+  "inspector_shot": "696a12c3-2edc-47bc-afc0-c35c3af3bfea",
+  "diagrams": "0475b05d-22d9-442a-9713-d8db53cc7196"
+ },
+ "notes": "No figures. Standards named: AS 4773.2, AS 3700. Topic 7 skipped: its clearances are still marked confirm.",
+ "live": {
+  "released": "2026-12-22T19:49Z",
+  "instagram": "https://www.instagram.com/reel/DhQ2LCIq0Il/",
+  "tiktok": "https://www.tiktok.com/@dc.inspect/video/7722218418773953800",
+  "youtube": "https://www.youtube.com/shorts/QuknvLxTEa0"
+ }
 }

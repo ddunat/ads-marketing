@@ -1,0 +1,29 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "bed.mp4", "start": 0.0, "end": 3.6, "ai": true, "hook": "This garden bed is a bridge\\Nfor damp to climb the wall."},
+  {"src": "diag.mp4", "in": 0.0, "start": 3.6, "end": 7.3},
+  {"src": "diag.mp4", "in": 3.7, "start": 7.3, "end": 19.1},
+  {"src": "diag.mp4", "in": 15.5, "start": 19.1, "end": 24.6},
+  {"src": "bed.mp4", "in": 1.5, "start": 24.6, "end": 29.0, "ai": true},
+  {"src": "inspector.mp4", "in": 1.6, "start": 29.0, "end": 32.65, "ai": true}
+ ],
+ "tail": {"src": "diag.mp4", "in": 21.0, "dur": 3.0},
+ "captions": [
+  [0.04, 3.28, "A damp-proof course only works if the damp has to go through it."],
+  [3.72, 7.00, "The trouble starts when something lets the moisture go around it instead."],
+  [7.46, 9.00, "Heap a garden bed up against the wall,"],
+  [9.32, 10.88, "lay paving over the top of the course,"],
+  [11.22, 13.26, "or run render down past it to the ground,"],
+  [13.56, 14.46, "and you've built a bridge."],
+  [14.98, 17.36, "Moisture climbs that bridge, skips the membrane,"],
+  [17.40, 18.76, "and soaks into the wall above."],
+  [19.20, 22.46, "The NCC Housing Provisions want the damp-proof course left clear,"],
+  [22.70, 24.32, "with nothing touching the wall across it."],
+  [24.70, 26.52, "And it often happens years after the build,"],
+  [26.72, 28.62, "with a new garden or a fresh coat of render."],
+  [29.08, 31.12, "On an inspection, we walk every wall"],
+  [31.16, 32.50, "and look for anything bridging it."]
+ ]
+}

@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.lbl{position:absolute;font-size:36px;font-weight:700;line-height:1.15;white-space:nowrap}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;color:#FAFBFF;font-weight:800}
+.ok{color:#22C3FF}
+svg{position:absolute;left:0;top:0}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb">Building inspection explainer</div>
+  <div class="h" id="hd">Around, not through</div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(530 1040) scale(1.25) translate(-530 -1000)">
+    <rect x="380" y="1220" width="300" height="80" fill="#40424D"/>
+    <path d="M90 1235 H380" stroke="#6E7180" stroke-width="6"/>
+    <path d="M680 1205 H990" stroke="#6E7180" stroke-width="6"/>
+    <g id="bricks" stroke="#1E1E24" stroke-width="6" fill="#6E7180"></g>
+    <!-- damp held below the course, and damp that got above it -->
+    <rect x="420" y="1126" width="220" height="94" fill="#22C3FF" opacity=".45"/>
+    <rect id="dampUp" x="420" y="1114" width="220" height="0" fill="#22C3FF" opacity=".45"/>
+    <rect id="dpc" x="410" y="1114" width="240" height="12" rx="3" fill="#22C3FF"/>
+    <!-- the three bridges -->
+    <path id="bed" d="M640 1205 L640 1080 Q 760 1085 990 1170 L990 1205 Z" fill="#40424D" stroke="#9DA2B3" stroke-width="4"/>
+    <g id="pave"><rect x="640" y="1130" width="350" height="75" fill="#40424D"/><rect x="640" y="1094" width="350" height="36" fill="#9DA2B3" stroke="#1E1E24" stroke-width="4"/></g>
+    <rect id="render" x="640" y="640" width="18" height="565" fill="#BCBFCC"/>
+    <circle id="ring" cx="648" cy="1120" r="46" fill="none" stroke="#FAFBFF" stroke-width="5"/>
+    <g id="arrows" stroke="#FAFBFF" stroke-width="5" fill="none"></g>
+  </g></svg>
+  <div class="lbl" id="lDpc" style="left:690px;top:1010px"><span class="pill">Damp-proof course</span></div>
+  <div class="lbl" id="lBridge" style="left:720px;top:860px"><span class="pill" id="lBridgeT">Garden bed</span></div>
+  <div class="lbl" id="std" style="left:90px;top:390px"><span class="pill" style="font-size:44px">NCC Housing Provisions</span></div>
+  <div class="lbl" id="l0" style="left:90px;top:400px">It only stops damp that has</div>
+  <div class="lbl" id="l0b" style="left:90px;top:445px">to go <span class="ok">through it</span></div>
+  <div class="lbl" id="l1" style="left:90px;top:400px">Moisture <span class="ok">climbs the bridge</span></div>
+  <div class="lbl" id="l2" style="left:90px;top:445px">and skips the membrane</div>
+  <div class="lbl" id="l3" style="left:90px;top:490px">Left clear, with <span class="ok">nothing touching</span></div>
+  <div class="lbl" id="l4" style="left:90px;top:535px">the wall across it</div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:690px;width:520px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=3.7, B=11.8, C=5.5;   /* scenes: through / three bridges / left clear; then 3 s end card */
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+(function(){var s='';for(var r=0;r<10;r++){var y=640+r*58,off=(r%2)*55;for(var x=420-off;x<640;x+=110){var x0=Math.max(x,420),x1=Math.min(x+110,640);if(x1-x0>4)s+='<rect x="'+x0+'" y="'+y+'" width="'+(x1-x0)+'" height="58"/>';}}el('bricks').innerHTML=s;})();
+function up(h){el('dampUp').setAttribute('y',1114-h);el('dampUp').setAttribute('height',h);}
+function arrows(pts,t){var s='';pts.forEach(function(q,i){var k=((t*0.6)+i*0.33)%1;var x=q[0],y=q[1]-k*q[2];s+='<path d="M'+x+' '+(y+40)+' V'+y+' M'+(x-12)+' '+(y+14)+' L'+x+' '+y+' L'+(x+12)+' '+(y+14)+'" opacity="'+(1-k).toFixed(2)+'"/>';});el('arrows').innerHTML=s;}
+function all0(){['hd','lDpc','lBridge','std','l0','l0b','l1','l2','l3','l4','bed','pave','render','ring'].forEach(function(i){op(i,0)});el('arrows').innerHTML='';up(0);}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    el('eb').textContent='Building inspection explainer';el('hd').innerHTML='Around, not through';
+    op('hd',p(t,0,.5));op('lDpc',p(t,.3,.8));op('l0',p(t,.4,.9));op('l0b',p(t,.4,.9));
+    arrows([[470,1210,70],[530,1210,70],[590,1210,70]],t);
+    return;}
+  t-=A;
+  if(t<B){
+    el('eb').textContent='Three common bridges';el('hd').innerHTML='Building a bridge';
+    op('hd',1);op('lDpc',1);
+    var b1=p(t,0.15,0.15+.5)*(1-p(t,2.0,2.0+.4)), b2=p(t,2.0,2.0+.5)*(1-p(t,4.2,4.2+.4)), b3=p(t,4.2,4.2+.5);
+    op('bed',b1);op('pave',b2);op('render',b3);op('ring',Math.max(b1,b2,b3));
+    el('lBridgeT').textContent=t<2.0?'Garden bed':(t<4.2?'Paving':'Render');op('lBridge',Math.max(b1,b2,b3));
+    op('l1',p(t,7.7,7.7+.5));op('l2',p(t,7.7,7.7+.5));
+    up(300*p(t,7.7,B-0.2));
+    if(t>0.15) arrows([[700,1180,200],[760,1170,160]],t);
+    return;}
+  t-=B;
+  if(t<C){
+    el('eb').textContent='What the standard asks for';el('hd').innerHTML='Keep it clear';
+    op('hd',1);op('lDpc',1);
+    op('render',1-p(t,0.2,1.0));up(300*(1-p(t,0.3,1.6)));
+    op('std',p(t,0.2,0.7));op('l3',p(t,2.7,2.7+.5));op('l4',p(t,2.7,2.7+.5));
+    arrows([[470,1210,70],[530,1210,70],[590,1210,70]],t);
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=C;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>
