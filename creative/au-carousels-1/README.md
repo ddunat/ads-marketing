@@ -40,3 +40,18 @@ David: every AU Instant Form lead was unusable. Jeremy: stop using the Instant F
 - Ads (same cards; last line "📞 Call us now, Mon–Fri 8am–6pm 👇"; CALL_NOW → 0483 936 872): P2 `120253742636720220`, C7 `120253742645310220`, C8 `120253742646940220`, C9 `120253742648460220`, C10 `120253742650210220`. Jeremy 8.5 (conversation 1eda3400).
 - **All paused** (David: leave paused to check first). Desk cards `au-call-*` in review. On approval: turn on the call ad + ad set + campaign, and pause the matching old lead-form ad.
 - Jeremy's go-live checks: ad calls must log in GHL, someone answers 8am–6pm, missed-call text-back.
+
+## New Higher-intent forms (2026-12-22)
+David built the two forms from `build/cowork-au-instant-form.md`:
+- Pre-purchase: `1146848588307085` ("AU Pre-purchase · Higher intent · Nov 2026")
+- Construction: `4351356345162854` ("AU Construction stages · Higher intent · Nov 2026")
+
+The live AU ads (P2, C7–C10) were still on the old form 753250670189751. Copies on the new forms were created paused in the same ad sets (Jeremy: duplicate rather than edit in place), on the AU desk as `*-hiform` cards. On approval, pause the matching old-form ad.
+
+| Key | Old ad (old form, live) | New ad (new form, paused) |
+|---|---|---|
+| au-p2-investors | 120253063967190220 | 120254012670280220 |
+| au-c7-frame | 120253063992560220 | 120254012672160220 |
+| au-c8-handover | 120253063995780220 | 120254012672440220 |
+| au-c9-independent | 120253064000390220 | 120254012672590220 |
+| au-c10-package | 120253064004930220 | 120254012672740220 |
