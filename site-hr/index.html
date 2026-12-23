@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>DC Inspect Hrvatska</title>
+<meta name="claude:search" content="Mobile-first Croatian website, with an English switch, for a leak detection and damp testing company in Zagreb, Split, Rijeka and Osijek. Visitors pick their city, choose the symptom they see to learn which test comes first, and prepare a quote request in three taps. Deep blue and hi-vis yellow with a cartoon house mascot wearing headphones. Also a trades landing page or lead-generation site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detekcija curenja vode i ispitivanje vlage bez razbijanja. Zagreb, Split, Rijeka i Osijek.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Paytone+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071827);--ink:light-dark(#06233d,#e8f3fc);--soft:light-dark(#e2f0fa,#12304a);--line:light-dark(#06233d,#4f7b9f);--card:light-dark(#fff,#0d2740);--sea:#0a5596;--deep:#06345f;--hi:#eaf01e;--dark:#06233d;--head:light-dark(#0a5596,#8cc9f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Paytone One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(35px,9.6vw,68px)}h2{font-size:clamp(34px,6vw,52px);color:var(--head)}h3{font-size:22px;line-height:1.15}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(48px,7vw,88px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+.sea{background:var(--sea);color:#fff}.sea h2{color:#fff}
+button,input{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:2px solid var(--dark);border-radius:14px;background:var(--hi);color:var(--dark);font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--dark);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:none}.btn.w{background:#fff}
+:focus-visible{outline:3px solid #1c7dff;outline-offset:3px}
+input[type=text],input[type=tel]{width:100%;min-height:50px;border:2px solid var(--dark);border-radius:12px;padding:8px 14px;background:#fff;color:var(--dark)}
+label{font-weight:600}
+[hidden]{display:none!important}
+/* top */
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:clamp(24px,4vw,44px)}
+header img{height:46px;width:auto}
+.hero{overflow:clip;padding-top:20px;padding-bottom:44px}
+.hg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:8px;align-items:center}
+.hg .m{width:128%;max-width:none;margin-left:-14%}
+.hg p{grid-column:1/-1;font-size:19px;margin:16px 0 22px}
+.chk{grid-column:1/-1;background:#fff;color:var(--dark);border:2px solid var(--dark);border-radius:22px;padding:20px;box-shadow:0 7px 0 var(--deep)}
+.chk label{font:400 22px/1.2 "Paytone One",sans-serif;display:block;margin-bottom:12px}
+.row{display:flex;gap:10px}.row .btn{flex:none}
+.ans{margin-top:14px;padding:16px;border-radius:14px;background:var(--hi);display:grid;gap:12px;animation:pop .28s ease-out}
+.ans b{font:400 21px/1.2 "Paytone One",sans-serif}
+@keyframes pop{from{opacity:0;transform:translateY(-10px)}}
+.facts{background:var(--hi);color:var(--dark);border-block:2px solid var(--dark);font-weight:800}
+.facts ul{list-style:none;margin:0 auto;max-width:1180px;padding:14px max(5vw,18px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 26px}
+/* services */
+.hd{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+.nav{display:flex;gap:10px;flex:none}.nav .btn{width:50px;padding:0}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:none}
+.car article{flex:0 0 min(80%,340px);scroll-snap-align:start;border:2px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.car img,.sym img{aspect-ratio:4/3;object-fit:cover;width:100%;border-bottom:2px solid var(--line)}
+.car div{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.car strong{margin-top:auto;padding-top:8px;font:400 24px/1.1 "Paytone One",sans-serif;color:var(--head)}
+/* estimate */
+.est{display:grid;gap:28px}
+.pan{background:#fff;color:var(--dark);border:2px solid var(--dark);border-radius:24px;padding:22px;box-shadow:0 7px 0 var(--deep);display:grid;gap:20px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button,.opts button{min-height:52px;border:2px solid var(--dark);border-radius:14px;background:#fff;color:var(--dark);font-weight:800;cursor:pointer;padding:8px 12px}
+.seg [aria-pressed=true]{background:var(--sea);color:#fff}
+input[type=range]{width:100%;height:44px;accent-color:var(--sea);cursor:pointer;margin:0}
+.tick{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.tick input{width:26px;height:26px;accent-color:var(--sea);flex:none}
+.tot{background:var(--hi);border-radius:16px;padding:18px;display:grid;gap:4px}
+.tot output{font:400 clamp(46px,10vw,68px)/1 "Paytone One",sans-serif;font-variant-numeric:tabular-nums}
+/* quote */
+.q{display:grid;gap:28px;align-items:center}
+.box{background:var(--hi);color:var(--dark);border:2px solid var(--dark);border-radius:24px;padding:22px;overflow:hidden}
+.bar{height:10px;border-radius:9px;background:#fff;border:2px solid var(--dark);margin-bottom:20px;overflow:hidden}.bar i{display:block;height:100%;width:33%;background:var(--sea);transition:width .3s}
+.step{animation:sl .28s ease-out;display:grid;gap:16px}@keyframes sl{from{opacity:0;transform:translateX(60px)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.step pre{margin:0;white-space:pre-wrap;font:inherit;background:#fff;border-radius:12px;padding:14px;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.back{background:none;border:0;min-height:44px;padding:0;text-decoration:underline;font-weight:600;color:var(--dark);cursor:pointer;justify-self:start}
+/* finds */
+/* faq */
+.faq{display:grid;gap:28px}
+details{border:2px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px}
+summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:10px;border:2px solid var(--dark);display:grid;place-items:center;background:#fff;color:var(--dark);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg);background:var(--hi)}
+details p{padding:0 18px 18px}
+footer{text-align:center}footer .in{display:grid;justify-items:center;gap:20px}
+footer .m{width:230px}footer p{font-size:15px}
+.stick{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;justify-content:center;padding:12px 16px 16px;background:var(--bg);border-top:2px solid var(--line)}
+.stick .btn:last-child{flex:0 1 380px}
+.small{font-size:15px}
+@media(min-width:760px){
+.hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}.hg .m{grid-column:2;grid-row:1/5;width:112%;margin-left:-4%}.hg h1,.hg p,.hg .chk{grid-column:1}.hg h1{align-self:end}.hg .chk{align-self:start}
+.est,.q,.faq{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}.faq{align-items:start}
+.pan,.box{padding:30px}}
+@media(max-width:480px){.nav{display:none}header img{height:38px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.lang{display:flex;gap:10px;align-items:center}.lang .btn{padding:8px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{min-height:48px;padding:8px 16px;border:2px solid var(--dark);border-radius:14px;background:#fff;color:var(--dark);font-weight:800;cursor:pointer}
+.chips [aria-pressed=true],.opts [aria-pressed=true]{background:var(--sea);color:#fff}
+.res{background:var(--hi);border-radius:16px;padding:18px;display:grid;gap:10px;animation:pop .28s ease-out}.res b{font:400 23px/1.15 "Paytone One",sans-serif}
+.pan h3{font-size:24px}
+@media(max-width:480px){.lang .call{display:none}}
+</style>
+</head>
+<body>
+<section class="band sea hero" id="top"><div class="in">
+<header><img src="img/logo.png" alt="DC Building Inspectors" width="837" height="200"><div class="lang"><button class="btn w" id="lang" type="button" lang="en">English</button><a class="btn w call" href="tel:+385992080227" data-en="Call us">Nazovite</a></div></header>
+<div class="hg">
+<h1 data-en="We hunt leaks without smashing tiles.">Curenje tražimo bez razbijanja.</h1>
+<img class="m" src="img/mascot.webp" alt="" width="900" height="900">
+<p data-en="Leak detection and damp testing in Zagreb, Split, Rijeka and Osijek. You get a written report with photos the same day, or your money back.">Detekcija curenja i ispitivanje vlage u Zagrebu, Splitu, Rijeci i Osijeku. Pisani izvještaj s fotografijama dobivate isti dan ili vam vraćamo novac.</p>
+<div class="chk"><h3 id="cityQ" style="margin-bottom:14px" data-en="Where is the property?">Gdje je nekretnina?</h3>
+<div class="chips" id="cities" role="group" aria-labelledby="cityQ"></div>
+<div id="ans" aria-live="polite"></div></div>
+</div></div></section>
+<div class="facts"><ul><li data-en="5.0 on Google from 13 reviews">5,0 na Googleu iz 13 recenzija</li><li data-en="Written report with photos">Pisani izvještaj s fotografijama</li><li data-en="Neutral, blames nobody">Neutralno, bez prozivanja</li></ul></div>
+
+<section class="band" id="symptom"><div class="in est"><div><h2 data-en="What are you seeing?">Što primjećujete?</h2><p style="margin-top:16px" data-en="Pick the closest match and we'll show you where we'd usually start.">Odaberite ono što je najbliže i pokazat ćemo vam odakle obično krećemo.</p></div>
+<div class="pan" style="box-shadow:0 7px 0 var(--sea)"><div class="opts" id="syms"></div><div id="res" aria-live="polite"></div></div></div></section>
+
+<section class="band" id="services" style="background:var(--soft)"><div class="in"><div class="hd"><h2 data-en="How we test.">Kako ispitujemo.</h2><div class="nav"><button class="btn w" id="prev" aria-label="Prethodna usluga">←</button><button class="btn w" id="next" aria-label="Sljedeća usluga">→</button></div></div>
+<div class="car" id="car" tabindex="0" aria-label="Usluge"></div></div></section>
+
+<section class="band sea" id="quote"><div class="in q"><div><h2 data-en="Three taps to a quote.">Do ponude u tri dodira.</h2><p style="margin-top:16px" data-en="The price depends on the size of the property, the type of pipework and the location. Tell us the basics and we'll send you a quote.">Cijena ovisi o veličini objekta, vrsti instalacije i lokaciji. Javite nam osnovno i šaljemo vam ponudu.</p><img src="img/thumbs.webp" alt="" width="700" height="700" loading="lazy" style="width:min(280px,58%);margin:18px auto 0"></div>
+<div class="box"><div class="bar"><i id="bar"></i></div><div id="step"></div></div></div></section>
+
+<section class="band" id="buy"><div class="in q"><img src="img/kupnja.webp" alt="" width="800" height="600" loading="lazy" style="border:2px solid var(--line);border-radius:22px"><div><h2 data-en="Buying a house here?">Kupujete nekretninu?</h2><p style="margin:16px 0" data-en="The energy certificate covers consumption. It says nothing about damp, the roof, cracks, old wiring and pipes, or what was added later. We check those before you pay.">Energetski certifikat govori o potrošnji energije. Ne govori ništa o vlazi, krovu, pukotinama, starim instalacijama ni o onome što je naknadno dograđeno. To pregledamo prije nego što platite.</p><p style="margin-bottom:24px" data-en="The report comes in Croatian and English, with a photo for every finding and a clear order: what's urgent, what can wait and what needs a further check. We take no agency commission.">Izvještaj je na hrvatskom i engleskom, s fotografijom za svaki nalaz i jasnim redoslijedom: što je hitno, što može čekati i što treba dalje provjeriti. Ne uzimamo proviziju od agencija.</p><a class="btn" href="#quote" id="buyBtn" data-en="Ask about an inspection">Zatražite pregled</a></div></div></section>
+
+<section class="band" id="faq" style="background:var(--soft)"><div class="in faq"><div><h2 data-en="Good questions.">Česta pitanja.</h2><p style="margin-top:16px"><span data-en="Something else? Call us Monday to Friday, 9am to 5pm:">Zanima vas nešto drugo? Zovite od ponedjeljka do petka, 9 do 17 sati:</span> <a href="tel:+385992080227">099 2080 227</a></p></div><div id="fq"></div></div></section>
+
+<footer class="band sea"><div class="in"><img class="m" src="img/mascot.webp" alt="" width="900" height="900" loading="lazy"><h2 data-en="Hear dripping? Call us.">Čujete kapanje? Javite se.</h2>
+<div class="acts" style="justify-content:center"><a class="btn" href="#quote" data-en="Get my quote">Zatražite ponudu</a><a class="btn w" href="tel:+385992080227">099 2080 227</a></div>
+<p><span data-en="Monday to Friday, 9am to 5pm">Ponedjeljak do petak, 9 do 17 sati</span><br><a href="mailto:david@dcinspect.eu">david@dcinspect.eu</a><br><a href="https://www.instagram.com/dc_inspekt/">Instagram: dc_inspekt</a></p>
+<p>DC BULDING INSPECTORS, obrt za usluge i savjetovanje, vl. David Dunat<br>Bukovačka cesta 43, 10000 Zagreb<br>OIB 23853331970</p></div></footer>
+<div class="stick"><a class="btn w" href="tel:+385992080227" data-en="Call">Nazovite</a><a class="btn" href="#quote" data-en="Get my quote">Zatražite ponudu</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PHONE='+385992080227',MAIL='david@dcinspect.eu';
+let S={lang:'hr',city:-1,sym:0,step:0,job:-1,when:-1,name:'',phone:'',sub:''};
+const t=(h,e)=>S.lang=='en'?e:h,L=a=>a[S.lang=='en'?1:0];
+// Every text below is [Croatian, English].
+const cities=[
+[['Zagreb','Zagreb'],['Da, pokrivamo cijeli Zagreb.','Yes, we cover all of Zagreb.'],['Sve četvrti, od Novog Zagreba i Trešnjevke do Dubrave i Podsljemena, i okolicu grada.','Every district, from Novi Zagreb and Trešnjevka to Dubrava and Podsljeme, plus the surrounding area.']],
+[['Split','Split'],['Da, radimo u Splitu.','Yes, we work in Split.'],['Pokrivamo i Solin, Kaštela, Podstranu i Trogir. Ostatak Dalmacije i otoci su po dogovoru.','Also Solin, Kaštela, Podstrana and Trogir. The rest of Dalmatia and the islands are by arrangement.']],
+[['Rijeka','Rijeka'],['Da, radimo u Rijeci.','Yes, we work in Rijeka.'],['Pokrivamo i Opatiju, Kastav, Viškovo i Kostrenu. Ostatak Kvarnera i otoci su po dogovoru.','Also Opatija, Kastav, Viškovo and Kostrena. The rest of Kvarner and the islands are by arrangement.']],
+[['Osijek','Osijek'],['Da, radimo u Osijeku.','Yes, we work in Osijek.'],['Pokrivamo i Čepin, Bilje, Dardu i Višnjevac. Ostatak Slavonije je po dogovoru.','Also Čepin, Bilje, Darda and Višnjevac. The rest of Slavonia is by arrangement.']],
+[['Negdje drugdje','Somewhere else'],['Javite nam lokaciju.','Tell us where it is.'],['Izvan ova četiri grada dolazimo po dogovoru. Nazovite 099 2080 227 pa ćemo provjeriti.','Outside these four cities we travel by arrangement. Call 099 2080 227 and we’ll check.']]];
+const syms=[
+[['Mrlja na zidu ili stropu','Stain on a wall or ceiling'],['Krećemo od termovizije i mjerenja vlage.','We start with thermal imaging and moisture readings.'],['Termokamera pokazuje razlike u temperaturi površine, a vlagomjer koliko je zid vlažan. Tako sužavamo područje bez štemanja.','The camera shows surface temperature differences and the meter shows how wet the wall is. That narrows the area without any chiselling.'],0],
+[['Tlak u cijevima pada','Pressure keeps dropping'],['Krećemo od tlačne probe.','We start with a pressure test.'],['Ako instalacija gubi tlak, mjesto dalje tražimo geofonom ili plinom za praćenje.','If the pipework is losing pressure, we go on with the geophone or tracer gas.'],0],
+[['Podno grijanje gubi vodu','Underfloor heating loses water'],['Obično kombiniramo tri metode.','We usually combine three methods.'],['Tlačnu probu, plin za praćenje i termoviziju. Uključite grijanje nekoliko sati prije našeg dolaska.','Pressure test, tracer gas and thermal imaging. Turn the heating on a few hours before we arrive.'],0],
+[['Curi samo kad pada kiša','Only leaks when it rains'],['Vjerojatno nije cijev.','It’s probably not a pipe.'],['Češće je riječ o terasi, balkonu, krovu, fasadi ili prozoru. Tu pomaže kontrolirano ispitivanje vodom.','More often it’s the terrace, balcony, roof, facade or a window. A controlled flood test helps here.'],0],
+[['Voda dolazi od susjeda','Water from the flat above'],['Pregledavamo oba stana.','We inspect both flats.'],['Potreban je pristanak obaju vlasnika. Izvještaj je neutralan i nikoga ne proziva.','Both owners need to agree. The report is neutral and doesn’t point the finger at anyone.'],0],
+[['Vlaga u podrumu','Damp basement'],['Krećemo od mjerenja vlage.','We start with moisture readings.'],['Uzrok može biti kapilarna vlaga, dotrajala hidroizolacija, kondenzacija, podzemna voda ili cijev koja curi.','The cause can be rising damp, failed waterproofing, condensation, groundwater or a leaking pipe.'],1]];
+const services=[
+['geofon',['Geofon','Geophone'],['Osjetljiv mikrofon kojim slušamo vodu u cijevima pod tlakom. Nije za kanalizaciju ni odvode.','A sensitive microphone that listens for water in pressurised pipes. Not for drains or sewers.']],
+['plin',['Plin za praćenje','Tracer gas'],['Cijev praznimo i punimo dušikom s malo vodika, pa detektorom tražimo gdje izlazi. Plin nije otrovan ni zapaljiv.','We empty the pipe, fill it with nitrogen and a little hydrogen, then scan for where it escapes. The mix isn’t toxic or flammable.']],
+['termo',['Termovizija','Thermal imaging'],['Snimamo temperaturu podova, zidova i stropova. Posebno korisno kod podnog grijanja.','We image the temperature of floors, walls and ceilings. Especially useful for underfloor heating.']],
+['vlaga',['Ispitivanje vlage','Damp testing'],['Mjerimo vlagu u zidovima i tražimo odakle dolazi, od podruma do krova.','We measure moisture in the walls and look for where it comes from, basement to roof.']]];
+const faqs=[
+[['Morate li razbijati pločice?','Do you need to break tiles?'],['Ne. Curenje tražimo zvukom, plinom, termovizijom, mjerenjem vlage i ispitivanjem tlaka.','No. We look for leaks using sound, gas, thermal imaging, moisture readings and pressure tests.']],
+[['Koliko traje pregled?','How long does it take?'],['Ovisi o veličini. Stan ili kuću obično pregledamo u jednom dolasku.','It depends on the size. A flat or house is usually done in one visit.']],
+[['Mogu li izvještaj poslati osiguranju?','Can I send the report to my insurer?'],['Da, izvještaj možete priložiti prijavi štete. O pokriću odlučuje osiguratelj prema uvjetima police.','Yes, you can attach it to your claim. The insurer decides what’s covered under your policy.']],
+[['Popravljate li i kvar?','Do you fix the leak too?'],['Možemo, uz zasebnu ponudu. Možete odabrati i svog izvođača.','We can, with a separate quote. You’re free to use your own contractor.']],
+[['Hoću li ostati bez vode?','Will my water be off?'],['Kod ispitivanja plinom bez vode je samo dio instalacije koji ispitujemo. Cijevi poslije ispiremo i ponovno punimo.','For a gas test, only the section being tested is off. We flush and refill the pipes afterwards.']],
+[['Radite li zajedničke instalacije u zgradi?','Do you test shared pipes in a building?'],['Da, uz dogovor s upraviteljem ili suvlasnicima.','Yes, with the agreement of the building manager or co-owners.']]];
+const jobs=[['Curenje vode','Water leak'],['Vlaga u zidovima','Damp walls'],['Podno grijanje','Underfloor heating'],['Voda od susjeda','Water from upstairs'],['Pregled prije kupnje','Pre-purchase inspection'],['Nisam siguran/na','Not sure yet']];
+const whens=[['Što prije','As soon as possible'],['Ovaj tjedan','This week'],['Ovaj mjesec','This month'],['Samo me zanima cijena','Just pricing']];
+// English is stored in data-en; keep the Croatian original beside it.
+const tr=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent,e.dataset.en]);
+const go=(n)=>{if(n!=null){S.job=n;S.step=1}quote()};
+function city(){
+ $('cities').innerHTML=cities.map((c,i)=>`<button type="button" aria-pressed="${i==S.city}">${L(c[0])}</button>`).join('');
+ [...$('cities').children].forEach((b,i)=>b.onclick=()=>{S.city=i;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<4?cities[i][0][0]:'';city();quote();$('cities').children[i].focus()});
+ const c=cities[S.city];$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><span>${L(c[2])}</span><a class="btn w" href="${S.city<4?'#quote':'tel:'+PHONE}">${S.city<4?t('Zatražite ponudu','Get my quote'):t('Nazovite','Call us')}</a></div>`:''}
+function sym(){
+ $('syms').innerHTML=syms.map((s,i)=>`<button type="button" aria-pressed="${i==S.sym}">${L(s[0])}</button>`).join('');
+ [...$('syms').children].forEach((b,i)=>b.onclick=()=>{S.sym=i;sym();$('syms').children[i].focus()});
+ const s=syms[S.sym];$('res').innerHTML=`<div class="res"><b>${L(s[1])}</b><span>${L(s[2])}</span></div><a class="btn" href="#quote" id="symGo" style="margin-top:18px;width:100%">${t('Zatražite ponudu za ovo','Get a quote for this')}</a>`;
+ $('symGo').onclick=()=>go([0,0,2,0,3,1][S.sym])}
+const msg=()=>t(`Pozdrav, zanima me ponuda.\nProblem: ${L(jobs[S.job])}\nKada: ${L(whens[S.when])}\nAdresa: ${S.sub}\nIme: ${S.name}\nTelefon: ${S.phone}`,`Hello, I'd like a quote.\nProblem: ${L(jobs[S.job])}\nWhen: ${L(whens[S.when])}\nProperty: ${S.sub}\nName: ${S.name}\nPhone: ${S.phone}`);
+function quote(focus){
+ const el=$('step'),back=S.step?`<button type="button" class="back" id="bk">${t('Natrag','Back')}</button>`:'';$('bar').style.width=[33,66,90,100][S.step]+'%';
+ const opts=(q,a)=>`<div class="step"><h3>${q}</h3><div class="opts">${a.map(x=>`<button type="button">${L(x)}</button>`).join('')}</div>${back}</div>`;
+ if(S.step==0)el.innerHTML=opts(t('O čemu je riječ?','What’s going on?'),jobs);
+ if(S.step==1)el.innerHTML=opts(t('Kada vam trebamo?','When do you need us?'),whens);
+ if(S.step==2)el.innerHTML=`<form class="step" id="qf"><h3>${t('Gdje i tko?','Where and who?')}</h3><div><label for="sub">${t('Grad ili adresa nekretnine','City or property address')}</label><input type="text" id="sub" required value="${esc(S.sub)}"></div><div><label for="nm">${t('Vaše ime','Your name')}</label><input type="text" id="nm" autocomplete="name" required value="${esc(S.name)}"></div><div><label for="ph">${t('Vaš telefon','Your phone')}</label><input type="tel" id="ph" autocomplete="tel" required value="${esc(S.phone)}"></div><button class="btn w">${t('Pregledajte upit','Review my request')}</button>${back}</form>`;
+ if(S.step==3){const m=encodeURIComponent(msg());el.innerHTML=`<div class="step"><h3>${t('Spremno za slanje.','Ready to send.')}</h3><pre>${esc(msg())}</pre><div class="acts"><a class="btn w" href="mailto:${MAIL}?subject=${encodeURIComponent(t('Upit za ponudu','Quote request'))}&body=${m}">${t('Pošaljite e-mail','Email it')}</a><a class="btn w" href="sms:${PHONE}?&body=${m}">${t('Pošaljite SMS','Text it')}</a><button type="button" class="btn w" id="cp">${t('Kopirajte','Copy')}</button></div><p class="small">${t('Upit šaljete sami, e-poštom ili SMS-om. Ponudu vam šaljemo kad ga primimo.','You send this yourself, by email or text. We’ll reply with a quote once we have it.')}</p>${back}</div>`;
+  $('cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(msg());b.textContent=t('Kopirano','Copied')}catch{b.textContent=t('Označite tekst iznad','Select the text above')}}}
+ el.querySelectorAll('.opts button').forEach((b,i)=>b.onclick=()=>{S[S.step?'when':'job']=i;S.step++;quote(1)});
+ if($('bk'))$('bk').onclick=()=>{S.step--;quote(1)};
+ if($('qf')){const f=$('qf');f.oninput=()=>{S.sub=$('sub').value;S.name=$('nm').value;S.phone=$('ph').value};f.onsubmit=e=>{e.preventDefault();S.step=3;quote(1)}}
+ if(focus){const h=el.querySelector('h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}
+function render(){
+ const en=S.lang=='en';document.documentElement.lang=S.lang;$('lang').textContent=en?'Hrvatski':'English';$('lang').lang=en?'hr':'en';
+ tr.forEach(([e,h,g])=>e.textContent=en?g:h);
+ $('prev').ariaLabel=t('Prethodna usluga','Previous service');$('next').ariaLabel=t('Sljedeća usluga','Next service');$('car').ariaLabel=t('Usluge','Services');
+ $('car').innerHTML=services.map(s=>`<article><img src="img/${s[0]}.webp" alt="" width="800" height="600"><div><h3>${L(s[1])}</h3><p>${L(s[2])}</p></div></article>`).join('');
+ $('fq').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${L(f[0])}</summary><p>${L(f[1])}</p></details>`).join('');
+ city();sym();quote()}
+const move=d=>{const c=$('car');c.scrollBy({left:d*(c.firstElementChild.offsetWidth+18),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('car').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();move(e.key=='ArrowRight'?1:-1)}};
+$('lang').onclick=()=>{S.lang=S.lang=='en'?'hr':'en';render()};
+$('buyBtn').onclick=()=>go(4);
+// Add ?lang=en to the link to open the page in English.
+const start=d=>{if(new URLSearchParams(location.search).get('lang')=='en')S.lang='en';Object.assign(S,d||{});render()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>
