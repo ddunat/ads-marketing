@@ -86,7 +86,7 @@ summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;di
 details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 18px 18px}
 footer{text-align:center}footer .in{display:grid;justify-items:center;gap:20px}
-footer .m{width:250px}footer p{font-size:15px}
+footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-height:1.5;max-width:74ch;opacity:.85;scroll-margin-top:30vh}.ast{color:var(--blue);text-decoration:none;padding:0 .1em 0 0}
 .stick{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;justify-content:center;padding:12px 16px 16px;background:var(--bg);border-top:1px solid var(--line)}
 .stick .btn:last-child{flex:0 1 380px}
 .btn.call{background:var(--sky);border-color:var(--sky);color:var(--navy)}.btn.call:hover{background:#5fd3ff}
@@ -126,7 +126,7 @@ footer .m{width:250px}footer p{font-size:15px}
 .hg p{order:1;font-size:clamp(15px,4.3vw,18px);line-height:1.45;margin:10px 0 12px}
 .dk{display:none}
 /* The picture is sized from the space left, so the camera and the shirt logo always stay above the form. */
-.hg .m{order:2;flex:1 1 0;min-height:176px;position:relative;overflow:clip;container-type:size}
+.hg .m{order:2;flex:1 1 0;min-height:160px;position:relative;overflow:clip;container-type:size}
 .hg .m::before{content:"";position:absolute;box-sizing:border-box;width:min(96cqw,350px,142cqh);aspect-ratio:1;border-radius:50%;border:clamp(16px,10cqh,26px) solid var(--blue);top:11cqh;left:50%;transform:translateX(-50%)}
 .hg .m img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(88cqw,340px,113cqh);max-width:none;height:auto}
 .hg .chk{order:3;position:relative;padding:14px 16px 16px}
@@ -145,9 +145,9 @@ footer .m{width:250px}footer p{font-size:15px}
 <section class="band navy hero" id="top"><div class="in">
 <header><img src="img/logo.png" alt="DC Building Inspectors" width="837" height="200"><div class="lang"><button class="btn w" id="lang" type="button" lang="en" aria-label="English">EN<i>glish</i></button><a class="btn call" href="tel:+385992080227" data-en="Call us">Nazovite</a></div></header>
 <div class="hg">
-<h1 data-en="We hunt leaks|without smashing tiles."><span class="b">Curenje tražimo</span> bez razbijanja.</h1>
+<h1 data-en="We find the leak|or you don’t pay.<a class=ast href=#uvjeti aria-label='Guarantee terms'>*</a>"><span class="b">Pronađemo curenje</span> ili ne plaćate.<a class="ast" href="#uvjeti" aria-label="Uvjeti jamstva">*</a></h1>
 <div class="m"><img src="img/mascot.webp" alt="" width="740" height="1000"></div>
-<p data-en="Leak detection and damp testing<span class=dk> in Zagreb, Split, Rijeka, Osijek, Istria, Varaždin and Zadar</span>. We explain the results in person. Add a written report and you get it the same day, or your money back.">Detekcija curenja i ispitivanje vlage<span class="dk"> u Zagrebu, Splitu, Rijeci, Osijeku, Istri, Varaždinu i Zadru</span>. Rezultate objasnimo usmeno, a pisani izvještaj dobivate isti dan ili vam vraćamo novac.</p>
+<p data-en="Leak detection and damp testing without smashing tiles<span class=dk> in Zagreb, Split, Rijeka, Osijek, Istria, Varaždin and Zadar</span>. We explain the results in person. Add a written report and you get it the same day, or your money back.">Detekcija curenja i ispitivanje vlage bez razbijanja<span class="dk"> u Zagrebu, Splitu, Rijeci, Osijeku, Istri, Varaždinu i Zadru</span>. Rezultate objasnimo usmeno, a pisani izvještaj dobivate isti dan ili vam vraćamo novac.</p>
 <div class="chk"><h3 id="cityQ" style="margin-bottom:14px" data-en="Where is the property?">Gdje je nekretnina?</h3>
 <div class="chips" id="cities" role="group" aria-labelledby="cityQ"></div>
 <div id="ans" aria-live="polite"></div></div>
@@ -169,7 +169,7 @@ footer .m{width:250px}footer p{font-size:15px}
 <section class="band" id="jobs"><div class="in"><h2 data-en="Past|jobs."><span class="b">Naši</span> poslovi.</h2><p style="margin-top:14px" data-en="Short videos from our inspections in Melbourne. They open on Instagram.">Kratki videi s naših pregleda u Melbourneu. Otvaraju se na Instagramu.</p>
 <div class="jobs" id="vids"></div></div></section>
 
-<section class="band navy" id="book"><div class="in q"><div><h2 data-en="Book|your visit."><span class="b">Rezervirajte</span> svoj termin.</h2><p style="margin-top:16px" data-en="Choose the day, tell us where the property is and pay a €50 deposit by card. It comes off the final price.">Odaberite dan, upišite gdje je nekretnina i karticom platite predujam od 50 €. Predujam se odbija od konačne cijene.</p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(280px,58%);margin:18px auto 0"></div>
+<section class="band navy" id="book"><div class="in q"><div><h2 data-en="Book|your visit."><span class="b">Rezervirajte</span> svoj termin.</h2><p style="margin-top:16px" data-en="Choose the day, tell us where the property is and pay a €50 deposit by card. It comes off the final price. If we don’t find the leak, you don’t pay.<a class=ast href=#uvjeti aria-label='Guarantee terms'>*</a>">Odaberite dan, upišite gdje je nekretnina i karticom platite predujam od 50 €. Predujam se odbija od konačne cijene. Ako ne pronađemo curenje, ne plaćate.<a class="ast" href="#uvjeti" aria-label="Uvjeti jamstva">*</a></p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(280px,58%);margin:18px auto 0"></div>
 <div class="box" id="termin"><div class="bar"><i id="bar"></i></div><div id="step"></div></div></div></section>
 
 <section class="band" id="buy"><div class="in q"><img src="img/kupnja.webp" alt="" width="800" height="600" loading="lazy" class="pic"><div><h2 data-en="Buying a house|here?"><span class="b">Kupujete</span> nekretninu?</h2><p style="margin:16px 0" data-en="The energy certificate covers consumption. It says nothing about damp, the roof, cracks, old wiring and pipes, or what was added later. We check those before you pay.">Energetski certifikat govori o potrošnji energije. Ne govori ništa o vlazi, krovu, pukotinama, starim instalacijama ni o onome što je naknadno dograđeno. To pregledamo prije nego što platite.</p><p style="margin-bottom:24px" data-en="The report comes in Croatian and English, with a photo for every finding and a clear order: what's urgent, what can wait and what needs a further check. We take no agency commission.">Izvještaj je na hrvatskom i engleskom, s fotografijom za svaki nalaz i jasnim redoslijedom: što je hitno, što može čekati i što treba dalje provjeriti. Ne uzimamo proviziju od agencija.</p><a class="btn call" href="tel:+385992080227" data-en="Call now">Nazovite sada</a></div></div></section>
@@ -179,7 +179,8 @@ footer .m{width:250px}footer p{font-size:15px}
 <footer class="band navy"><div class="in"><img class="m" src="img/badge.webp" alt="" width="900" height="900" loading="lazy"><h2 data-en="Hear dripping?|Call us."><span class="b">Čujete kapanje?</span> Javite se.</h2>
 <div class="acts" style="justify-content:center"><a class="btn" href="#termin" data-en="Book a visit">Rezervirajte termin</a><a class="btn call" href="tel:+385992080227">099 2080 227</a></div>
 <p><span data-en="Monday to Friday, 9am to 5pm">Ponedjeljak do petak, 9 do 17 sati</span><br><a href="mailto:david@dcinspect.eu">david@dcinspect.eu</a><br><a href="https://www.instagram.com/dc_inspekt/">Instagram: dc_inspekt</a></p>
-<p>DC BULDING INSPECTORS, obrt za usluge i savjetovanje, vl. David Dunat<br>Bukovačka cesta 43, 10000 Zagreb<br>OIB 23853331970</p></div></footer>
+<p>DC BULDING INSPECTORS, obrt za usluge i savjetovanje, vl. David Dunat<br>Bukovačka cesta 43, 10000 Zagreb<br>OIB 23853331970</p>
+<p class="fine" id="uvjeti" data-en="* The guarantee covers finding the cause of a leak or damp. It doesn’t cover pre-purchase inspections. If we don’t find the cause, we refund what you paid for the inspection, including the deposit. Refunds are subject to evidence and our assessment, and to repairs being carried out in line with our report and advice. Your statutory rights are not affected.">* Jamstvo vrijedi za traženje uzroka curenja ili vlage. Ne vrijedi za pregled prije kupnje. Ako ne pronađemo uzrok, vraćamo iznos koji ste platili za pregled, uključujući predujam. Povrat ovisi o dokazima i našoj procjeni te o tome da se popravci izvode u skladu s našim izvještajem i savjetima. Vaša zakonska prava ostaju ista.</p></div></footer>
 <div class="stick"><a class="btn call" href="tel:+385992080227" data-en="Call now">Nazovite sada</a><a class="btn" href="#termin" data-en="Book a visit">Rezervirajte termin</a></div>
 
 <script>
@@ -247,6 +248,7 @@ const extras=[
 ['tpo',['Buckleys Wet Roof Pro 2','Buckleys Wet Roof Pro 2'],['Za ravne krovove s TPO membranom. Krov namočimo, kroz vodu pustimo slabu struju i sondama je pratimo do mjesta gdje membrana propušta. Metoda je vrlo precizna, ali podloga ispod membrane mora provoditi struju.','For flat roofs with a TPO membrane. We wet the roof, pass a small current through the water and follow it with probes to where the membrane leaks. It’s highly accurate, but the layer under the membrane has to conduct electricity.'],['Po narudžbi','On request']],
 ['boja',['Test bojom ili probno plavljenje','Dye test or flood test'],['Jedno mjesto polijemo obojenom vodom i gledamo izlazi li boja ispod. Kod probnog plavljenja vodom punimo cijeli balkon ili terasu.','We splash one area with coloured water and look for the dye coming out below. For a flood test we fill the whole balcony or terrace with water.'],['od 180 €','from €180']]];
 const faqs=[
+[['Što ako ne pronađete curenje?','What if you don’t find the leak?'],['Ne plaćate pregled. Vraćamo vam ono što ste platili, uključujući predujam. Uvjeti jamstva nalaze se na dnu stranice.','You don’t pay for the inspection. We refund what you paid, including the deposit. The guarantee terms are at the bottom of the page.']],
 [['Morate li razbijati pločice?','Do you need to break tiles?'],['Ne. Curenje tražimo termovizijom i mjerenjem vlage, a po potrebi i ispitivanjem tlaka, geofonom ili plinom.','No. We look for leaks using thermal imaging and moisture readings, plus pressure tests, a geophone or gas when needed.']],
 [['Koliko traje pregled?','How long does it take?'],['Ovisi o veličini. Stan ili kuću obično pregledamo u jednom dolasku.','It depends on the size. A flat or house is usually done in one visit.']],
 [['Mogu li izvještaj poslati osiguranju?','Can I send the report to my insurer?'],['Da, uz pregled odaberite pisani izvještaj i priložite ga prijavi štete. O pokriću odlučuje osiguratelj prema uvjetima police.','Yes. Add the written report to your inspection and attach it to your claim. The insurer decides what’s covered under your policy.']],
@@ -276,7 +278,7 @@ q1:['Koji vam dan odgovara?','Which day suits you?'],time:['U koliko sati?','Wha
 q2:['Gdje dolazimo?','Where are we going?'],sub:['Adresa nekretnine','Property address'],nm:['Vaše ime','Your name'],ph:['Vaš mobitel','Your mobile'],em:['Vaš e-mail','Your email'],badPh:['Upišite cijeli broj telefona.','Please enter your full phone number.'],
 q3:['Provjerite i platite predujam.','Check and pay the deposit.'],sJob:['Usluga','Service'],sDay:['Termin','Day'],sSub:['Adresa','Address'],sPrice:['Ukupno','Total'],
 dep:['Predujam','Deposit'],depP:['Odbija se od konačne cijene.','It comes off the final price.'],pay:['Platite','Pay'],
-terms:['Plaćate karticom preko Stripea. Termin potvrđujemo nakon uplate. Ako vam ne možemo ponuditi termin, vraćamo cijeli predujam.','You pay by card through Stripe. We confirm your booking after payment. If we can’t offer you a time, you get the full deposit back.'],
+terms:['Plaćate karticom preko Stripea. Termin potvrđujemo nakon uplate. Ako vam ne možemo ponuditi termin, vraćamo cijeli predujam. Ako ne pronađemo curenje, ne plaćate.<a class="ast" href="#uvjeti" aria-label="Uvjeti jamstva">*</a>','You pay by card through Stripe. We confirm your booking after payment. If we can’t offer you a time, you get the full deposit back. If we don’t find the leak, you don’t pay.<a class=ast href=#uvjeti aria-label="Guarantee terms">*</a>'],
 off:['Plaćanje karticom još nije uključeno. Za termin nas nazovite.','Card payment isn’t switched on yet. Please call us to book.'],
 send:['Rezervacija nije prošla i ništa nije naplaćeno. Pokušajte ponovno ili nas nazovite.','The booking didn’t go through and nothing was charged. Try again or call us.'],
 done:['Hvala, predujam je plaćen.','Thank you, your deposit is paid.'],doneP:['Potvrda termina stiže e-mailom.','Your booking confirmation is coming by email.']};
