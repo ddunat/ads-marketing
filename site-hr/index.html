@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>DC Inspect Hrvatska</title>
-<meta name="claude:search" content="Mobile-first Croatian website, with an English switch, for a leak detection and damp testing company in Zagreb, Split, Rijeka, Osijek, Istria and Varaždin. Visitors pick their city, choose the symptom they see to learn which test comes first, and book a visit with a 10% card deposit or call. Navy and bright blue brand colours with an illustrated inspector holding a thermal camera. Also a trades landing page or lead-generation site.">
+<meta name="claude:search" content="Mobile-first Croatian website, with an English switch, for a leak detection and damp testing company in Zagreb, Split, Rijeka, Osijek, Istria and Varaždin. Visitors pick their city, choose the symptom they see to learn which test comes first, and book a visit with tick-box extras, a running price and a 50 euro card deposit or call. Navy and bright blue brand colours with an illustrated inspector holding a thermal camera. Also a trades landing page or lead-generation site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Detekcija curenja vode i ispitivanje vlage bez razbijanja. Zagreb, Split, Rijeka, Osijek, Istra i Varaždin.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
@@ -90,8 +90,14 @@ footer .m{width:250px}footer p{font-size:15px}
 .stick{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;justify-content:center;padding:12px 16px 16px;background:var(--bg);border-top:1px solid var(--line)}
 .stick .btn:last-child{flex:0 1 380px}
 .btn.call{background:var(--sky);border-color:var(--sky);color:var(--navy)}.btn.call:hover{background:#5fd3ff}
-.sum{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}.sum dt{color:#5b6577}.sum dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
-.box .tot output{font-size:46px}.err{background:#fff3d6;border-radius:12px;padding:14px;font-weight:600}
+.sum{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px}.sum dt{color:#5b6577}.sum dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.box .tot output{font-size:46px}.box{overflow:clip}.finds strong{font-size:20px;color:var(--blue)}
+.ex{border:1px solid var(--smoke);border-radius:14px;background:#fff;padding:12px 14px}.ex:has(input:checked){border-color:var(--blue)}
+.ex .tick{display:grid;grid-template-columns:26px 1fr auto;align-items:start;gap:4px 12px;padding:4px 0}.ex .tick.base{grid-template-columns:1fr auto}.ex strong{color:#1f6fe8;white-space:nowrap}.ex .small{grid-column:1/-1;font-weight:400;line-height:1.45}
+.ex input:disabled,.seg button:disabled{opacity:.4}.exo{border-top:1px solid var(--smoke);margin-top:8px;padding-top:10px;display:grid;gap:6px}
+.num{display:flex;align-items:center;gap:14px}.num button{width:48px;height:48px;border:1px solid var(--smoke);border-radius:12px;background:var(--cloud);color:var(--navy);font-size:24px;cursor:pointer}.num output{min-width:28px;text-align:center;font-size:22px;font-weight:700}
+.run{position:sticky;bottom:88px;z-index:2;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}.run output{font-size:24px;font-weight:700}.run .small{width:100%}
+.err{background:#fff3d6;border-radius:12px;padding:14px;font-weight:600}
 .small{font-size:15px}.hp{position:absolute;left:-9999px}
 .step .btn[disabled]{opacity:.55;cursor:default}
 .tel{white-space:nowrap}
@@ -124,23 +130,23 @@ footer .m{width:250px}footer p{font-size:15px}
 <div class="hg">
 <h1 data-en="We hunt leaks|without smashing tiles."><span class="b">Curenje tražimo</span> bez razbijanja.</h1>
 <div class="m"><img src="img/mascot.webp" alt="" width="740" height="1000"></div>
-<p data-en="Leak detection and damp testing in Zagreb, Split, Rijeka, Osijek, Istria and Varaždin. You get a written report with photos the same day, or your money back.">Detekcija curenja i ispitivanje vlage u Zagrebu, Splitu, Rijeci, Osijeku, Istri i Varaždinu. Pisani izvještaj s fotografijama dobivate isti dan ili vam vraćamo novac.</p>
+<p data-en="Leak detection and damp testing in Zagreb, Split, Rijeka, Osijek, Istria and Varaždin. We explain the results in person. Add a written report and you get it the same day, or your money back.">Detekcija curenja i ispitivanje vlage u Zagrebu, Splitu, Rijeci, Osijeku, Istri i Varaždinu. Rezultate objasnimo usmeno, a pisani izvještaj dobivate isti dan ili vam vraćamo novac.</p>
 <div class="chk"><h3 id="cityQ" style="margin-bottom:14px" data-en="Where is the property?">Gdje je nekretnina?</h3>
 <div class="chips" id="cities" role="group" aria-labelledby="cityQ"></div>
 <div id="ans" aria-live="polite"></div></div>
 </div></div></section>
-<div class="facts"><ul><li data-en="4.8 on Google from 21 reviews">4,8 na Googleu iz 21 recenzije</li><li data-en="Written report with photos">Pisani izvještaj s fotografijama</li><li data-en="Neutral, blames nobody">Neutralno, bez prozivanja</li></ul></div>
+<div class="facts"><ul><li data-en="4.8 on Google from 21 reviews">4,8 na Googleu iz 21 recenzije</li><li data-en="From €220 + VAT">Od 220 € + PDV</li><li data-en="Neutral, blames nobody">Neutralno, bez prozivanja</li></ul></div>
 
 <section class="band" id="symptom"><div class="in est"><div><h2 data-en="What are|you seeing?"><span class="b">Što</span> primjećujete?</h2><p style="margin-top:16px" data-en="Pick the closest match and we'll show you where we'd usually start.">Odaberite ono što je najbliže i pokazat ćemo vam odakle obično krećemo.</p></div>
 <div class="pan"><div class="opts" id="syms"></div><div id="res" aria-live="polite"></div></div></div></section>
 
-<section class="band" id="services" style="background:var(--soft)"><div class="in"><h2 data-en="How|we test."><span class="b">Kako</span> ispitujemo.</h2>
+<section class="band" id="services" style="background:var(--soft)"><div class="in"><h2 data-en="How|we test."><span class="b">Kako</span> ispitujemo.</h2><p style="margin-top:14px" data-en="All of this is included in the standard inspection for €220 + VAT.">Sve ovo uključeno je u osnovni pregled za 220 € + PDV.</p>
 <div class="finds" id="car"></div>
 <h3 style="margin-top:40px" data-en="Additional services">Dodatne usluge</h3>
-<p style="margin-top:8px" data-en="For when the job needs more than thermal imaging and moisture readings.">Kad treba više od termovizije i mjerenja vlage.</p>
+<p style="margin-top:8px" data-en="Add them when you book. Prices don’t include VAT.">Dodajte ih pri rezervaciji. Cijene su bez PDV-a.</p>
 <div class="finds extra" id="more"></div></div></section>
 
-<section class="band navy" id="termin"><div class="in q"><div><h2 data-en="Book|your visit."><span class="b">Rezervirajte</span> svoj termin.</h2><p style="margin-top:16px" data-en="Choose the day, tell us where the property is and pay a 10% deposit by card. It comes off the final price.">Odaberite dan, upišite gdje je nekretnina i karticom platite predujam od 10 %. Predujam se odbija od konačne cijene.</p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(280px,58%);margin:18px auto 0"></div>
+<section class="band navy" id="termin"><div class="in q"><div><h2 data-en="Book|your visit."><span class="b">Rezervirajte</span> svoj termin.</h2><p style="margin-top:16px" data-en="Choose the day, tell us where the property is and pay a €50 deposit by card. It comes off the final price.">Odaberite dan, upišite gdje je nekretnina i karticom platite predujam od 50 €. Predujam se odbija od konačne cijene.</p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(280px,58%);margin:18px auto 0"></div>
 <div class="box"><div class="bar"><i id="bar"></i></div><div id="step"></div></div></div></section>
 
 <section class="band" id="buy"><div class="in q"><img src="img/kupnja.webp" alt="" width="800" height="600" loading="lazy" class="pic"><div><h2 data-en="Buying a house|here?"><span class="b">Kupujete</span> nekretninu?</h2><p style="margin:16px 0" data-en="The energy certificate covers consumption. It says nothing about damp, the roof, cracks, old wiring and pipes, or what was added later. We check those before you pay.">Energetski certifikat govori o potrošnji energije. Ne govori ništa o vlazi, krovu, pukotinama, starim instalacijama ni o onome što je naknadno dograđeno. To pregledamo prije nego što platite.</p><p style="margin-bottom:24px" data-en="The report comes in Croatian and English, with a photo for every finding and a clear order: what's urgent, what can wait and what needs a further check. We take no agency commission.">Izvještaj je na hrvatskom i engleskom, s fotografijom za svaki nalaz i jasnim redoslijedom: što je hitno, što može čekati i što treba dalje provjeriti. Ne uzimamo proviziju od agencija.</p><a class="btn call" href="tel:+385992080227" data-en="Call now">Nazovite sada</a></div></div></section>
@@ -159,11 +165,13 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const PHONE='+385992080227';
 // The booking is posted here before the customer goes to Stripe to pay.
 const HOOK='https://hooks.zapier.com/hooks/catch/12617246/dEXQjDrYSdX0eq02/';
-// Starting price without VAT, as on dcinspect.eu/cijena-detekcije, and the share of it paid as the deposit.
-const PRICE=220,VAT=1.25,RATE=.1;
+// All prices are in euros without VAT. Change them here and the whole form follows.
+const VAT=1.25,DEPOSIT=50,E={base:220,report:60,dye:180,geo:220,gasZg:[580,880],gasOut:[880,1480],flat:220,vert:380,level:120,urgent:580};
+// Flood test: 280 up to 10 m², then 15 more per m² (30 m² is 580), 880 from 50 m².
+const flood=m=>Math.min(880,280+Math.max(0,m-10)*15);
 // Stripe payment link for the deposit. While it is empty the page takes no bookings and asks people to call.
 const PAY='';
-let S={lang:'hr',city:-1,sym:0,step:0,job:'',day:'',part:'am',name:'',phone:'',email:'',sub:'',ref:'',err:''};
+let S={lang:'hr',city:-1,sym:0,step:0,job:'',x:{},m2:10,flats:1,lev:1,zg:1,day:'',part:'am',name:'',phone:'',email:'',sub:'',ref:'',err:''};
 const t=(h,e)=>S.lang=='en'?e:h,L=a=>a[S.lang=='en'?1:0];
 // Every text below is [Croatian, English].
 const cities=[
@@ -183,18 +191,18 @@ const syms=[
 [['Vlaga u podrumu','Damp basement'],['Krećemo od mjerenja vlage.','We start with moisture readings.'],['Uzrok može biti kapilarna vlaga, dotrajala hidroizolacija, kondenzacija, podzemna voda ili cijev koja curi.','The cause can be rising damp, failed waterproofing, condensation, groundwater or a leaking pipe.'],1]];
 const services=[
 ['termo',['Termovizija','Thermal imaging'],['FLIR termokamerom snimamo temperaturu podova, zidova i stropova. Hladniji ili topliji trag pokazuje gdje treba dalje tražiti.','We use a FLIR thermal camera to image floors, walls and ceilings. A colder or warmer trace shows where to look next.']],
-['vlaga',['Ispitivanje vlage','Moisture testing'],['FLIR vlagomjerom provjeravamo koliko su zidovi i podovi vlažni i tražimo odakle vlaga dolazi, od podruma do krova.','We use a FLIR moisture meter to check how damp the walls and floors are, and look for the source, basement to roof.']]];
+['vlaga',['Ispitivanje vlage','Moisture testing'],['FLIR vlagomjerom provjeravamo koliko su zidovi i podovi vlažni i tražimo odakle vlaga dolazi, od podruma do krova.','We use a FLIR moisture meter to check how damp the walls and floors are, and look for the source, basement to roof.']],
+['cctv',['Mala kamera za odvode','Small drain camera'],['Malom CCTV kamerom pregledavamo odvodne cijevi iznutra i tražimo pukotine.','We look inside the drain pipes with a small CCTV camera to check for cracks.']],
+['nedostaci',['Građevinski nedostaci','Building defects'],['Pregledavamo hidroizolaciju i druge izvedene radove na mjestima gdje se vlaga pojavljuje.','We check the waterproofing and other finished work where the damp shows up.']]];
 const extras=[
-['geofon',['Geofon','Geophone'],['Osjetljiv mikrofon kojim slušamo vodu u cijevima pod tlakom. Nije za kanalizaciju ni odvode.','A sensitive microphone that listens for water in pressurised pipes. Not for drains or sewers.']],
-['plin',['Plin za praćenje','Tracer gas'],['Cijev praznimo i punimo dušikom s malo vodika, pa detektorom tražimo gdje izlazi. Plin nije otrovan ni zapaljiv.','We empty the pipe, fill it with nitrogen and a little hydrogen, then scan for where it escapes. The mix isn’t toxic or flammable.']],
-['cctv',['Snimanje odvoda kamerom','Drain camera inspection'],['CCTV kamerom pregledavamo kanalizaciju i oborinsku odvodnju iznutra i tražimo pukotine, začepljenja i korijenje.','We send a CCTV camera through the sewer and stormwater drains to look for cracks, blockages and tree roots.']],
-['nedostaci',['Građevinski nedostaci','Building defects'],['Pregledavamo izvedene radove i svaki nedostatak bilježimo s fotografijom, da ga možete prijaviti izvođaču.','We check the finished work and record every defect with a photo, so you can take it up with the builder.']],
-['tpo',['Buckleys Wet Roof Pro 2','Buckleys Wet Roof Pro 2'],['Za ravne krovove s TPO membranom. Kroz mokru površinu puštamo slabu struju i sondama je pratimo do mjesta gdje membrana propušta. Podloga ispod membrane mora provoditi struju.','For flat roofs with a TPO membrane. We pass a small current through the wet surface and follow it with probes to where the membrane leaks. The layer under the membrane has to conduct electricity.']],
-['boja',['Probno plavljenje s bojom','Flood test with dye'],['Terasu, balkon ili ravni krov plavimo obojenom vodom. Boja koja izađe ispod pokazuje kuda voda prolazi.','We flood the terrace, balcony or flat roof with coloured water. Dye coming out below shows where the water gets through.']]];
+['geofon',['Geofon','Geophone'],['Osjetljiv mikrofon kojim slušamo vodu u cijevima pod tlakom. Nije za kanalizaciju ni odvode.','A sensitive microphone that listens for water in pressurised pipes. Not for drains or sewers.'],['+ 220 €','+ €220']],
+['plin',['Plin za praćenje','Tracer gas'],['Cijev praznimo i punimo dušikom s malo vodika, pa detektorom tražimo gdje izlazi. Plin nije otrovan ni zapaljiv. Geofon je uključen.','We empty the pipe, fill it with nitrogen and a little hydrogen, then scan for where it escapes. The mix isn’t toxic or flammable. The geophone is included.'],['od 580 €','from €580']],
+['tpo',['Buckleys Wet Roof Pro 2','Buckleys Wet Roof Pro 2'],['Za ravne krovove s TPO membranom. Krov namočimo, kroz vodu pustimo slabu struju i sondama je pratimo do mjesta gdje membrana propušta. Metoda je vrlo precizna, ali podloga ispod membrane mora provoditi struju.','For flat roofs with a TPO membrane. We wet the roof, pass a small current through the water and follow it with probes to where the membrane leaks. It’s highly accurate, but the layer under the membrane has to conduct electricity.'],['Po narudžbi','On request']],
+['boja',['Test bojom ili probno plavljenje','Dye test or flood test'],['Jedno mjesto polijemo obojenom vodom i gledamo izlazi li boja ispod. Kod probnog plavljenja vodom punimo cijeli balkon ili terasu.','We splash one area with coloured water and look for the dye coming out below. For a flood test we fill the whole balcony or terrace with water.'],['od 180 €','from €180']]];
 const faqs=[
 [['Morate li razbijati pločice?','Do you need to break tiles?'],['Ne. Curenje tražimo termovizijom i mjerenjem vlage, a po potrebi i ispitivanjem tlaka, geofonom ili plinom.','No. We look for leaks using thermal imaging and moisture readings, plus pressure tests, a geophone or gas when needed.']],
 [['Koliko traje pregled?','How long does it take?'],['Ovisi o veličini. Stan ili kuću obično pregledamo u jednom dolasku.','It depends on the size. A flat or house is usually done in one visit.']],
-[['Mogu li izvještaj poslati osiguranju?','Can I send the report to my insurer?'],['Da, izvještaj možete priložiti prijavi štete. O pokriću odlučuje osiguratelj prema uvjetima police.','Yes, you can attach it to your claim. The insurer decides what’s covered under your policy.']],
+[['Mogu li izvještaj poslati osiguranju?','Can I send the report to my insurer?'],['Da, uz pregled odaberite pisani izvještaj i priložite ga prijavi štete. O pokriću odlučuje osiguratelj prema uvjetima police.','Yes. Add the written report to your inspection and attach it to your claim. The insurer decides what’s covered under your policy.']],
 [['Popravljate li i kvar?','Do you fix the leak too?'],['Možemo, uz zasebnu ponudu. Možete odabrati i svog izvođača.','We can, with a separate quote. You’re free to use your own contractor.']],
 [['Hoću li ostati bez vode?','Will my water be off?'],['Kod ispitivanja plinom bez vode je samo dio instalacije koji ispitujemo. Cijevi poslije ispiremo i ponovno punimo.','For a gas test, only the section being tested is off. We flush and refill the pipes afterwards.']],
 [['Radite li zajedničke instalacije u zgradi?','Do you test shared pipes in a building?'],['Da, uz dogovor s upraviteljem ili suvlasnicima.','Yes, with the agreement of the building manager or co-owners.']]];
@@ -205,7 +213,7 @@ const jobs=[['leak',['Curenje vode','Water leak']],['damp',['Vlaga u zidovima','
 const tr=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.innerHTML,e.dataset.en.replace(/^(.*)\|/,'<span class="b">$1</span> ')]);
 function city(){
  $('cities').innerHTML=cities.map((c,i)=>`<button type="button" aria-pressed="${i==S.city}">${L(c[0])}</button>`).join('');
- [...$('cities').children].forEach((b,i)=>b.onclick=()=>{S.city=i;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<cities.length-1?cities[i][0][0]:'';city();book();$('cities').children[i].focus()});
+ [...$('cities').children].forEach((b,i)=>b.onclick=()=>{S.city=i;S.zg=i?0:1;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<cities.length-1?cities[i][0][0]:'';city();book();$('cities').children[i].focus()});
  const c=cities[S.city],here=S.city<cities.length-1;$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><span>${L(c[2])}</span><a class="btn${here?'':' call'}" href="${here?'#termin':'tel:'+PHONE}">${here?t('Rezervirajte termin','Book a visit'):t('Nazovite sada','Call now')}</a></div>`:''}
 function sym(){
  $('syms').innerHTML=syms.map((s,i)=>`<button type="button" aria-pressed="${i==S.sym}">${L(s[0])}</button>`).join('');
@@ -218,8 +226,8 @@ q0:['Što pregledavamo?','What do you need checked?'],
 noPrice:['Cijenu dogovaramo telefonom.','We price this one by phone.'],noPriceP:['Ovisi o veličini i vrsti objekta. Nazovite nas, dogovorit ćemo i cijenu i termin.','It depends on the size and type of property. Call us and we’ll agree the price and the day.'],
 q1:['Koji vam dan odgovara?','Which day suits you?'],am:['Prijepodne','Morning'],pm:['Poslijepodne','Afternoon'],later:['Trebate kasniji datum ili hitan dolazak? Nazovite 099 2080 227.','Need a later date or an urgent visit? Call 099 2080 227.'],
 q2:['Gdje dolazimo?','Where are we going?'],sub:['Adresa nekretnine','Property address'],nm:['Vaše ime','Your name'],ph:['Vaš mobitel','Your mobile'],em:['Vaš e-mail','Your email'],badPh:['Upišite cijeli broj telefona.','Please enter your full phone number.'],
-q3:['Provjerite i platite predujam.','Check and pay the deposit.'],sJob:['Usluga','Service'],sDay:['Termin','Day'],sSub:['Adresa','Address'],sPrice:['Cijena','Price'],
-dep:['Predujam od 10 %','10% deposit'],depP:['Odbija se od konačne cijene.','It comes off the final price.'],pay:['Platite','Pay'],
+q3:['Provjerite i platite predujam.','Check and pay the deposit.'],sJob:['Usluga','Service'],sDay:['Termin','Day'],sSub:['Adresa','Address'],sPrice:['Ukupno','Total'],
+dep:['Predujam','Deposit'],depP:['Odbija se od konačne cijene.','It comes off the final price.'],pay:['Platite','Pay'],
 terms:['Plaćate karticom preko Stripea. Točno vrijeme potvrđujemo nakon uplate. Ako vam ne možemo ponuditi termin, vraćamo cijeli predujam.','You pay by card through Stripe. We confirm the exact time after payment. If we can’t offer you a time, you get the full deposit back.'],
 off:['Plaćanje karticom još nije uključeno. Za termin nas nazovite.','Card payment isn’t switched on yet. Please call us to book.'],
 send:['Rezervacija nije prošla i ništa nije naplaćeno. Pokušajte ponovno ili nas nazovite.','The booking didn’t go through and nothing was charged. Try again or call us.'],
@@ -228,18 +236,57 @@ const w=k=>L(W[k]),LOC=()=>S.lang=='en'?'en-GB':'hr-HR',money=n=>n.toLocaleStrin
 const DAYS=8,HOL=['01-01','01-06','05-01','05-30','06-22','08-05','08-15','11-01','11-18','12-25','12-26'];
 const open=d=>d.getDay()%6&&!HOL.includes(iso(d).slice(5));
 const jobList=()=>jobs.map(j=>[j[0],L(j[1])]),jobText=()=>L(jobs.find(j=>j[0]==S.job)[1]);
-const price=()=>['drain','defects','buy'].includes(S.job)?0:PRICE,priceText=()=>t(`od ${money(PRICE)} + PDV (${money(PRICE*VAT)} s PDV-om)`,`from ${money(PRICE)} + VAT (${money(PRICE*VAT)} incl. VAT)`),payLink=()=>PAY;
+const extrasList=()=>[
+['report',t('Pisani izvještaj','Written report'),t('Nalaz s fotografijama. Bez njega rezultate dobivate usmeno.','The findings with photos. Without it you get the results verbally.'),[E.report]],
+['dye',t('Test bojom na jednom mjestu','Dye test in one area'),t('Jedno mjesto polijemo obojenom vodom i gledamo izlazi li boja ispod. Balkon se pritom ne puni vodom.','We splash one area with coloured water and look for the dye coming out below. The balcony isn’t filled with water.'),[E.dye]],
+['flood',t('Probno plavljenje','Flood test'),t('Začepimo odvod i napunimo balkon ili terasu vodom do dogovorene visine. Prije i poslije snimamo termokamerom i mjerimo vlagu, pa vidimo propušta li i gdje.','We plug the drain and fill the balcony or terrace to an agreed height. Thermal images and moisture readings before and after show whether it leaks, and where.'),[flood(S.m2)]],
+['geo',t('Geofon','Geophone'),t('Osjetljivim mikrofonom slušamo gdje voda izlazi iz cijevi pod tlakom.','A sensitive microphone picks up where water escapes from a pressurised pipe.'),S.x.gas?[0]:[E.geo]],
+['gas',t('Ispitivanje plinom','Tracer gas test'),t('Cijev punimo plinom i detektorom tražimo gdje izlazi. Geofon je uključen. Točna cijena ovisi o metrima cijevi.','We fill the pipe with gas and scan for where it escapes. The geophone is included. The exact price depends on the length of pipe.'),S.zg?E.gasZg:E.gasOut],
+['flat',t('Dodatni stanovi','Extra apartments'),t('Na primjer stan iznad ili ispod vašeg.','For example the one above or below yours.'),[E.flat*S.flats]],
+['vert',t('Pregled vertikale','Riser inspection'),t(`${money(E.vert)} i još ${money(E.level)} za svaku etažu.`,`${money(E.vert)} plus ${money(E.level)} for every floor.`),[E.vert+E.level*S.lev]],
+['tpo',t('Buckleys Wet Roof Pro 2 za TPO krov','Buckleys Wet Roof Pro 2 for TPO roofs'),t('Krov namočimo, kroz vodu pustimo slabu struju i sondama je pratimo do mjesta gdje membrana propušta. Metoda je vrlo precizna. Nazvat ćemo vas s cijenom.','We wet the roof, pass a small current through the water and follow it with probes to where the membrane leaks. It’s highly accurate. We’ll call you with the price.'),0],
+['urgent',t('Hitna intervencija','Urgent visit'),t('Dolazak isti dan, ovisno o slobodnim terminima.','Same-day visit, depending on availability.'),[E.urgent]]];
+const picked=()=>extrasList().filter(e=>S.x[e[0]]);
+const total=()=>picked().reduce((a,e)=>e[3]?[a[0]+e[3][0],a[1]+e[3].at(-1)]:a,[E.base,E.base]);
+const span=(a,k=1)=>a[0]==a[1]||a.length<2?money(a[0]*k):t(`${(a[0]*k).toLocaleString(LOC())} do ${money(a[1]*k)}`,`${(a[0]*k).toLocaleString(LOC())} to ${money(a[1]*k)}`);
+const tag=e=>!e[3]?t('po narudžbi','on request'):!e[3][0]?t('uključeno','included'):'+ '+span(e[3]);
+const size=k=>k=='flood'?S.m2+(S.m2>=60?'+':'')+' m²':k=='flat'?S.flats:k=='vert'?t('etaža: ','floors: ')+S.lev:k=='gas'?(S.zg?'Zagreb':t('izvan Zagreba','outside Zagreb')):'';
+const price=()=>S.job=='buy'?0:E.base,payLink=()=>PAY;
+const num=(k,l,v)=>`<span id="l_${k}">${l}</span><div class="num" role="group" aria-labelledby="l_${k}"><button type="button" data-n="${k}" data-by="-1" aria-label="${t('Manje','Fewer')}">−</button><output id="n_${k}">${v}</output><button type="button" data-n="${k}" data-by="1" aria-label="${t('Više','More')}">+</button></div>`;
+const ctl=k=>({flood:()=>`<label for="m2">${t('Površina','Area')}: <span id="m2n"></span></label><input type="range" id="m2" min="5" max="60" step="1" value="${S.m2}">`,
+flat:()=>num('flats',t('Koliko dodatnih stanova?','How many extra apartments?'),S.flats),vert:()=>num('lev',t('Koliko etaža?','How many floors?'),S.lev),
+gas:()=>`<div class="seg">${[1,0].map(z=>`<button type="button" data-z="${z}" aria-pressed="${z==S.zg}">${z?'Zagreb':t('Izvan Zagreba','Outside Zagreb')}</button>`).join('')}</div>`}[k]?.());
+const exStep=back=>`<form class="step" id="xf"><h3>${t('Želite li nešto dodati?','Would you like to add anything?')}</h3>
+<div class="ex"><div class="tick base"><b>${t('Osnovni pregled','Standard inspection')}</b><strong>${money(E.base)}</strong><span class="small">${t('Termovizija, mjerenje vlage, mala kamera za odvode i pregled građevinskih nedostataka, na primjer hidroizolacije. Rezultate dobivate usmeno.','Thermal imaging, moisture readings, a small drain camera and a check for building defects such as failed waterproofing. You get the results verbally.')}</span></div></div>
+${extrasList().map(e=>{const c=ctl(e[0]);return `<div class="ex"><label class="tick"><input type="checkbox" data-x="${e[0]}"><b>${e[1]}</b><strong id="p_${e[0]}"></strong><span class="small">${e[2]}</span></label>${c?`<div class="exo" id="o_${e[0]}">${c}</div>`:''}</div>`}).join('')}
+<div class="run" aria-live="polite"><span>${t('Ukupno','Total')}</span><output id="run"></output><span class="small" id="runV"></span></div>
+<button class="btn">${w('next')}</button>${back}</form>`;
+function exUpd(){
+ if(S.x.gas)S.x.geo=0;
+ extrasList().forEach(e=>{const k=e[0],b=$('step').querySelector(`[data-x=${k}]`);b.checked=!!S.x[k];b.disabled=k=='geo'&&!!S.x.gas;$('p_'+k).textContent=tag(e);if($('o_'+k))$('o_'+k).hidden=!S.x[k]});
+ $('m2n').textContent=size('flood');$('n_flats').textContent=S.flats;$('n_lev').textContent=S.lev;
+ $('step').querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z==S.zg));
+ const a=total();$('run').textContent=span(a)+t(' + PDV',' + VAT');$('runV').textContent=span(a,VAT)+t(' s PDV-om',' incl. VAT')+(S.x.tpo?t(', bez Buckleys ispitivanja',', without the Buckleys test'):'')}
+function exBind(){const f=$('xf');
+ f.querySelectorAll('[data-x]').forEach(b=>b.onchange=()=>{S.x[b.dataset.x]=b.checked?1:0;exUpd()});
+ f.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const k=b.dataset.n;S[k]=Math.min(20,Math.max(1,S[k]+ +b.dataset.by));exUpd()});
+ f.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{S.zg=+b.dataset.z;exUpd()});
+ $('m2').oninput=e=>{S.m2=+e.target.value;exUpd()};
+ f.onsubmit=e=>{e.preventDefault();S.step=2;book(1)};exUpd()}
 const pick=k=>{S.job=k;S.err='';S.step=1;book(1)};
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 // The next days people can ask for, starting tomorrow.
-function days(){const a=[],d=new Date();d.setHours(12,0,0,0);while(a.length<DAYS){d.setDate(d.getDate()+1);if(open(d))a.push(iso(d))}return a}
+function days(){const a=[],d=new Date(),now=d.getHours();d.setHours(12,0,0,0);
+ // An urgent visit can be today, within opening hours.
+ if(S.x.urgent&&open(d)&&now<16)a.push(iso(d));
+ while(a.length<DAYS){d.setDate(d.getDate()+1);if(open(d))a.push(iso(d))}return a}
 const dayText=(s,long)=>new Date(s+'T12:00').toLocaleDateString(LOC(),long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'});
 let busy=0;
 async function pay(trap){
  if(busy)return;
  const link=payLink();if(!link){S.err='off';return book(1)}
  busy=1;S.ref=S.ref||'web-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
- const body=new URLSearchParams({ref:S.ref,job:S.job,est:S.est||'',day:S.day,part:S.part,sub:S.sub,name:S.name,phone:S.phone,email:S.email,lang:S.lang||'en',website:trap});
+ const body=new URLSearchParams({ref:S.ref,job:S.job,add:picked().map(e=>e[0]+(size(e[0])?`(${size(e[0])})`:'')).join(', '),total:span(total())+' + PDV',day:S.day,part:S.part,sub:S.sub,name:S.name,phone:S.phone,email:S.email,lang:S.lang||'en',website:trap});
  const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);let ok=0;
  try{ok=(await fetch(HOOK,{method:'POST',body,signal:c.signal})).ok}catch{}
  clearTimeout(tm);busy=0;
@@ -247,38 +294,41 @@ async function pay(trap){
  if(!ok){S.err='send';return book(1)}
  S.err='';location.href=link+'?'+new URLSearchParams({client_reference_id:S.ref,prefilled_email:S.email,locale:S.lang||'en'})}
 function book(focus){
- const el=$('step'),call=`<a class="btn call" href="tel:${PHONE}">${w('call')}</a>`,back=S.step&&S.step<4?`<button type="button" class="back" id="bk">${w('back')}</button>`:'';$('bar').style.width=[25,50,75,90,100][S.step]+'%';
+ const el=$('step'),call=`<a class="btn call" href="tel:${PHONE}">${w('call')}</a>`,back=S.step&&S.step<5?`<button type="button" class="back" id="bk">${w('back')}</button>`:'';$('bar').style.width=[20,40,60,80,95,100][S.step]+'%';
  const fld=(id,l,k,type,ac)=>`<div><label for="${id}">${l}</label><input type="${type}" id="${id}" autocomplete="${ac}" maxlength="120" required value="${esc(S[k])}"></div>`;
  if(S.step==0)el.innerHTML=`<div class="step"><h3>${w('q0')}</h3><div class="opts" id="js">${jobList().map(j=>`<button type="button" data-k="${j[0]}">${j[1]}</button>`).join('')}</div></div>`;
  if(S.step==1&&!price())el.innerHTML=`<div class="step"><h3>${w('noPrice')}</h3><p>${w('noPriceP')}</p>${call}${back}</div>`;
- else if(S.step==1){const ds=days();if(!ds.includes(S.day))S.day='';
-  el.innerHTML=`<form class="step" id="df"><h3>${w('q1')}</h3><div class="opts" id="ds">${ds.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d==S.day}">${dayText(d)}</button>`).join('')}</div><div class="seg" id="ps">${['am','pm'].map(k=>`<button type="button" data-p="${k}" aria-pressed="${k==S.part}">${w(k)}</button>`).join('')}</div><button class="btn"${S.day?'':' disabled'} id="nx">${w('next')}</button><p class="small">${w('later')}</p>${back}</form>`}
- if(S.step==2)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
- if(S.step==3){const p=price();el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${w(S.part).toLowerCase()}</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd><dt>${w('sPrice')}</dt><dd>${priceText()}</dd></dl>
-<div class="tot"><span>${w('dep')}</span><output>${money(p*RATE)}</output><span class="small">${w('depP')}</span></div>
+ else if(S.step==1)el.innerHTML=exStep(back);
+ if(S.step==2){const ds=days();if(!ds.includes(S.day))S.day='';
+  el.innerHTML=`<form class="step" id="df"><h3>${w('q1')}</h3><div class="opts" id="ds">${ds.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d==S.day}">${d==iso(new Date())?t('Danas','Today'):dayText(d)}</button>`).join('')}</div><div class="seg" id="ps">${['am','pm'].map(k=>`<button type="button" data-p="${k}" aria-pressed="${k==S.part}">${w(k)}</button>`).join('')}</div><button class="btn"${S.day?'':' disabled'} id="nx">${w('next')}</button><p class="small">${w('later')}</p>${back}</form>`}
+ if(S.step==3)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
+ if(S.step==4){el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${w(S.part).toLowerCase()}</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd>${picked().map(e=>`<dt>${e[1]}${size(e[0])?', '+size(e[0]):''}</dt><dd>${tag(e)}</dd>`).join('')}<dt>${w('sPrice')}</dt><dd>${span(total())} + ${t('PDV','VAT')}<br><span class="small">${span(total(),VAT)} ${t('s PDV-om','incl. VAT')}</span></dd></dl>
+<div class="tot"><span>${w('dep')}</span><output>${money(DEPOSIT)}</output><span class="small">${w('depP')}</span></div>
 <div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
-${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(p*RATE)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
- if(S.step==4)el.innerHTML=`<div class="step"><h3>${w('done')}</h3><p>${w('doneP')}</p>${call}</div>`;
+${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(DEPOSIT)}</button>${S.err?call:''}<p class="small">${S.x.urgent?t('Za hitan dolazak nazovite nas odmah nakon uplate. ','For an urgent visit, call us right after you pay. '):''}${w('terms')}</p>${back}</div>`}
+ if(S.step==5)el.innerHTML=`<div class="step"><h3>${w('done')}</h3><p>${w('doneP')}</p>${call}</div>`;
  el.querySelectorAll('#js button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
- el.querySelectorAll('#ds button').forEach(b=>b.onclick=()=>{S.day=b.dataset.d;el.querySelectorAll('#ds button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('nx').disabled=false});
+ el.querySelectorAll('#ds button').forEach(b=>b.onclick=()=>{S.day=b.dataset.d;el.querySelectorAll('#ds button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('nx').disabled=false;late()});
+ const late=()=>{if(!$('ps'))return;const l=S.day==iso(new Date())&&new Date().getHours()>=12,am=$('ps').firstElementChild;am.disabled=l;if(l)S.part='pm';[...$('ps').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.p==S.part))};late();
  el.querySelectorAll('#ps button').forEach(b=>b.onclick=()=>{S.part=b.dataset.p;el.querySelectorAll('#ps button').forEach(x=>x.setAttribute('aria-pressed',x==b))});
- if($('df'))$('df').onsubmit=e=>{e.preventDefault();S.step=2;book(1)};
+ if($('xf'))exBind();
+ if($('df'))$('df').onsubmit=e=>{e.preventDefault();S.step=3;book(1)};
  if($('bk'))$('bk').onclick=()=>{S.err='';S.step--;book(1)};
  if($('go'))$('go').onclick=e=>{const v=$('hp').value;e.currentTarget.disabled=true;e.currentTarget.textContent=w('wait');pay(v)};
  if($('qf')){const f=$('qf'),ph=$('ph');
   f.oninput=()=>{S.sub=$('sub').value;S.name=$('nm').value;S.phone=ph.value;S.email=$('em').value;ph.setCustomValidity(ph.value.replace(/\D/g,'').length<8?w('badPh'):'')};f.oninput();
-  f.onsubmit=e=>{e.preventDefault();S.step=3;book(1)}}
+  f.onsubmit=e=>{e.preventDefault();S.step=4;book(1)}}
  if(focus){const h=el.querySelector('h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}
 function render(){
  const en=S.lang=='en';document.documentElement.lang=S.lang;$('lang').innerHTML=en?'HR<i>vatski</i>':'EN<i>glish</i>';$('lang').setAttribute('aria-label',en?'Hrvatski':'English');$('lang').lang=en?'hr':'en';
  tr.forEach(([e,h,g])=>e.innerHTML=en?g:h);
- const cards=a=>a.map(s=>`<article><img src="img/${s[0]}.webp" alt="" width="800" height="600" loading="lazy"><div><h3>${L(s[1])}</h3><p>${L(s[2])}</p></div></article>`).join('');
+ const cards=a=>a.map(s=>`<article><img src="img/${s[0]}.webp" alt="" width="800" height="600" loading="lazy"><div><h3>${L(s[1])}</h3><p>${L(s[2])}</p>${s[3]?`<strong>${L(s[3])}</strong>`:''}</div></article>`).join('');
  $('car').innerHTML=cards(services);$('more').innerHTML=cards(extras);
  $('fq').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${L(f[0])}</summary><p>${L(f[1])}</p></details>`).join('');
  city();sym();book()}
 $('lang').onclick=()=>{S.lang=S.lang=='en'?'hr':'en';render()};
 // Add ?lang=en to the link to open the page in English.
-const start=d=>{const u=new URLSearchParams(location.search);if(u.get('lang')=='en')S.lang='en';Object.assign(S,d||{});if(u.has('paid'))S.step=4;render();if(S.step==4)$('termin').scrollIntoView()};
+const start=d=>{const u=new URLSearchParams(location.search);if(u.get('lang')=='en')S.lang='en';Object.assign(S,d||{});if(u.has('paid'))S.step=5;render();if(S.step==5)$('termin').scrollIntoView()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
