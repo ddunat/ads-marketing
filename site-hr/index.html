@@ -246,7 +246,7 @@ const whereBind=()=>[...$('wc').children].forEach((b,i)=>b.onclick=()=>{setCity(
 const setCity=i=>{S.city=i;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<cities.length-1?cities[i][0][0]:''};
 const jobList=()=>jobs.map(j=>[j[0],L(j[1])]),jobText=()=>L(jobs.find(j=>j[0]==S.job)[1]);
 const extrasList=()=>[
-['report',t('Pisani izvještaj','Written report'),t('Nalaz s fotografijama. Bez njega rezultate dobivate usmeno.','The findings with photos. Without it you get the results verbally.'),[here().r]],
+['report',t('Pisani izvještaj s nalazima i prijedlogom sanacije','Written report with findings and a repair proposal'),t('Fotografije nedostataka i curenja, mjesto curenja, potvrda uzroka i prijedlog sanacije. Bez izvještaja rezultate dobivate usmeno.','Photos of the defects and the leak, where it’s leaking, confirmation of the cause and a repair proposal. Without the report you get the results verbally.'),[here().r]],
 ['dye',t('Test bojom na jednom mjestu','Dye test in one area'),t('Jedno mjesto polijemo obojenom vodom i gledamo izlazi li boja ispod. Balkon se pritom ne puni vodom.','We splash one area with coloured water and look for the dye coming out below. The balcony isn’t filled with water.'),[E.dye]],
 ['fix',t('Ponuda za sanaciju','Quote for the repair'),t('Pošaljemo vam ponudu za popravak onoga što pronađemo.','We send you a quote to repair what we find.'),'free']];
 const here=()=>CITY[S.city]||CITY[0];
