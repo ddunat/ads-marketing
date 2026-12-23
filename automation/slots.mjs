@@ -42,17 +42,19 @@ export function build(items,cfg,from,n=35){
 // ---- Croatia
 const wd=d=>new Date(d+'T12:00Z').getUTCDay(),HOL=['01-01','01-06','05-01','05-30','06-22','08-05','08-15','11-01','11-18','12-25','12-26'];
 const REG=[
+['otok',/\bbra[cč](?![a-zčćšžđ])|hvar|kor[cč]ul|lastov|mljet|lo[sš]inj|\bcres\b|\brab\b|[sš]olta|ugljan|pa[sš]man|dugi otok|silba|otok vis\b|\bvis,/i],
 ['zagreb',/zagreb|sesvete|zapre[sš]i|samobor(?!sk)|velika gorica|brezovica|zelina|dugo selo|sv\.? nedelj|sveta nedelj|\b10[0-4]\d{2}\b/i],
-['split',/split|ka[sš]tel|solin|podstran|trogir|sutivan|bra[cč]\b|omi[sš]|makarsk|\b21\d{3}\b/i],
+['split',/split|ka[sš]tel|solin|podstran|trogir|omi[sš]|makarsk|\b21\d{3}\b/i],
 ['rijeka',/rijeka|opatij|kastav|vi[sš]kov|kostren|crikvenic|\bkrk\b|\b51\d{3}\b/i],
 ['osijek',/osijek|[cč]epin|bilje|darda|vi[sš]njevac|\b31\d{3}\b/i],
 ['istra',/\bistr|\bpul[aeiu]\b|pore[cč]|rovinj|umag|pazin|labin|\b52\d{3}\b/i],
 ['varazdin',/vara[zž]din|ivanec|\b42\d{3}\b/i],
-['other',/tisno|murter|zadar(?!sk)|privlaka|[sš]ibenik|petrinj|sisak|koprivnic|karlovac|slavonski brod|bjelovar(?!sk)|dubrovnik|gospi[cć]|vinkovc|[cč]akovec|\b(2[023]|3[2-5]|4[0347]|53)\d{3}\b/i]];
-export const HR=team=>({tz:'Europe/Zagreb',team,kinds:{all:Object.keys(team)},areas:['zagreb','split','rijeka','osijek','istra','varazdin','x'],
+['zadar',/zadar(?!sk)|privlaka|biograd|\bnin\b|\bpag\b|\b23\d{3}\b/i],
+['other',/tisno|murter|[sš]ibenik|petrinj|sisak|koprivnic|karlovac|slavonski brod|bjelovar(?!sk)|dubrovnik|gospi[cć]|vinkovc|[cč]akovec|\b(2[02]|3[2-5]|4[0347]|53)\d{3}\b/i]];
+export const HR=team=>({tz:'Europe/Zagreb',team,kinds:{all:Object.keys(team)},areas:['zagreb','split','rijeka','osijek','istra','varazdin','zadar','otok','x'],
  // The town is taken from the address first. An address without a town is Zagreb, unless it belongs to an inspector who travels: then it is unknown.
  area:(p,who)=>{for(const s of p.slice(0,2))for(const [r,re] of REG)if(re.test(s))return r;return who.length&&who.every(k=>team[k].travels)?null:'zagreb'},
- near:(a,b)=>a==b&&b!='other',open:d=>wd(d)%6!=0&&!HOL.includes(d.slice(5))});
+ near:(a,b)=>a==b&&b!='other'&&b!='otok',open:d=>wd(d)%6!=0&&!HOL.includes(d.slice(5))});
 // ---- Melbourne. PC is {postcode:[lat,lng]}
 // SUB is {suburb:postcode}, used when an entry has no postcode.
 export const AU=(PC,SUB,team,kinds)=>{const km=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*88);return{tz:'Australia/Melbourne',
