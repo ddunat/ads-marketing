@@ -19,7 +19,8 @@ export function readEvents(items,cfg){
   const place=[e.location,e.summary,e.description].filter(Boolean);
   if(e.start.date){for(let d=e.start.date;d<e.end.date;d=addDay(d,1))out.push({day:d,from:0,to:1440,who,kind:kind=='job'?'long':kind,area:cfg.area(place,named)});continue}
   const a=local(e.start.dateTime,cfg.tz),b=local(e.end.dateTime,cfg.tz);
-  out.push({day:a.day,from:a.min,to:b.day==a.day?b.min:1440,who,kind,area:cfg.area(place,named)})}
+  // An entry can run over several days, for example a break written as one long entry.
+  for(let d=a.day;d<b.day||d==b.day&&(b.min>0||a.day==b.day);d=addDay(d,1))out.push({day:d,from:d==a.day?a.min:0,to:d==b.day?b.min:1440,who,kind:d==a.day||kind!='job'?kind:'long',area:cfg.area(place,named)})}
  return out}
 export function mask(evs,cfg,day,area,team){
  const today=evs.filter(e=>e.day==day),open=today.filter(e=>!e.who.length&&e.kind!='off');
