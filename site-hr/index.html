@@ -159,8 +159,8 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const PHONE='+385992080227';
 // The booking is posted here before the customer goes to Stripe to pay.
 const HOOK='https://hooks.zapier.com/hooks/catch/12617246/dEXQjDrYSdX0eq02/';
-// Starting price with VAT, and the share of it paid as the deposit.
-const PRICE=280,RATE=.1;
+// Starting price without VAT, as on dcinspect.eu/cijena-detekcije, and the share of it paid as the deposit.
+const PRICE=220,VAT=1.25,RATE=.1;
 // Stripe payment link for the deposit. While it is empty the page takes no bookings and asks people to call.
 const PAY='';
 let S={lang:'hr',city:-1,sym:0,step:0,job:'',day:'',part:'am',name:'',phone:'',email:'',sub:'',ref:'',err:''};
@@ -228,7 +228,7 @@ const w=k=>L(W[k]),LOC=()=>S.lang=='en'?'en-GB':'hr-HR',money=n=>n.toLocaleStrin
 const DAYS=8,HOL=['01-01','01-06','05-01','05-30','06-22','08-05','08-15','11-01','11-18','12-25','12-26'];
 const open=d=>d.getDay()%6&&!HOL.includes(iso(d).slice(5));
 const jobList=()=>jobs.map(j=>[j[0],L(j[1])]),jobText=()=>L(jobs.find(j=>j[0]==S.job)[1]);
-const price=()=>['drain','defects','buy'].includes(S.job)?0:PRICE,priceText=()=>t(`od ${money(PRICE)} s PDV-om`,`from ${money(PRICE)} incl. VAT`),payLink=()=>PAY;
+const price=()=>['drain','defects','buy'].includes(S.job)?0:PRICE,priceText=()=>t(`od ${money(PRICE)} + PDV (${money(PRICE*VAT)} s PDV-om)`,`from ${money(PRICE)} + VAT (${money(PRICE*VAT)} incl. VAT)`),payLink=()=>PAY;
 const pick=k=>{S.job=k;S.err='';S.step=1;book(1)};
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 // The next days people can ask for, starting tomorrow.
