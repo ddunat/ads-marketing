@@ -93,9 +93,8 @@ footer .m{width:250px}footer p{font-size:15px}
 .sum{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px}.sum dt{color:#5b6577}.sum dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
 .box .tot output{font-size:46px}.box{overflow:clip}.finds strong{font-size:20px;color:var(--blue)}
 .ex{border:1px solid var(--smoke);border-radius:14px;background:#fff;padding:12px 14px}.ex:has(input:checked){border-color:var(--blue)}
-.ex .tick{display:grid;grid-template-columns:26px 1fr auto;align-items:start;gap:4px 12px;padding:4px 0}.ex .tick.base{grid-template-columns:1fr auto}.ex strong{color:#1f6fe8;white-space:nowrap}.ex .small{grid-column:1/-1;font-weight:400;line-height:1.45}
+.ex .tick{display:grid;grid-template-columns:26px 1fr auto;align-items:start;gap:4px 12px;padding:4px 0}.ex .tick.base{grid-template-columns:1fr}.ex strong{color:#1f6fe8;white-space:nowrap}.ex .small{grid-column:1/-1;font-weight:400;line-height:1.45}
 .ex input:disabled,.seg button:disabled{opacity:.4}
-.run{position:sticky;bottom:88px;z-index:2;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}.run output{font-size:24px;font-weight:700}.run .small{width:100%}
 .tm{font-weight:600}.t3{grid-template-columns:repeat(3,1fr)}#cal{display:grid;gap:14px}.err{background:#fff3d6;border-radius:12px;padding:14px;font-weight:600}
 .small{font-size:15px}.hp{position:absolute;left:-9999px}
 .step .btn[disabled]{opacity:.55;cursor:default}
@@ -170,6 +169,7 @@ const PHONE='+385992080227';
 const HOOK='https://hooks.zapier.com/hooks/catch/12617246/dEXQjDrYSdX0eq02/';
 // All prices are in euros without VAT. Change them here and the whole form follows.
 const VAT=1.25,DEPOSIT=50,E={dye:180};
+// Prices differ by place, so the page shows them only on the last booking step, before payment.
 // Standard inspection by place, in the order of the cities list: p is the price, r is what the written report adds.
 const CITY=[{p:[220],r:60},{p:[520],r:60},{p:[320],r:60},{p:[520],r:60},{p:[420],r:60},{p:[420],r:60},{p:[320],r:60}];
 // Free times, refreshed from the Croatian calendar. While it is empty the page asks people to call.
@@ -186,8 +186,8 @@ const cities=[
 [['Osijek','Osijek'],['Da, radimo u Osijeku.','Yes, we work in Osijek.'],['Pokrivamo i Čepin, Bilje, Dardu i Višnjevac. Ostatak Slavonije je po dogovoru.','Also Čepin, Bilje, Darda and Višnjevac. The rest of Slavonia is by arrangement.']],
 [['Istra','Istria'],['Da, radimo u Istri.','Yes, we work in Istria.'],['Pokrivamo Pulu, Poreč, Rovinj, Umag, Pazin i ostala mjesta u Istri.','Pula, Poreč, Rovinj, Umag, Pazin and the rest of Istria.']],
 [['Zadar','Zadar'],['Da, radimo u Zadru.','Yes, we work in Zadar.'],['Pokrivamo grad i okolicu.','We cover the city and the surrounding area.']],
-// The last one covers the rest of the country: its price is a starting price, and its note is shown small in brackets.
-[['Negdje drugdje','Somewhere else'],['Javite nam lokaciju.','Tell us where it is.'],['Cijena ovisi o udaljenosti. Za otoke do kojih se ide trajektom je 1.480 €. Točan iznos potvrđujemo prije dolaska.','The price depends on the distance. For islands you reach by ferry it’s 1,480 €. We confirm the exact amount before we come.'],['otoci i ostatak Hrvatske','islands and the rest of Croatia']]];
+// The last one covers the rest of the country: its price is a starting price, explained on the last booking step, and its note is shown small in brackets.
+[['Negdje drugdje','Somewhere else'],['Javite nam lokaciju.','Tell us where it is.'],['Dolazimo na otoke i u ostatak Hrvatske.','We come to the islands and the rest of Croatia.'],['otoci i ostatak Hrvatske','islands and the rest of Croatia']]];
 const syms=[
 [['Mrlja na zidu ili stropu','Stain on a wall or ceiling'],['Krećemo od termovizije i mjerenja vlage.','We start with thermal imaging and moisture readings.'],['Termokamera pokazuje razlike u temperaturi površine, a vlagomjer koliko je zid vlažan. Tako sužavamo područje bez štemanja.','The camera shows surface temperature differences and the meter shows how wet the wall is. That narrows the area without any chiselling.'],0],
 [['Tlak u cijevima pada','Pressure keeps dropping'],['Krećemo od tlačne probe.','We start with a pressure test.'],['Ako instalacija gubi tlak, mjesto dalje tražimo geofonom ili plinom za praćenje.','If the pipework is losing pressure, we go on with the geophone or tracer gas.'],0],
@@ -221,7 +221,7 @@ const place=c=>L(c[0])+(c[3]?` <small>(${L(c[3])})</small>`:''),from=()=>S.city=
 function city(){
  $('cities').innerHTML=cities.map((c,i)=>`<button type="button" aria-pressed="${i==S.city}">${place(c)}</button>`).join('');
  [...$('cities').children].forEach((b,i)=>b.onclick=()=>{setCity(i);city();book();$('cities').children[i].focus()});
- const c=cities[S.city];$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><span>${L(c[2])}</span><strong>${t('Osnovni pregled','Standard inspection')}: ${from()+span(CITY[S.city].p)} + ${t('PDV','VAT')}</strong><a class="btn" href="#termin">${t('Rezervirajte termin','Book a visit')}</a></div>`:''}
+ const c=cities[S.city];$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><span>${L(c[2])}</span><a class="btn" href="#termin">${t('Rezervirajte termin','Book a visit')}</a></div>`:''}
 function sym(){
  $('syms').innerHTML=syms.map((s,i)=>`<button type="button" aria-pressed="${i==S.sym}">${L(s[0])}</button>`).join('');
  [...$('syms').children].forEach((b,i)=>b.onclick=()=>{S.sym=i;sym();$('syms').children[i].focus()});
@@ -256,14 +256,13 @@ const span=(a,k=1)=>a[0]==a[1]||a.length<2?money(a[0]*k):t(`${(a[0]*k).toLocaleS
 const tag=e=>e[3]=='free'?t('besplatno','free'):'+ '+span(e[3]);
 const price=()=>S.job=='buy'?0:here().p[0],payLink=()=>PAY;
 const exStep=back=>`<form class="step" id="xf"><h3>${t('Gdje je nekretnina?','Where is the property?')}</h3>${where()}<h3 style="margin-top:8px">${t('Želite li nešto dodati?','Would you like to add anything?')}</h3>
-<div class="ex"><div class="tick base"><b>${t('Osnovni pregled','Standard inspection')}</b><strong id="bp"></strong><span class="small">${t('Termovizija, mjerenje vlage, mala kamera za odvode i pregled građevinskih nedostataka, na primjer hidroizolacije. Rezultate dobivate usmeno.','Thermal imaging, moisture readings, a small drain camera and a check for building defects such as failed waterproofing. You get the results verbally.')}</span></div></div>
+<div class="ex"><div class="tick base"><b>${t('Osnovni pregled','Standard inspection')}</b><span class="small">${t('Termovizija, mjerenje vlage, mala kamera za odvode i pregled građevinskih nedostataka, na primjer hidroizolacije. Rezultate dobivate usmeno.','Thermal imaging, moisture readings, a small drain camera and a check for building defects such as failed waterproofing. You get the results verbally.')}</span></div></div>
 ${extrasList().map(e=>`<div class="ex"><label class="tick"><input type="checkbox" data-x="${e[0]}"><b>${e[1]}</b><strong id="p_${e[0]}"></strong><span class="small">${e[2]}</span></label></div>`).join('')}
-<div class="run" aria-live="polite"><span>${t('Ukupno','Total')}</span><output id="run"></output><span class="small" id="runV"></span></div>
+<p class="small">${t('Ukupnu cijenu vidite prije plaćanja.','You see the full price before you pay.')}</p>
 <button class="btn" id="xn">${w('next')}</button>${back}</form>`;
 function exUpd(){
- $('bp').textContent=S.city<0?t('od ','from ')+money(CITY[0].p[0]):from()+span(here().p);$('xn').disabled=S.city<0;
- extrasList().forEach(e=>{const k=e[0],b=$('step').querySelector(`[data-x=${k}]`);b.checked=!!S.x[k];$('p_'+k).textContent=tag(e);});
- const a=total();$('run').textContent=from()+span(a)+t(' + PDV',' + VAT');$('runV').textContent=from()+span(a,VAT)+t(' s PDV-om',' incl. VAT')}
+ $('xn').disabled=S.city<0;
+ extrasList().forEach(e=>{const k=e[0],b=$('step').querySelector(`[data-x=${k}]`);b.checked=!!S.x[k];$('p_'+k).textContent=tag(e)})}
 function exBind(){const f=$('xf');
  f.querySelectorAll('[data-x]').forEach(b=>b.onchange=()=>{const k=b.dataset.x;S.x[k]=b.checked?1:0;exUpd()});
  whereBind();
@@ -306,7 +305,7 @@ function book(focus){
  else if(S.step==1)el.innerHTML=exStep(back);
  if(S.step==2)el.innerHTML=dayStep(back);
  if(S.step==3)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
- if(S.step==4){el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd><dt>${t('Osnovni pregled','Standard inspection')}</dt><dd>${from()+span(here().p)}</dd>${picked().map(e=>`<dt>${e[1]}</dt><dd>${tag(e)}</dd>`).join('')}<dt>${w('sPrice')}</dt><dd>${from()+span(total())} + ${t('PDV','VAT')}<br><span class="small">${from()+span(total(),VAT)} ${t('s PDV-om','incl. VAT')}</span></dd></dl>
+ if(S.step==4){el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd><dt>${t('Osnovni pregled','Standard inspection')}</dt><dd>${from()+span(here().p)}</dd>${picked().map(e=>`<dt>${e[1]}</dt><dd>${tag(e)}</dd>`).join('')}<dt>${w('sPrice')}</dt><dd>${from()+span(total())} + ${t('PDV','VAT')}<br><span class="small">${from()+span(total(),VAT)} ${t('s PDV-om','incl. VAT')}</span></dd></dl>${from()?`<p class="small">${t('Cijena ovisi o udaljenosti. Za otoke do kojih se ide trajektom osnovni pregled je 1.480 € + PDV. Točan iznos potvrđujemo prije dolaska.','The price depends on the distance. For islands you reach by ferry, the standard inspection is €1,480 + VAT. We confirm the exact amount before we come.')}</p>`:''}
 <div class="tot"><span>${w('dep')}</span><output>${money(DEPOSIT)}</output><span class="small">${w('depP')}</span></div>
 <div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
 ${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(DEPOSIT)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
