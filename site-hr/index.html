@@ -97,7 +97,7 @@ footer .m{width:250px}footer p{font-size:15px}
 .ex input:disabled,.seg button:disabled{opacity:.4}.exo{border-top:1px solid var(--smoke);margin-top:8px;padding-top:10px;display:grid;gap:6px}
 .num{display:flex;align-items:center;gap:14px}.num button{width:48px;height:48px;border:1px solid var(--smoke);border-radius:12px;background:var(--cloud);color:var(--navy);font-size:24px;cursor:pointer}.num output{min-width:28px;text-align:center;font-size:22px;font-weight:700}
 .run{position:sticky;bottom:88px;z-index:2;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}.run output{font-size:24px;font-weight:700}.run .small{width:100%}
-.err{background:#fff3d6;border-radius:12px;padding:14px;font-weight:600}
+.tm{font-weight:600}.t3{grid-template-columns:repeat(3,1fr)}#cal{display:grid;gap:14px}.err{background:#fff3d6;border-radius:12px;padding:14px;font-weight:600}
 .small{font-size:15px}.hp{position:absolute;left:-9999px}
 .step .btn[disabled]{opacity:.55;cursor:default}
 .tel{white-space:nowrap}
@@ -169,9 +169,11 @@ const HOOK='https://hooks.zapier.com/hooks/catch/12617246/dEXQjDrYSdX0eq02/';
 const VAT=1.25,DEPOSIT=50,E={base:220,report:60,dye:180,geo:220,gasZg:[580,880],gasOut:[880,1480],flat:220,vert:380,level:120,urgent:580};
 // Flood test: 280 up to 10 m², then 15 more per m² (30 m² is 580), 880 from 50 m².
 const flood=m=>Math.min(880,280+Math.max(0,m-10)*15);
+// Free times, refreshed from the Croatian calendar. While it is empty the page asks people to call.
+const AVAIL='';
 // Stripe payment link for the deposit. While it is empty the page takes no bookings and asks people to call.
 const PAY='';
-let S={lang:'hr',city:-1,sym:0,step:0,job:'',x:{},m2:10,flats:1,lev:1,zg:1,day:'',part:'am',name:'',phone:'',email:'',sub:'',ref:'',err:''};
+let S={lang:'hr',city:-1,sym:0,step:0,job:'',x:{},m2:10,flats:1,lev:1,zg:1,day:'',time:0,more:0,name:'',phone:'',email:'',sub:'',ref:'',err:''};
 const t=(h,e)=>S.lang=='en'?e:h,L=a=>a[S.lang=='en'?1:0];
 // Every text below is [Croatian, English].
 const cities=[
@@ -213,7 +215,7 @@ const jobs=[['leak',['Curenje vode','Water leak']],['damp',['Vlaga u zidovima','
 const tr=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.innerHTML,e.dataset.en.replace(/^(.*)\|/,'<span class="b">$1</span> ')]);
 function city(){
  $('cities').innerHTML=cities.map((c,i)=>`<button type="button" aria-pressed="${i==S.city}">${L(c[0])}</button>`).join('');
- [...$('cities').children].forEach((b,i)=>b.onclick=()=>{S.city=i;S.zg=i?0:1;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<cities.length-1?cities[i][0][0]:'';city();book();$('cities').children[i].focus()});
+ [...$('cities').children].forEach((b,i)=>b.onclick=()=>{setCity(i);city();book();$('cities').children[i].focus()});
  const c=cities[S.city],here=S.city<cities.length-1;$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><span>${L(c[2])}</span><a class="btn${here?'':' call'}" href="${here?'#termin':'tel:'+PHONE}">${here?t('Rezervirajte termin','Book a visit'):t('Nazovite sada','Call now')}</a></div>`:''}
 function sym(){
  $('syms').innerHTML=syms.map((s,i)=>`<button type="button" aria-pressed="${i==S.sym}">${L(s[0])}</button>`).join('');
@@ -224,17 +226,19 @@ const W={
 call:['Nazovite sada','Call now'],back:['Natrag','Back'],next:['Dalje','Next'],wait:['Otvaramo plaćanje…','Opening payment…'],
 q0:['Što pregledavamo?','What do you need checked?'],
 noPrice:['Cijenu dogovaramo telefonom.','We price this one by phone.'],noPriceP:['Ovisi o veličini i vrsti objekta. Nazovite nas, dogovorit ćemo i cijenu i termin.','It depends on the size and type of property. Call us and we’ll agree the price and the day.'],
-q1:['Koji vam dan odgovara?','Which day suits you?'],am:['Prijepodne','Morning'],pm:['Poslijepodne','Afternoon'],later:['Trebate kasniji datum ili hitan dolazak? Nazovite 099 2080 227.','Need a later date or an urgent visit? Call 099 2080 227.'],
+q1:['Koji vam dan odgovara?','Which day suits you?'],time:['U koliko sati?','What time?'],today:['Danas','Today'],more:['Još termina','More dates'],full:['Trenutačno nemamo slobodnih termina na ovom području. Nazovite nas.','We have no free times in this area right now. Please call us.'],noCal:['Termine trenutačno ne možemo prikazati. Nazovite nas pa ćemo ga dogovoriti.','We can’t show the free times right now. Call us and we’ll find one.'],gone:['Taj je termin upravo zauzet i ništa nije naplaćeno. Vratite se i odaberite drugi.','That time has just been taken and nothing was charged. Go back and pick another.'],later:['Trebate kasniji datum ili hitan dolazak? Nazovite 099 2080 227.','Need a later date or an urgent visit? Call 099 2080 227.'],
 q2:['Gdje dolazimo?','Where are we going?'],sub:['Adresa nekretnine','Property address'],nm:['Vaše ime','Your name'],ph:['Vaš mobitel','Your mobile'],em:['Vaš e-mail','Your email'],badPh:['Upišite cijeli broj telefona.','Please enter your full phone number.'],
 q3:['Provjerite i platite predujam.','Check and pay the deposit.'],sJob:['Usluga','Service'],sDay:['Termin','Day'],sSub:['Adresa','Address'],sPrice:['Ukupno','Total'],
 dep:['Predujam','Deposit'],depP:['Odbija se od konačne cijene.','It comes off the final price.'],pay:['Platite','Pay'],
-terms:['Plaćate karticom preko Stripea. Točno vrijeme potvrđujemo nakon uplate. Ako vam ne možemo ponuditi termin, vraćamo cijeli predujam.','You pay by card through Stripe. We confirm the exact time after payment. If we can’t offer you a time, you get the full deposit back.'],
+terms:['Plaćate karticom preko Stripea. Termin potvrđujemo nakon uplate. Ako vam ne možemo ponuditi termin, vraćamo cijeli predujam.','You pay by card through Stripe. We confirm your booking after payment. If we can’t offer you a time, you get the full deposit back.'],
 off:['Plaćanje karticom još nije uključeno. Za termin nas nazovite.','Card payment isn’t switched on yet. Please call us to book.'],
 send:['Rezervacija nije prošla i ništa nije naplaćeno. Pokušajte ponovno ili nas nazovite.','The booking didn’t go through and nothing was charged. Try again or call us.'],
-done:['Hvala, predujam je plaćen.','Thank you, your deposit is paid.'],doneP:['Potvrda stiže e-mailom. Javit ćemo vam se s točnim vremenom dolaska.','A confirmation is coming by email. We’ll be in touch with the exact time.']};
+done:['Hvala, predujam je plaćen.','Thank you, your deposit is paid.'],doneP:['Potvrda termina stiže e-mailom.','Your booking confirmation is coming by email.']};
 const w=k=>L(W[k]),LOC=()=>S.lang=='en'?'en-GB':'hr-HR',money=n=>n.toLocaleString(LOC(),{maximumFractionDigits:2})+' €';
-const DAYS=8,HOL=['01-01','01-06','05-01','05-30','06-22','08-05','08-15','11-01','11-18','12-25','12-26'];
-const open=d=>d.getDay()%6&&!HOL.includes(iso(d).slice(5));
+const area=()=>['zagreb','split','rijeka','osijek','istra','varazdin','x'][S.city]||'',kind=()=>'all';
+const where=()=>`<p class="tm">${t('Gdje je nekretnina?','Where is the property?')}</p><div class="chips" id="wc">${cities.map((c,i)=>`<button type="button" aria-pressed="${i==S.city}">${L(c[0])}</button>`).join('')}</div>`;
+const whereBind=()=>[...$('wc').children].forEach((b,i)=>b.onclick=()=>{setCity(i);[...$('wc').children].forEach((x,k)=>x.setAttribute('aria-pressed',k==i));city();cal()});
+const setCity=i=>{S.city=i;S.zg=i?0:1;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<cities.length-1?cities[i][0][0]:''};
 const jobList=()=>jobs.map(j=>[j[0],L(j[1])]),jobText=()=>L(jobs.find(j=>j[0]==S.job)[1]);
 const extrasList=()=>[
 ['report',t('Pisani izvještaj','Written report'),t('Nalaz s fotografijama. Bez njega rezultate dobivate usmeno.','The findings with photos. Without it you get the results verbally.'),[E.report]],
@@ -275,18 +279,28 @@ function exBind(){const f=$('xf');
  f.onsubmit=e=>{e.preventDefault();S.step=2;book(1)};exUpd()}
 const pick=k=>{S.job=k;S.err='';S.step=1;book(1)};
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-// The next days people can ask for, starting tomorrow.
-function days(){const a=[],d=new Date(),now=d.getHours();d.setHours(12,0,0,0);
- // An urgent visit can be today, within opening hours.
- if(S.x.urgent&&open(d)&&now<16)a.push(iso(d));
- while(a.length<DAYS){d.setDate(d.getDate()+1);if(open(d))a.push(iso(d))}return a}
+// Free start times by place, worked out from the calendar. See automation/slots.mjs.
+let A=window.SNAP||null;
+async function loadA(){if(!AVAIL)return;try{const r=await fetch(AVAIL,{cache:'no-store'}),j=await r.json();A=r.ok&&Date.now()-Date.parse(j.at)<3*36e5?j:null}catch{A=null}}
+const nowDay=()=>iso(new Date());
+function slots(){const m=A?.sets[A.areas[area()]?.[kind()]];if(!m)return[];const t=nowDay(),h=new Date().getHours();
+ return A.days.map((d,i)=>[d,A.hours.filter((x,j)=>m[i]>>j&1&&(d>t||S.x?.urgent&&d==t&&x>h+1))]).filter(x=>x[0]>=t&&x[1].length)}
+const has=()=>slots().some(x=>x[0]==S.day&&x[1].includes(S.time));
+function dayStep(back){return `<form class="step" id="df"><h3>${w('q1')}</h3>${where()}<div id="cal"></div><button class="btn" id="nx">${w('next')}</button><p class="small">${w('later')}</p>${back}</form>`}
+function cal(){
+ const all=area()?slots():[],ds=all.slice(0,S.more?40:8),d=ds.find(x=>x[0]==S.day);if(!d)S.day='';if(!d||!d[1].includes(S.time))S.time=0;
+ $('cal').innerHTML=!area()?'':!A?`<p class="err">${w('noCal')}</p>`:!all.length?`<p class="err">${w('full')}</p>`:`<div class="opts" id="ds">${ds.map(x=>`<button type="button" data-d="${x[0]}" aria-pressed="${x[0]==S.day}">${x[0]==nowDay()?w('today'):dayText(x[0])}</button>`).join('')}</div>${all.length>ds.length?`<button type="button" class="back" id="mr">${w('more')}</button>`:''}${d?`<p class="tm">${w('time')}</p><div class="opts t3" id="ts">${d[1].map(h=>`<button type="button" data-t="${h}" aria-pressed="${h==S.time}">${h}:00</button>`).join('')}</div>`:''}`;
+ $('nx').hidden=!A||!all.length;$('nx').disabled=!S.time;
+ const on=(a,f)=>$('cal').querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>{const v=b.dataset[a];f(v);cal();$('cal').querySelector(`[data-${a}="${v}"]`)?.focus({preventScroll:true})});
+ on('d',v=>S.day=v);on('t',v=>S.time=+v);if($('mr'))$('mr').onclick=()=>{S.more=1;cal()}}
 const dayText=(s,long)=>new Date(s+'T12:00').toLocaleDateString(LOC(),long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'});
 let busy=0;
 async function pay(trap){
  if(busy)return;
  const link=payLink();if(!link){S.err='off';return book(1)}
- busy=1;S.ref=S.ref||'web-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
- const body=new URLSearchParams({ref:S.ref,job:S.job,add:picked().map(e=>e[0]+(size(e[0])?`(${size(e[0])})`:'')).join(', '),total:span(total())+' + PDV',day:S.day,part:S.part,sub:S.sub,name:S.name,phone:S.phone,email:S.email,lang:S.lang||'en',website:trap});
+ busy=1;await loadA();if(!has()){busy=0;S.err='gone';return book(1)}
+ S.ref=S.ref||'web-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+ const body=new URLSearchParams({ref:S.ref,job:S.job,add:picked().map(e=>e[0]+(size(e[0])?`(${size(e[0])})`:'')).join(', '),total:span(total())+' + PDV',day:S.day,time:S.time+':00',sub:S.sub,name:S.name,phone:S.phone,email:S.email,lang:S.lang||'en',website:trap});
  const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);let ok=0;
  try{ok=(await fetch(HOOK,{method:'POST',body,signal:c.signal})).ok}catch{}
  clearTimeout(tm);busy=0;
@@ -299,20 +313,16 @@ function book(focus){
  if(S.step==0)el.innerHTML=`<div class="step"><h3>${w('q0')}</h3><div class="opts" id="js">${jobList().map(j=>`<button type="button" data-k="${j[0]}">${j[1]}</button>`).join('')}</div></div>`;
  if(S.step==1&&!price())el.innerHTML=`<div class="step"><h3>${w('noPrice')}</h3><p>${w('noPriceP')}</p>${call}${back}</div>`;
  else if(S.step==1)el.innerHTML=exStep(back);
- if(S.step==2){const ds=days();if(!ds.includes(S.day))S.day='';
-  el.innerHTML=`<form class="step" id="df"><h3>${w('q1')}</h3><div class="opts" id="ds">${ds.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d==S.day}">${d==iso(new Date())?t('Danas','Today'):dayText(d)}</button>`).join('')}</div><div class="seg" id="ps">${['am','pm'].map(k=>`<button type="button" data-p="${k}" aria-pressed="${k==S.part}">${w(k)}</button>`).join('')}</div><button class="btn"${S.day?'':' disabled'} id="nx">${w('next')}</button><p class="small">${w('later')}</p>${back}</form>`}
+ if(S.step==2)el.innerHTML=dayStep(back);
  if(S.step==3)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
- if(S.step==4){el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${w(S.part).toLowerCase()}</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd>${picked().map(e=>`<dt>${e[1]}${size(e[0])?', '+size(e[0]):''}</dt><dd>${tag(e)}</dd>`).join('')}<dt>${w('sPrice')}</dt><dd>${span(total())} + ${t('PDV','VAT')}<br><span class="small">${span(total(),VAT)} ${t('s PDV-om','incl. VAT')}</span></dd></dl>
+ if(S.step==4){el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd>${picked().map(e=>`<dt>${e[1]}${size(e[0])?', '+size(e[0]):''}</dt><dd>${tag(e)}</dd>`).join('')}<dt>${w('sPrice')}</dt><dd>${span(total())} + ${t('PDV','VAT')}<br><span class="small">${span(total(),VAT)} ${t('s PDV-om','incl. VAT')}</span></dd></dl>
 <div class="tot"><span>${w('dep')}</span><output>${money(DEPOSIT)}</output><span class="small">${w('depP')}</span></div>
 <div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
 ${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(DEPOSIT)}</button>${S.err?call:''}<p class="small">${S.x.urgent?t('Za hitan dolazak nazovite nas odmah nakon uplate. ','For an urgent visit, call us right after you pay. '):''}${w('terms')}</p>${back}</div>`}
  if(S.step==5)el.innerHTML=`<div class="step"><h3>${w('done')}</h3><p>${w('doneP')}</p>${call}</div>`;
  el.querySelectorAll('#js button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
- el.querySelectorAll('#ds button').forEach(b=>b.onclick=()=>{S.day=b.dataset.d;el.querySelectorAll('#ds button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('nx').disabled=false;late()});
- const late=()=>{if(!$('ps'))return;const l=S.day==iso(new Date())&&new Date().getHours()>=12,am=$('ps').firstElementChild;am.disabled=l;if(l)S.part='pm';[...$('ps').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.p==S.part))};late();
- el.querySelectorAll('#ps button').forEach(b=>b.onclick=()=>{S.part=b.dataset.p;el.querySelectorAll('#ps button').forEach(x=>x.setAttribute('aria-pressed',x==b))});
  if($('xf'))exBind();
- if($('df'))$('df').onsubmit=e=>{e.preventDefault();S.step=3;book(1)};
+ if($('df')){whereBind();cal();$('df').onsubmit=e=>{e.preventDefault();S.step=3;book(1)}}
  if($('bk'))$('bk').onclick=()=>{S.err='';S.step--;book(1)};
  if($('go'))$('go').onclick=e=>{const v=$('hp').value;e.currentTarget.disabled=true;e.currentTarget.textContent=w('wait');pay(v)};
  if($('qf')){const f=$('qf'),ph=$('ph');
@@ -329,6 +339,7 @@ function render(){
 $('lang').onclick=()=>{S.lang=S.lang=='en'?'hr':'en';render()};
 // Add ?lang=en to the link to open the page in English.
 const start=d=>{const u=new URLSearchParams(location.search);if(u.get('lang')=='en')S.lang='en';Object.assign(S,d||{});if(u.has('paid'))S.step=5;render();if(S.step==5)$('termin').scrollIntoView()};
+loadA().then(()=>{if($('cal'))cal()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
