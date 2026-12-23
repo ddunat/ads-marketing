@@ -121,6 +121,9 @@ footer .m{width:250px}footer p{font-size:15px}
 @media(max-width:759px) and (max-height:700px){.hero{padding-top:10px;padding-bottom:12px}header{padding-bottom:10px}h1{font-size:clamp(28px,8.2vw,34px)}.hg p{font-size:15px;line-height:1.4;margin:8px 0 8px}.hg .m{min-height:88px}.hg .m img{width:200px}.hg .m::before{width:240px;border-width:20px;top:20px}.hg .chk{padding:10px 14px 12px}.chk label,.chk h3{font-size:18px;margin-bottom:8px!important}}
 @media(max-width:380px){.chk .chips{gap:6px}.chk .chips button{font-size:15px;padding:4px 9px}}
 @media(max-width:480px){.nav,.lang i{display:none}header{gap:10px}header img{height:auto;width:min(38vw,159px)}.lang{gap:8px}.lang .btn{padding:6px 12px;font-size:17px}.stick{padding-inline:12px;gap:8px}.stick .btn,.stick .btn:last-child{flex:1 1 auto;white-space:nowrap;padding:10px 8px;font-size:clamp(15px,4.4vw,18px)}}
+.spl{position:fixed;z-index:99;width:0;height:0;pointer-events:none}.spl i{position:absolute;left:0;top:0;display:block;box-sizing:border-box;opacity:0}
+.spl .dr{width:22px;height:22px;background:#22c3ff;border:2.5px solid #141e2f;border-radius:0 50% 50% 50%}
+.spl .bt{width:12px;height:12px;background:#22c3ff;border:2px solid #141e2f;border-radius:50%}.spl .rg{width:92px;height:34px;border:3px solid #3483fa;border-radius:50%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -328,6 +331,17 @@ $('lang').onclick=()=>{S.lang=S.lang=='en'?'hr':'en';render()};
 // Add ?lang=en to the link to open the page in English.
 const start=d=>{const u=new URLSearchParams(location.search);if(u.get('lang')=='en')S.lang='en';Object.assign(S,d||{});if(u.has('paid'))S.step=5;render();if(S.step==5)$('termin').scrollIntoView()};
 loadA().then(()=>{if($('cal'))cal()});
+// A tap makes a water drop land and splash at the finger. It is only decoration: it never blocks a tap or delays a button.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('click',e=>{
+ if(!e.clientX&&!e.clientY||e.target.closest?.('input,textarea,select'))return;
+ const p=document.createElement('div');p.className='spl';p.setAttribute('aria-hidden','true');p.style.cssText=`left:${e.clientX}px;top:${e.clientY}px`;
+ const add=(c,f,o)=>{const i=document.createElement('i');i.className=c;p.append(i);return i.animate(f,{fill:'both',...o})};
+ document.body.append(p);
+ add('dr',[{transform:'translate(-50%,-70px) scale(.7) rotate(45deg)',opacity:0},{opacity:1,offset:.3},{transform:'translate(-50%,-100%) scale(1) rotate(45deg)',opacity:1,offset:.95},{transform:'translate(-50%,-60%) scale(1.5,.2) rotate(45deg)',opacity:0}],{duration:190,easing:'ease-in'});
+ [0,110].forEach(d=>add('rg',[{transform:'translate(-50%,-50%) scale(.1)',opacity:.95},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:620,delay:170+d,easing:'ease-out'}));
+ for(let k=0;k<9;k++){const a=(-160+k*17.5+Math.random()*10)*Math.PI/180,r=34+Math.random()*30,x=Math.cos(a)*r,y=Math.sin(a)*r,s=.55+Math.random()*.7,q=(X,Y,z)=>`translate(calc(-50% + ${X}px),calc(-50% + ${Y}px)) scale(${z})`;
+  add('bt',[{transform:q(0,0,s*.5),opacity:0},{transform:q(x*.65,y,s),opacity:1,offset:.45,easing:'ease-in'},{transform:q(x*1.15,24,s*.5),opacity:0}],{duration:620,delay:170,easing:'ease-out'})}
+ setTimeout(()=>p.remove(),1000)});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
