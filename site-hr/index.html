@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>DC Inspect Hrvatska</title>
-<meta name="claude:search" content="Mobile-first Croatian website, with an English switch, for a leak detection and damp testing company in Zagreb, Split, Rijeka, Osijek, Istria and Varaždin. Visitors pick their city, choose the symptom they see to learn which test comes first, and send a quote request that is answered by text or email. Navy and bright blue brand colours with an illustrated inspector holding a thermal camera. Also a trades landing page or lead-generation site.">
+<meta name="claude:search" content="Mobile-first Croatian website, with an English switch, for a leak detection and damp testing company in Zagreb, Split, Rijeka, Osijek, Istria and Varaždin. Visitors pick their city, choose the symptom they see to learn which test comes first, and book a visit with a 10% card deposit or call. Navy and bright blue brand colours with an illustrated inspector holding a thermal camera. Also a trades landing page or lead-generation site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Detekcija curenja vode i ispitivanje vlage bez razbijanja. Zagreb, Split, Rijeka, Osijek, Istra i Varaždin.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
@@ -63,7 +63,7 @@ header img{height:46px;width:auto}
 .seg button:hover,.opts button:hover,.chips button:hover{border-color:var(--blue)}
 .seg [aria-pressed=true],.opts [aria-pressed=true],.chips [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{padding:8px 16px}
-.lang{display:flex;gap:10px;align-items:center}.lang .btn{padding:8px 16px}
+.lang{display:flex;gap:10px;align-items:center}.lang .btn{padding:8px 16px}.lang i{font-style:normal;text-transform:none}#lang{gap:0}
 input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer;margin:0}
 .tick{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.tick input{width:26px;height:26px;accent-color:var(--blue);flex:none}
 .tot output{font-size:clamp(46px,10vw,68px);font-weight:700;line-height:1;letter-spacing:-.04em;color:var(--blue);font-variant-numeric:tabular-nums}
@@ -89,9 +89,11 @@ footer{text-align:center}footer .in{display:grid;justify-items:center;gap:20px}
 footer .m{width:250px}footer p{font-size:15px}
 .stick{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;justify-content:center;padding:12px 16px 16px;background:var(--bg);border-top:1px solid var(--line)}
 .stick .btn:last-child{flex:0 1 380px}
+.btn.call{background:var(--sky);border-color:var(--sky);color:var(--navy)}.btn.call:hover{background:#5fd3ff}
+.sum{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}.sum dt{color:#5b6577}.sum dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.box .tot output{font-size:46px}.err{background:#fff3d6;border-radius:12px;padding:14px;font-weight:600}
 .small{font-size:15px}.hp{position:absolute;left:-9999px}
-.via{border:0;margin:0;padding:0}.via legend{font-weight:600;padding:0;margin-bottom:6px}
-.step .btn[disabled]{opacity:.65;cursor:progress}
+.step .btn[disabled]{opacity:.55;cursor:default}
 .tel{white-space:nowrap}
 @media(min-width:760px){
 .hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}.hg .m{grid-column:2;grid-row:1/5;align-self:end;justify-self:center;width:min(100%,390px);margin-bottom:-52px}.hg h1,.hg p,.hg .chk{grid-column:1}.hg h1{align-self:end}.hg .chk{align-self:start}
@@ -112,13 +114,13 @@ footer .m{width:250px}footer p{font-size:15px}
 .chk label,.chk h3{font-size:20px;margin-bottom:10px!important}
 .chk .chips{gap:8px}.chk .chips button{min-height:44px;padding:4px 13px}}
 @media(max-width:759px) and (max-height:700px){.hero{padding-top:10px;padding-bottom:12px}header{padding-bottom:10px}h1{font-size:clamp(28px,8.2vw,34px)}.hg p{font-size:15px;line-height:1.4;margin:8px 0 8px}.hg .m{min-height:92px}.hg .m img{width:200px}.hg .m::before{width:240px;border-width:20px;top:20px}.hg .chk{padding:10px 14px 12px}.chk label,.chk h3{font-size:18px;margin-bottom:8px!important}}
-@media(max-width:480px){.nav,.lang .call{display:none}header img{height:38px}}
+@media(max-width:480px){.nav,.lang i{display:none}header{gap:10px}header img{height:auto;width:min(38vw,159px)}.lang{gap:8px}.lang .btn{padding:6px 12px;font-size:17px}.stick{padding-inline:12px;gap:8px}.stick .btn,.stick .btn:last-child{flex:1 1 auto;white-space:nowrap;padding:10px 8px;font-size:clamp(15px,4.4vw,18px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <section class="band navy hero" id="top"><div class="in">
-<header><img src="img/logo.png" alt="DC Building Inspectors" width="837" height="200"><div class="lang"><button class="btn w" id="lang" type="button" lang="en">English</button><a class="btn w call" href="tel:+385992080227" data-en="Call us">Nazovite</a></div></header>
+<header><img src="img/logo.png" alt="DC Building Inspectors" width="837" height="200"><div class="lang"><button class="btn w" id="lang" type="button" lang="en" aria-label="English">EN<i>glish</i></button><a class="btn call" href="tel:+385992080227" data-en="Call us">Nazovite</a></div></header>
 <div class="hg">
 <h1 data-en="We hunt leaks|without smashing tiles."><span class="b">Curenje tražimo</span> bez razbijanja.</h1>
 <div class="m"><img src="img/mascot.webp" alt="" width="740" height="1000"></div>
@@ -138,26 +140,30 @@ footer .m{width:250px}footer p{font-size:15px}
 <p style="margin-top:8px" data-en="For when the job needs more than thermal imaging and moisture readings.">Kad treba više od termovizije i mjerenja vlage.</p>
 <div class="finds extra" id="more"></div></div></section>
 
-<section class="band navy" id="quote"><div class="in q"><div><h2 data-en="Three taps|to a quote."><span class="b">Do ponude</span> u tri dodira.</h2><p style="margin-top:16px" data-en="The price depends on the type of inspection, the size of the property and the location. Tell us the basics and we'll send you a quote.">Cijena ovisi o vrsti pregleda, veličini objekta i lokaciji. Javite nam osnovno i šaljemo vam ponudu.</p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(280px,58%);margin:18px auto 0"></div>
+<section class="band navy" id="termin"><div class="in q"><div><h2 data-en="Book|your visit."><span class="b">Rezervirajte</span> svoj termin.</h2><p style="margin-top:16px" data-en="Choose the day, tell us where the property is and pay a 10% deposit by card. It comes off the final price.">Odaberite dan, upišite gdje je nekretnina i karticom platite predujam od 10 %. Predujam se odbija od konačne cijene.</p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(280px,58%);margin:18px auto 0"></div>
 <div class="box"><div class="bar"><i id="bar"></i></div><div id="step"></div></div></div></section>
 
-<section class="band" id="buy"><div class="in q"><img src="img/kupnja.webp" alt="" width="800" height="600" loading="lazy" class="pic"><div><h2 data-en="Buying a house|here?"><span class="b">Kupujete</span> nekretninu?</h2><p style="margin:16px 0" data-en="The energy certificate covers consumption. It says nothing about damp, the roof, cracks, old wiring and pipes, or what was added later. We check those before you pay.">Energetski certifikat govori o potrošnji energije. Ne govori ništa o vlazi, krovu, pukotinama, starim instalacijama ni o onome što je naknadno dograđeno. To pregledamo prije nego što platite.</p><p style="margin-bottom:24px" data-en="The report comes in Croatian and English, with a photo for every finding and a clear order: what's urgent, what can wait and what needs a further check. We take no agency commission.">Izvještaj je na hrvatskom i engleskom, s fotografijom za svaki nalaz i jasnim redoslijedom: što je hitno, što može čekati i što treba dalje provjeriti. Ne uzimamo proviziju od agencija.</p><a class="btn" href="#quote" id="buyBtn" data-en="Ask about an inspection">Zatražite pregled</a></div></div></section>
+<section class="band" id="buy"><div class="in q"><img src="img/kupnja.webp" alt="" width="800" height="600" loading="lazy" class="pic"><div><h2 data-en="Buying a house|here?"><span class="b">Kupujete</span> nekretninu?</h2><p style="margin:16px 0" data-en="The energy certificate covers consumption. It says nothing about damp, the roof, cracks, old wiring and pipes, or what was added later. We check those before you pay.">Energetski certifikat govori o potrošnji energije. Ne govori ništa o vlazi, krovu, pukotinama, starim instalacijama ni o onome što je naknadno dograđeno. To pregledamo prije nego što platite.</p><p style="margin-bottom:24px" data-en="The report comes in Croatian and English, with a photo for every finding and a clear order: what's urgent, what can wait and what needs a further check. We take no agency commission.">Izvještaj je na hrvatskom i engleskom, s fotografijom za svaki nalaz i jasnim redoslijedom: što je hitno, što može čekati i što treba dalje provjeriti. Ne uzimamo proviziju od agencija.</p><a class="btn call" href="tel:+385992080227" data-en="Call now">Nazovite sada</a></div></div></section>
 
 <section class="band" id="faq" style="background:var(--soft)"><div class="in faq"><div><h2 data-en="Good|questions."><span class="b">Česta</span> pitanja.</h2><p style="margin-top:16px"><span data-en="Something else? Call us Monday to Friday, 9am to 5pm:">Zanima vas nešto drugo? Zovite od ponedjeljka do petka, 9 do 17 sati:</span> <a class="tel" href="tel:+385992080227">099 2080 227</a></p></div><div id="fq"></div></div></section>
 
 <footer class="band navy"><div class="in"><img class="m" src="img/badge.webp" alt="" width="900" height="900" loading="lazy"><h2 data-en="Hear dripping?|Call us."><span class="b">Čujete kapanje?</span> Javite se.</h2>
-<div class="acts" style="justify-content:center"><a class="btn" href="#quote" data-en="Get my quote">Zatražite ponudu</a><a class="btn w" href="tel:+385992080227">099 2080 227</a></div>
+<div class="acts" style="justify-content:center"><a class="btn" href="#termin" data-en="Book a visit">Rezervirajte termin</a><a class="btn call" href="tel:+385992080227">099 2080 227</a></div>
 <p><span data-en="Monday to Friday, 9am to 5pm">Ponedjeljak do petak, 9 do 17 sati</span><br><a href="mailto:david@dcinspect.eu">david@dcinspect.eu</a><br><a href="https://www.instagram.com/dc_inspekt/">Instagram: dc_inspekt</a></p>
 <p>DC BULDING INSPECTORS, obrt za usluge i savjetovanje, vl. David Dunat<br>Bukovačka cesta 43, 10000 Zagreb<br>OIB 23853331970</p></div></footer>
-<div class="stick"><a class="btn w" href="tel:+385992080227" data-en="Call">Nazovite</a><a class="btn" href="#quote" data-en="Get my quote">Zatražite ponudu</a></div>
+<div class="stick"><a class="btn call" href="tel:+385992080227" data-en="Call now">Nazovite sada</a><a class="btn" href="#termin" data-en="Book a visit">Rezervirajte termin</a></div>
 
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const PHONE='+385992080227',MAIL='david@dcinspect.eu';
-// The form posts here. Zapier confirms to the customer and adds the lead to GoHighLevel.
+const PHONE='+385992080227';
+// The booking is posted here before the customer goes to Stripe to pay.
 const HOOK='https://hooks.zapier.com/hooks/catch/12617246/dEXQjDrYSdX0eq02/';
-let S={lang:'hr',city:-1,sym:0,step:0,job:-1,when:-1,name:'',phone:'',email:'',via:'email',consent:false,sub:'',ok:0};
+// Starting price with VAT, and the share of it paid as the deposit.
+const PRICE=280,RATE=.1;
+// Stripe payment link for the deposit. While it is empty the page takes no bookings and asks people to call.
+const PAY='';
+let S={lang:'hr',city:-1,sym:0,step:0,job:'',day:'',part:'am',name:'',phone:'',email:'',sub:'',ref:'',err:''};
 const t=(h,e)=>S.lang=='en'?e:h,L=a=>a[S.lang=='en'?1:0];
 // Every text below is [Croatian, English].
 const cities=[
@@ -194,65 +200,85 @@ const faqs=[
 [['Radite li zajedničke instalacije u zgradi?','Do you test shared pipes in a building?'],['Da, uz dogovor s upraviteljem ili suvlasnicima.','Yes, with the agreement of the building manager or co-owners.']]];
 // [key sent to the workflow, [Croatian, English]]
 const jobs=[['leak',['Curenje vode','Water leak']],['damp',['Vlaga u zidovima','Damp walls']],['floor',['Podno grijanje','Underfloor heating']],['above',['Voda od susjeda','Water from upstairs']],['roof',['Ravni krov ili terasa','Flat roof or terrace']],['drain',['Kanalizacija i odvodnja','Sewer and stormwater']],['defects',['Građevinski nedostaci','Building defects']],['buy',['Pregled prije kupnje','Pre-purchase inspection']],['unsure',['Nisam siguran/na','Not sure yet']]];
-const job=k=>jobs.findIndex(j=>j[0]==k);
-const whens=[['Što prije','As soon as possible'],['Ovaj tjedan','This week'],['Ovaj mjesec','This month'],['Samo me zanima cijena','Just pricing']];
 // English is stored in data-en; keep the Croatian original beside it.
 // A | in a heading marks where the blue part ends.
 const tr=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.innerHTML,e.dataset.en.replace(/^(.*)\|/,'<span class="b">$1</span> ')]);
-const go=(n)=>{if(n!=null){S.job=n;S.step=1}quote()};
 function city(){
  $('cities').innerHTML=cities.map((c,i)=>`<button type="button" aria-pressed="${i==S.city}">${L(c[0])}</button>`).join('');
- [...$('cities').children].forEach((b,i)=>b.onclick=()=>{S.city=i;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<cities.length-1?cities[i][0][0]:'';city();quote();$('cities').children[i].focus()});
- const c=cities[S.city],here=S.city<cities.length-1;$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><span>${L(c[2])}</span><a class="btn w" href="${here?'#quote':'tel:'+PHONE}">${here?t('Zatražite ponudu','Get my quote'):t('Nazovite','Call us')}</a></div>`:''}
+ [...$('cities').children].forEach((b,i)=>b.onclick=()=>{S.city=i;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<cities.length-1?cities[i][0][0]:'';city();book();$('cities').children[i].focus()});
+ const c=cities[S.city],here=S.city<cities.length-1;$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><span>${L(c[2])}</span><a class="btn${here?'':' call'}" href="${here?'#termin':'tel:'+PHONE}">${here?t('Rezervirajte termin','Book a visit'):t('Nazovite sada','Call now')}</a></div>`:''}
 function sym(){
  $('syms').innerHTML=syms.map((s,i)=>`<button type="button" aria-pressed="${i==S.sym}">${L(s[0])}</button>`).join('');
  [...$('syms').children].forEach((b,i)=>b.onclick=()=>{S.sym=i;sym();$('syms').children[i].focus()});
- const s=syms[S.sym];$('res').innerHTML=`<div class="res"><b>${L(s[1])}</b><span>${L(s[2])}</span></div><a class="btn" href="#quote" id="symGo" style="margin-top:18px;width:100%">${t('Zatražite ponudu za ovo','Get a quote for this')}</a>`;
- $('symGo').onclick=()=>go(job(['leak','leak','floor','roof','above','damp'][S.sym]))}
-const msg=()=>t(`Pozdrav, zanima me ponuda.\nProblem: ${L(jobs[S.job][1])}\nKada: ${L(whens[S.when])}\nAdresa: ${S.sub}\nIme: ${S.name}\nTelefon: ${S.phone}\nE-mail: ${S.email}`,`Hello, I'd like a quote.\nProblem: ${L(jobs[S.job][1])}\nWhen: ${L(whens[S.when])}\nProperty: ${S.sub}\nName: ${S.name}\nPhone: ${S.phone}\nEmail: ${S.email}`);
+ const s=syms[S.sym];$('res').innerHTML=`<div class="res"><b>${L(s[1])}</b><span>${L(s[2])}</span></div><a class="btn" href="#termin" id="symGo" style="margin-top:18px;width:100%">${t('Rezervirajte termin','Book a visit')}</a>`;
+ $('symGo').onclick=()=>pick(['leak','leak','floor','roof','above','damp'][S.sym])}
+const W={
+call:['Nazovite sada','Call now'],back:['Natrag','Back'],next:['Dalje','Next'],wait:['Otvaramo plaćanje…','Opening payment…'],
+q0:['Što pregledavamo?','What do you need checked?'],
+noPrice:['Cijenu dogovaramo telefonom.','We price this one by phone.'],noPriceP:['Ovisi o veličini i vrsti objekta. Nazovite nas, dogovorit ćemo i cijenu i termin.','It depends on the size and type of property. Call us and we’ll agree the price and the day.'],
+q1:['Koji vam dan odgovara?','Which day suits you?'],am:['Prijepodne','Morning'],pm:['Poslijepodne','Afternoon'],later:['Trebate kasniji datum ili hitan dolazak? Nazovite 099 2080 227.','Need a later date or an urgent visit? Call 099 2080 227.'],
+q2:['Gdje dolazimo?','Where are we going?'],sub:['Adresa nekretnine','Property address'],nm:['Vaše ime','Your name'],ph:['Vaš mobitel','Your mobile'],em:['Vaš e-mail','Your email'],badPh:['Upišite cijeli broj telefona.','Please enter your full phone number.'],
+q3:['Provjerite i platite predujam.','Check and pay the deposit.'],sJob:['Usluga','Service'],sDay:['Termin','Day'],sSub:['Adresa','Address'],sPrice:['Cijena','Price'],
+dep:['Predujam od 10 %','10% deposit'],depP:['Odbija se od konačne cijene.','It comes off the final price.'],pay:['Platite','Pay'],
+terms:['Plaćate karticom preko Stripea. Točno vrijeme potvrđujemo nakon uplate. Ako vam ne možemo ponuditi termin, vraćamo cijeli predujam.','You pay by card through Stripe. We confirm the exact time after payment. If we can’t offer you a time, you get the full deposit back.'],
+off:['Plaćanje karticom još nije uključeno. Za termin nas nazovite.','Card payment isn’t switched on yet. Please call us to book.'],
+send:['Rezervacija nije prošla i ništa nije naplaćeno. Pokušajte ponovno ili nas nazovite.','The booking didn’t go through and nothing was charged. Try again or call us.'],
+done:['Hvala, predujam je plaćen.','Thank you, your deposit is paid.'],doneP:['Potvrda stiže e-mailom. Javit ćemo vam se s točnim vremenom dolaska.','A confirmation is coming by email. We’ll be in touch with the exact time.']};
+const w=k=>L(W[k]),LOC=()=>S.lang=='en'?'en-GB':'hr-HR',money=n=>n.toLocaleString(LOC(),{maximumFractionDigits:2})+' €';
+const DAYS=8,HOL=['01-01','01-06','05-01','05-30','06-22','08-05','08-15','11-01','11-18','12-25','12-26'];
+const open=d=>d.getDay()%6&&!HOL.includes(iso(d).slice(5));
+const jobList=()=>jobs.map(j=>[j[0],L(j[1])]),jobText=()=>L(jobs.find(j=>j[0]==S.job)[1]);
+const price=()=>['drain','defects','buy'].includes(S.job)?0:PRICE,priceText=()=>t(`od ${money(PRICE)} s PDV-om`,`from ${money(PRICE)} incl. VAT`),payLink=()=>PAY;
+const pick=k=>{S.job=k;S.err='';S.step=1;book(1)};
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+// The next days people can ask for, starting tomorrow.
+function days(){const a=[],d=new Date();d.setHours(12,0,0,0);while(a.length<DAYS){d.setDate(d.getDate()+1);if(open(d))a.push(iso(d))}return a}
+const dayText=(s,long)=>new Date(s+'T12:00').toLocaleDateString(LOC(),long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'});
 let busy=0;
-async function send(trap){
- if(busy)return;busy=1;
- const body=new URLSearchParams({job:jobs[S.job][0],when:L(whens[S.when]),sub:S.sub,name:S.name,phone:S.phone,email:S.email,via:S.via,consent:S.consent?'1':'',lang:S.lang,website:trap});
- const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);
- try{S.ok=(await fetch(HOOK,{method:'POST',body,signal:c.signal})).ok?1:0}catch{S.ok=0}
- clearTimeout(tm);busy=0;S.step=3;quote(1)}
-function quote(focus){
- const el=$('step'),back=S.step?`<button type="button" class="back" id="bk">${t('Natrag','Back')}</button>`:'';$('bar').style.width=[33,66,90,100][S.step]+'%';
- const opts=(q,a)=>`<div class="step"><h3>${q}</h3><div class="opts">${a.map(x=>`<button type="button">${L(x)}</button>`).join('')}</div>${back}</div>`;
+async function pay(trap){
+ if(busy)return;
+ const link=payLink();if(!link){S.err='off';return book(1)}
+ busy=1;S.ref=S.ref||'web-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+ const body=new URLSearchParams({ref:S.ref,job:S.job,est:S.est||'',day:S.day,part:S.part,sub:S.sub,name:S.name,phone:S.phone,email:S.email,lang:S.lang||'en',website:trap});
+ const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);let ok=0;
+ try{ok=(await fetch(HOOK,{method:'POST',body,signal:c.signal})).ok}catch{}
+ clearTimeout(tm);busy=0;
+ // Never take money for a booking we did not receive.
+ if(!ok){S.err='send';return book(1)}
+ S.err='';location.href=link+'?'+new URLSearchParams({client_reference_id:S.ref,prefilled_email:S.email,locale:S.lang||'en'})}
+function book(focus){
+ const el=$('step'),call=`<a class="btn call" href="tel:${PHONE}">${w('call')}</a>`,back=S.step&&S.step<4?`<button type="button" class="back" id="bk">${w('back')}</button>`:'';$('bar').style.width=[25,50,75,90,100][S.step]+'%';
  const fld=(id,l,k,type,ac)=>`<div><label for="${id}">${l}</label><input type="${type}" id="${id}" autocomplete="${ac}" maxlength="120" required value="${esc(S[k])}"></div>`;
- if(S.step==0)el.innerHTML=opts(t('O čemu je riječ?','What’s going on?'),jobs.map(j=>j[1]));
- if(S.step==1)el.innerHTML=opts(t('Kada vam trebamo?','When do you need us?'),whens);
- if(S.step==2)el.innerHTML=`<form class="step" id="qf"><h3>${t('Kamo šaljemo ponudu?','Where do we send it?')}</h3>${fld('sub',t('Grad ili adresa nekretnine','City or property address'),'sub','text','off')}${fld('nm',t('Vaše ime','Your name'),'name','text','name')}${fld('ph',t('Vaš mobitel','Your mobile'),'phone','tel','tel')}${fld('em',t('Vaš e-mail','Your email'),'email','email','email')}
-<fieldset class="via"><legend>${t('Ponudu želim primiti','Send my quote by')}</legend><div class="seg"><button type="button" data-via="email" aria-pressed="${S.via!='sms'}">${t('E-mailom','Email')}</button><button type="button" data-via="sms" aria-pressed="${S.via=='sms'}">${t('SMS-om','Text')}</button></div></fieldset>
-<label class="tick" for="ok"><input type="checkbox" id="ok"${S.consent?' checked':''}><span>${t('Želim primati i savjete i podsjetnike e-mailom ili porukom. Nije obavezno, a odjaviti se mogu u svakom trenutku.','Also send me tips and reminders by email or message. This is optional and I can opt out any time.')}</span></label>
+ if(S.step==0)el.innerHTML=`<div class="step"><h3>${w('q0')}</h3><div class="opts" id="js">${jobList().map(j=>`<button type="button" data-k="${j[0]}">${j[1]}</button>`).join('')}</div></div>`;
+ if(S.step==1&&!price())el.innerHTML=`<div class="step"><h3>${w('noPrice')}</h3><p>${w('noPriceP')}</p>${call}${back}</div>`;
+ else if(S.step==1){const ds=days();if(!ds.includes(S.day))S.day='';
+  el.innerHTML=`<form class="step" id="df"><h3>${w('q1')}</h3><div class="opts" id="ds">${ds.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d==S.day}">${dayText(d)}</button>`).join('')}</div><div class="seg" id="ps">${['am','pm'].map(k=>`<button type="button" data-p="${k}" aria-pressed="${k==S.part}">${w(k)}</button>`).join('')}</div><button class="btn"${S.day?'':' disabled'} id="nx">${w('next')}</button><p class="small">${w('later')}</p>${back}</form>`}
+ if(S.step==2)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
+ if(S.step==3){const p=price();el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${w(S.part).toLowerCase()}</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd><dt>${w('sPrice')}</dt><dd>${priceText()}</dd></dl>
+<div class="tot"><span>${w('dep')}</span><output>${money(p*RATE)}</output><span class="small">${w('depP')}</span></div>
 <div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
-<button class="btn" id="go">${t('Pošaljite upit','Send my request')}</button><p class="small">${t('Vaše podatke koristimo za odgovor na ovaj upit.','We use your details to answer this request.')}</p>${back}</form>`;
- if(S.step==3){
-  const m=encodeURIComponent(msg()),d=S.phone.replace(/[^\d+]/g,''),txt=S.via=='sms'&&/^(\+385|00385|385|0)9\d{7,8}$/.test(d),to=esc(txt?S.phone:S.email);
-  el.innerHTML=S.ok?`<div class="step"><h3>${t('Upit je poslan.','Request sent.')}</h3><p>${t(`Potvrda stiže ${txt?'SMS-om':'e-mailom'} na ${to}. Provjerit ćemo podatke i poslati vam ponudu.`,`A confirmation is coming by ${txt?'text':'email'} to ${to}. We'll check the details and send your quote.`)}</p><p>${txt?t('Potvrda ne stiže? Nazovite','Nothing after five minutes? Call'):t('Potvrda ne stiže? Provjerite neželjenu poštu ili nazovite','Nothing after five minutes? Check your spam folder or call')} <a class="tel" href="tel:${PHONE}">099 2080 227</a>.</p><button type="button" class="btn w" id="again">${t('Novi upit','Ask about something else')}</button></div>`
-  :`<div class="step"><h3>${t('Upit nije poslan.','That didn’t go through.')}</h3><p>${t('Vaši su podaci i dalje ovdje. Pokušajte ponovno ili nam ih pošaljite sami.','Your details are still here. Try again, or send them to us yourself.')}</p><pre>${esc(msg())}</pre><div class="acts"><button type="button" class="btn" id="retry">${t('Pokušajte ponovno','Try again')}</button><a class="btn w" href="mailto:${MAIL}?subject=${encodeURIComponent(t('Upit za ponudu','Quote request'))}&body=${m}">${t('Pošaljite e-mail','Email it')}</a><a class="btn w" href="sms:${PHONE}?&body=${m}">${t('Pošaljite SMS','Text it')}</a></div>${back}</div>`}
- el.querySelectorAll('.opts button').forEach((b,i)=>b.onclick=()=>{S[S.step?'when':'job']=i;S.step++;quote(1)});
- if($('bk'))$('bk').onclick=()=>{S.step--;quote(1)};
- const wait=b=>{b.disabled=true;b.textContent=t('Šaljemo…','Sending…')};
- if($('again'))$('again').onclick=()=>{Object.assign(S,{step:0,job:-1,when:-1,ok:0});quote(1)};
- if($('retry'))$('retry').onclick=e=>{wait(e.currentTarget);send('')};
+${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(p*RATE)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
+ if(S.step==4)el.innerHTML=`<div class="step"><h3>${w('done')}</h3><p>${w('doneP')}</p>${call}</div>`;
+ el.querySelectorAll('#js button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+ el.querySelectorAll('#ds button').forEach(b=>b.onclick=()=>{S.day=b.dataset.d;el.querySelectorAll('#ds button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('nx').disabled=false});
+ el.querySelectorAll('#ps button').forEach(b=>b.onclick=()=>{S.part=b.dataset.p;el.querySelectorAll('#ps button').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+ if($('df'))$('df').onsubmit=e=>{e.preventDefault();S.step=2;book(1)};
+ if($('bk'))$('bk').onclick=()=>{S.err='';S.step--;book(1)};
+ if($('go'))$('go').onclick=e=>{const v=$('hp').value;e.currentTarget.disabled=true;e.currentTarget.textContent=w('wait');pay(v)};
  if($('qf')){const f=$('qf'),ph=$('ph');
-  f.oninput=()=>{S.sub=$('sub').value;S.name=$('nm').value;S.phone=ph.value;S.email=$('em').value;S.consent=$('ok').checked;ph.setCustomValidity(ph.value.replace(/\D/g,'').length<8?t('Upišite cijeli broj telefona.','Please enter your full phone number.'):'')};f.oninput();
-  f.querySelectorAll('[data-via]').forEach(b=>b.onclick=()=>{S.via=b.dataset.via;f.querySelectorAll('[data-via]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
-  f.onsubmit=e=>{e.preventDefault();wait($('go'));send($('hp').value)}}
+  f.oninput=()=>{S.sub=$('sub').value;S.name=$('nm').value;S.phone=ph.value;S.email=$('em').value;ph.setCustomValidity(ph.value.replace(/\D/g,'').length<8?w('badPh'):'')};f.oninput();
+  f.onsubmit=e=>{e.preventDefault();S.step=3;book(1)}}
  if(focus){const h=el.querySelector('h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}
 function render(){
- const en=S.lang=='en';document.documentElement.lang=S.lang;$('lang').textContent=en?'Hrvatski':'English';$('lang').lang=en?'hr':'en';
+ const en=S.lang=='en';document.documentElement.lang=S.lang;$('lang').innerHTML=en?'HR<i>vatski</i>':'EN<i>glish</i>';$('lang').setAttribute('aria-label',en?'Hrvatski':'English');$('lang').lang=en?'hr':'en';
  tr.forEach(([e,h,g])=>e.innerHTML=en?g:h);
  const cards=a=>a.map(s=>`<article><img src="img/${s[0]}.webp" alt="" width="800" height="600" loading="lazy"><div><h3>${L(s[1])}</h3><p>${L(s[2])}</p></div></article>`).join('');
  $('car').innerHTML=cards(services);$('more').innerHTML=cards(extras);
  $('fq').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${L(f[0])}</summary><p>${L(f[1])}</p></details>`).join('');
- city();sym();quote()}
+ city();sym();book()}
 $('lang').onclick=()=>{S.lang=S.lang=='en'?'hr':'en';render()};
-$('buyBtn').onclick=()=>go(job('buy'));
 // Add ?lang=en to the link to open the page in English.
-const start=d=>{if(new URLSearchParams(location.search).get('lang')=='en')S.lang='en';Object.assign(S,d||{});render()};
+const start=d=>{const u=new URLSearchParams(location.search);if(u.get('lang')=='en')S.lang='en';Object.assign(S,d||{});if(u.has('paid'))S.step=4;render();if(S.step==4)$('termin').scrollIntoView()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }

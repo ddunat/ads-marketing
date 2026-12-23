@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>DC Building Inspectors</title>
-<meta name="claude:search" content="Mobile-first website for a Melbourne building inspection company. Visitors check their postcode, swipe through services with prices, move a slider to estimate inspection cost, and send a quote request that is answered by text or email. Navy and bright blue brand colours with an illustrated inspector in a bucket hat. Also a trades landing page or lead-generation site.">
+<meta name="claude:search" content="Mobile-first website for a Melbourne building inspection company. Visitors check their postcode, swipe through services with prices, move a slider to estimate inspection cost, and book with a 10% card deposit or call. Navy and bright blue brand colours with an illustrated inspector in a bucket hat. Also a trades landing page or lead-generation site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pre-purchase building and pest inspections from $550 and new-build stage inspections across Melbourne. Same-day report with photos.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
@@ -88,9 +88,11 @@ footer{text-align:center}footer .in{display:grid;justify-items:center;gap:20px}
 footer .m{width:250px}footer p{font-size:15px}
 .stick{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;justify-content:center;padding:12px 16px 16px;background:var(--bg);border-top:1px solid var(--line)}
 .stick .btn:last-child{flex:0 1 380px}
+.btn.call{background:var(--sky);border-color:var(--sky);color:var(--navy)}.btn.call:hover{background:#5fd3ff}
+.sum{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}.sum dt{color:#5b6577}.sum dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.box .tot output{font-size:46px}.err{background:#fff3d6;border-radius:12px;padding:14px;font-weight:600}
 .small{font-size:15px}.hp{position:absolute;left:-9999px}
-.via{border:0;margin:0;padding:0}.via legend{font-weight:600;padding:0;margin-bottom:6px}
-.step .btn[disabled]{opacity:.65;cursor:progress}
+.step .btn[disabled]{opacity:.55;cursor:default}
 .tel{white-space:nowrap}
 @media(min-width:760px){
 .hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}.hg .m{grid-column:2;grid-row:1/5;align-self:end;justify-self:center;width:min(100%,330px);margin-bottom:-52px}.hg h1,.hg p,.hg .chk{grid-column:1}.hg h1{align-self:end}.hg .chk{align-self:start}
@@ -110,13 +112,13 @@ footer .m{width:250px}footer p{font-size:15px}
 .hg .chk{order:3;position:relative;padding:14px 16px 16px}
 .chk label,.chk h3{font-size:20px;margin-bottom:10px!important}}
 @media(max-width:759px) and (max-height:700px){.hero{padding-top:10px;padding-bottom:12px}header{padding-bottom:10px}h1{font-size:clamp(28px,8.2vw,34px)}.hg p{font-size:15px;line-height:1.4;margin:8px 0 8px}.hg .m{min-height:92px}.hg .m img{width:170px}.hg .m::before{width:240px;border-width:20px;top:20px}.hg .chk{padding:10px 14px 12px}.chk label,.chk h3{font-size:18px;margin-bottom:8px!important}}
-@media(max-width:480px){.nav,.lang .call{display:none}header img{height:38px}}
+@media(max-width:480px){.nav{display:none}header img{height:38px}.stick{padding-inline:12px;gap:8px}.stick .btn,.stick .btn:last-child{flex:1 1 auto;white-space:nowrap;padding:10px 8px;font-size:clamp(15px,4.4vw,18px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <section class="band navy hero" id="top"><div class="in">
-<header><img src="img/logo.png" alt="DC Building Inspectors" width="837" height="200"><a class="btn w" href="tel:0483936872">Call us</a></header>
+<header><img src="img/logo.png" alt="DC Building Inspectors" width="837" height="200"><a class="btn call" href="tel:0483936872">Call us</a></header>
 <div class="hg">
 <h1><span class="b">Find the faults</span> before you pay for them.</h1>
 <div class="m"><img src="img/mascot.webp" alt="Illustration of an inspector in a navy bucket hat holding up a magnifying glass" width="640" height="1000"></div>
@@ -130,15 +132,15 @@ footer .m{width:250px}footer p{font-size:15px}
 <section class="band" id="services"><div class="in"><div class="hd"><h2><span class="b">Pick your</span> inspection.</h2><div class="nav"><button class="btn w" id="prev" aria-label="Previous service">←</button><button class="btn w" id="next" aria-label="Next service">→</button></div></div>
 <div class="car" id="car" tabindex="0" aria-label="Services"></div></div></section>
 
-<section class="band navy" id="price"><div class="in est"><div><h2><span class="b">Your cost</span> in ten seconds.</h2><p style="margin-top:16px">Tell us if you're buying or building, then move the slider. We confirm a fixed price before you book.</p></div>
+<section class="band navy" id="price"><div class="in est"><div><h2><span class="b">Your cost</span> in ten seconds.</h2><p style="margin-top:16px">Tell us if you're buying or building, then move the slider. Then book your day with a 10% deposit.</p></div>
 <div class="pan">
 <div class="seg"><button type="button" id="tBuy" aria-pressed="false">Buying a home</button><button type="button" id="tBuild" aria-pressed="true">Building new</button></div>
 <div id="buildOpts"><label for="st">Stage inspections: <span id="stN"></span></label><input type="range" id="st" min="1" max="4" step="1" value="2"><p class="small" id="stL"></p>
 <label class="tick" for="pci" style="margin-top:10px"><input type="checkbox" id="pci" checked>Add the final handover (PCI) inspection</label></div>
 <div class="tot"><span id="totL"></span><output id="tot" for="st pci"></output><span class="small" id="totN"></span></div>
-<a class="btn" href="#quote" id="useEst">Get this confirmed</a></div></div></section>
+<a class="btn" href="#book" id="useEst">Book this</a></div></div></section>
 
-<section class="band" id="quote"><div class="in q"><div><h2><span class="b">Three taps</span> to a quote.</h2><p style="margin-top:16px">Tell us what you need, when, and where the property is. We'll send your quote by text or email.</p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(300px,62%);margin:18px auto 0"></div>
+<section class="band" id="book"><div class="in q"><div><h2><span class="b">Book</span> your inspection.</h2><p style="margin-top:16px">Choose the day, tell us where the property is and pay a 10% deposit by card. It comes off the final price.</p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(300px,62%);margin:18px auto 0"></div>
 <div class="box"><div class="bar"><i id="bar"></i></div><div id="step"></div></div></div></section>
 
 <section class="band" id="finds" style="background:var(--soft)"><div class="in"><h2><span class="b">What we found</span> near you.</h2><p style="margin-top:14px">Defects from our own Melbourne inspections. Pictures are illustrations.</p>
@@ -157,21 +159,23 @@ footer .m{width:250px}footer p{font-size:15px}
 </div></div></section>
 
 <footer class="band navy"><div class="in"><img class="m" src="img/badge.webp" alt="" width="900" height="900" loading="lazy"><h2><span class="b">Inspect confidently,</span> build fearlessly.</h2>
-<div class="acts" style="justify-content:center"><a class="btn" href="#quote">Get my quote</a><a class="btn w" href="tel:0483936872">Call 0483 936 872</a></div>
+<div class="acts" style="justify-content:center"><a class="btn" href="#book">Book your inspection</a><a class="btn call" href="tel:0483936872">Call 0483 936 872</a></div>
 <p>Open 7 days, 7:30am to 9pm<br><a href="mailto:david@dcinspect.com.au">david@dcinspect.com.au</a></p>
 <p>Registered Building Practitioner DB-U 66182. Professional indemnity insured.</p></div></footer>
-<div class="stick"><a class="btn w" href="tel:0483936872">Call</a><a class="btn" href="#quote">Get my quote</a></div>
+<div class="stick"><a class="btn call" href="tel:0483936872">Call now</a><a class="btn" href="#book">Book your inspection</a></div>
 
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const PHONE='0483936872',MAIL='david@dcinspect.com.au';
-// The form posts here. Zapier sends the quote and adds the lead to GoHighLevel.
+const PHONE='0483936872';
+// The booking is posted here before the customer goes to Stripe to pay.
 const HOOK='https://hooks.zapier.com/hooks/catch/12617246/Zg8oTTVWL4kpxxCI/';
-// Prices as listed on dcinspect.com.au. Change them here and the whole page follows.
-// The quote people receive uses the prices in the Zapier workflow, so change them there too.
-const P={buy:550,stage:600,pci:695};
-const money=n=>'$'+n.toLocaleString('en-AU');
+// Prices as listed on dcinspect.com.au. Change them here and the whole page follows. RATE is the deposit share.
+const P={buy:550,stage:600,pci:695},RATE=.1;
+// Stripe payment links for the deposit: buy, pci, and stages:handover such as 2:1.
+// A missing link means no booking is taken for it and people are asked to call.
+const PAY={};
+const money=n=>'$'+n.toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const services=[
 ['prepurchase','Pre-purchase building and pest','Structure, roof, subfloor, wet areas and termites, checked before you commit.','From '+money(P.buy)],
 ['stages','New-build stages','Pre-slab, frame, lock-up, then fixing and waterproofing. Book one or all four.',money(P.stage)+' a stage'],
@@ -189,15 +193,15 @@ const move=d=>{const c=$('car');c.scrollBy({left:d*(c.firstElementChild.offsetWi
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('car').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();move(e.key=='ArrowRight'?1:-1)}};
 
-let S={pc:'',asked:0,mode:'build',st:2,pci:true,step:0,job:'',est:'',when:'',name:'',phone:'',email:'',via:'sms',sub:'',ok:0};
+let S={pc:'',asked:0,mode:'build',st:2,pci:true,step:0,job:'',est:'',day:'',part:'am',name:'',phone:'',email:'',sub:'',ref:'',err:''};
 const names={3029:'Tarneit and Truganina',3030:'Werribee and Point Cook',3806:'Berwick',3810:'Pakenham',3977:'Cranbourne',3150:'Glen Waverley',3198:'Seaford',3020:'Sunshine',3340:'Bacchus Marsh',3429:'Sunbury',3931:'Mornington',3000:'the CBD'};
 const metro=n=>n>=3000&&n<=3207||n>=3335&&n<=3341||n>=3427&&n<=3429||n>=3750&&n<=3810||n>=3910&&n<=3944||n>=3975&&n<=3980;
 function answer(){
  if(!S.asked){$('ans').innerHTML='';return}
- const n=+S.pc,ok=/^\d{4}$/.test(S.pc);let h,p,b='<a class="btn w" href="#quote">Get my quote</a>';
+ const n=+S.pc,ok=/^\d{4}$/.test(S.pc);let h,p,b='<a class="btn w" href="#book">Book your inspection</a>';
  if(!ok){h='That needs four digits.';p='Try something like 3030.';b=''}
  else if(metro(n)){h='Yes! We cover '+(names[n]||S.pc)+'.';p='We can usually be there within 24 to 48 hours.'}
- else if(n>=3000&&n<4000){h='Give us a quick call.';p='You’re outside our usual Melbourne area, so we’ll check for you on 0483 936 872.';b='<a class="btn w" href="tel:'+PHONE+'">Call us</a>'}
+ else if(n>=3000&&n<4000){h='Give us a quick call.';p='You’re outside our usual Melbourne area, so we’ll check for you on 0483 936 872.';b='<a class="btn call" href="tel:'+PHONE+'">Call us</a>'}
  else{h='Sorry, that’s too far for us.';p='We inspect in and around Melbourne, Victoria.';b=''}
  $('ans').innerHTML=`<div class="ans"><b>${esc(h)}</b><span>${p}</span>${b}</div>`}
 $('chk').onsubmit=e=>{e.preventDefault();S.pc=$('pc').value.trim();S.asked=1;answer()};
@@ -212,43 +216,69 @@ function est(){
  $('totN').textContent=buy?'Depends on the size and condition of the home.':money(P.stage)+' a stage'+(S.pci?', plus '+money(P.pci)+' for handover':'')+'.'}
 $('tBuy').onclick=()=>{S.mode='buy';est()};$('tBuild').onclick=()=>{S.mode='build';est()};
 $('st').oninput=e=>{S.st=+e.target.value;est()};$('pci').onchange=e=>{S.pci=e.target.checked;est()};
-$('useEst').onclick=()=>{S.job=S.mode;S.est=S.mode=='build'?S.st+':'+(+S.pci):'';S.step=1;quote()};
+$('useEst').onclick=()=>{S.job=S.mode;S.est=S.mode=='build'?S.st+':'+(+S.pci):'';S.err='';S.step=1;book()};
 
-const jobs={buy:'Buying a home',build:'Building new',pci:'Handover (PCI)',reno:'Renovating',dispute:'Building dispute',unsure:'Not sure yet'},whens=['As soon as possible','In the next 2 weeks','In the next few months','Just pricing'];
+const jobs={buy:'Pre-purchase building and pest',stage:'One build stage',pci:'Handover (PCI)',stages:'Several build stages',reno:'Renovating',dispute:'Building dispute'};
+const W={
+call:'Call now',back:'Back',next:'Next',wait:'Opening payment…',
+q0:'What do you need inspected?',
+noPrice:'We price this one by phone.',noPriceP:'It depends on the property and what you need. Call us and we’ll agree the price and the day.',
+q1:'Which day suits you?',am:'Morning',pm:'Afternoon',later:'Need a later date, or it’s urgent? Call 0483 936 872.',
+q2:'Where are we going?',sub:'Property address',nm:'Your name',ph:'Your mobile',em:'Your email',badPh:'Please enter your full phone number.',
+q3:'Check and pay the deposit.',sJob:'Inspection',sDay:'Day',sSub:'Property',sPrice:'Price',
+dep:'10% deposit',depP:'It comes off the final price.',pay:'Pay',
+terms:'You pay by card through Stripe. We confirm the exact time after payment. If we can’t offer you a time, you get the full deposit back. <a href="https://dcinspect.com.au/privacy-policy">Privacy policy</a>',
+off:'Card payment isn’t switched on yet. Please call us to book.',
+send:'The booking didn’t go through and nothing was charged. Try again or call us.',
+done:'Thank you, your deposit is paid.',doneP:'A confirmation is coming by email. We’ll be in touch with the exact time.'};
+const w=k=>W[k],LOC=()=>'en-AU',DAYS=10,open=d=>iso(d).slice(5)!='12-25';
+const jobList=()=>Object.entries(jobs);
 const jobText=()=>{if(!S.est)return jobs[S.job];const [n,p]=S.est.split(':');return n+(n>1?' build stages':' build stage')+(+p?' + handover (PCI)':'')};
-const msg=()=>`Hi DC Building Inspectors, I'd like a quote.\nInspection: ${jobText()}\nWhen: ${S.when}\nProperty: ${S.sub}\nName: ${S.name}\nPhone: ${S.phone}\nEmail: ${S.email}`;
+const price=()=>{if(S.est){const [n,p]=S.est.split(':');return n*P.stage+p*P.pci}return P[S.job]||0};
+const priceText=()=>(S.job=='buy'?'from ':'')+money(price()),payLink=()=>PAY[S.est||S.job];
+// Several stages are chosen with the slider, so send people there.
+const pick=k=>{if(k=='stages'){S.mode='build';est();$('price').scrollIntoView();return}S.job=k=='stage'?'build':k;S.est=k=='stage'?'1:0':'';S.err='';S.step=1;book(1)};
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+// The next days people can ask for, starting tomorrow.
+function days(){const a=[],d=new Date();d.setHours(12,0,0,0);while(a.length<DAYS){d.setDate(d.getDate()+1);if(open(d))a.push(iso(d))}return a}
+const dayText=(s,long)=>new Date(s+'T12:00').toLocaleDateString(LOC(),long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'});
 let busy=0;
-async function send(trap){
- if(busy)return;busy=1;
- const body=new URLSearchParams({job:S.job,est:S.est,when:S.when,sub:S.sub,name:S.name,phone:S.phone,email:S.email,via:S.via,website:trap});
- const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);
- try{S.ok=(await fetch(HOOK,{method:'POST',body,signal:c.signal})).ok?1:0}catch{S.ok=0}
- clearTimeout(tm);busy=0;S.step=3;quote(1)}
-function quote(focus){
- const el=$('step'),back=S.step?'<button type="button" class="back" id="bk">Back</button>':'';$('bar').style.width=[33,66,90,100][S.step]+'%';
- const opts=(q,a)=>`<div class="step"><h3>${q}</h3><div class="opts">${a.map(x=>`<button type="button">${x}</button>`).join('')}</div>${back}</div>`;
+async function pay(trap){
+ if(busy)return;
+ const link=payLink();if(!link){S.err='off';return book(1)}
+ busy=1;S.ref=S.ref||'web-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+ const body=new URLSearchParams({ref:S.ref,job:S.job,est:S.est||'',day:S.day,part:S.part,sub:S.sub,name:S.name,phone:S.phone,email:S.email,lang:S.lang||'en',website:trap});
+ const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);let ok=0;
+ try{ok=(await fetch(HOOK,{method:'POST',body,signal:c.signal})).ok}catch{}
+ clearTimeout(tm);busy=0;
+ // Never take money for a booking we did not receive.
+ if(!ok){S.err='send';return book(1)}
+ S.err='';location.href=link+'?'+new URLSearchParams({client_reference_id:S.ref,prefilled_email:S.email,locale:S.lang||'en'})}
+function book(focus){
+ const el=$('step'),call=`<a class="btn call" href="tel:${PHONE}">${w('call')}</a>`,back=S.step&&S.step<4?`<button type="button" class="back" id="bk">${w('back')}</button>`:'';$('bar').style.width=[25,50,75,90,100][S.step]+'%';
  const fld=(id,l,k,type,ac)=>`<div><label for="${id}">${l}</label><input type="${type}" id="${id}" autocomplete="${ac}" maxlength="120" required value="${esc(S[k])}"></div>`;
- if(S.step==0)el.innerHTML=opts('What’s the inspection for?',Object.values(jobs));
- if(S.step==1)el.innerHTML=opts('When do you need it?',whens);
- if(S.step==2)el.innerHTML=`<form class="step" id="qf"><h3>Where do we send it?</h3>${fld('sub','Property suburb or address','sub','text','off')}${fld('nm','Your name','name','text','name')}${fld('ph','Your mobile','phone','tel','tel')}${fld('em','Your email','email','email','email')}
-<fieldset class="via"><legend>Send my quote by</legend><div class="seg"><button type="button" data-via="sms" aria-pressed="${S.via=='sms'}">Text</button><button type="button" data-via="email" aria-pressed="${S.via!='sms'}">Email</button></div></fieldset>
+ if(S.step==0)el.innerHTML=`<div class="step"><h3>${w('q0')}</h3><div class="opts" id="js">${jobList().map(j=>`<button type="button" data-k="${j[0]}">${j[1]}</button>`).join('')}</div></div>`;
+ if(S.step==1&&!price())el.innerHTML=`<div class="step"><h3>${w('noPrice')}</h3><p>${w('noPriceP')}</p>${call}${back}</div>`;
+ else if(S.step==1){const ds=days();if(!ds.includes(S.day))S.day='';
+  el.innerHTML=`<form class="step" id="df"><h3>${w('q1')}</h3><div class="opts" id="ds">${ds.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d==S.day}">${dayText(d)}</button>`).join('')}</div><div class="seg" id="ps">${['am','pm'].map(k=>`<button type="button" data-p="${k}" aria-pressed="${k==S.part}">${w(k)}</button>`).join('')}</div><button class="btn"${S.day?'':' disabled'} id="nx">${w('next')}</button><p class="small">${w('later')}</p>${back}</form>`}
+ if(S.step==2)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
+ if(S.step==3){const p=price();el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${w(S.part).toLowerCase()}</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd><dt>${w('sPrice')}</dt><dd>${priceText()}</dd></dl>
+<div class="tot"><span>${w('dep')}</span><output>${money(p*RATE)}</output><span class="small">${w('depP')}</span></div>
 <div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
-<button class="btn" id="go">Send my quote</button><p class="small">We'll send your quote and a few follow-ups by email and text. You can opt out any time. <a href="https://dcinspect.com.au/privacy-policy">Privacy policy</a></p>${back}</form>`;
- if(S.step==3){
-  const m=encodeURIComponent(msg()),priced=['buy','build','pci'].includes(S.job),txt=S.via=='sms'&&/^(\+?61|0)4\d{8}$/.test(S.phone.replace(/[^\d+]/g,'')),by=txt?`by text to ${esc(S.phone)}`:`by email to ${esc(S.email)}`;
-  el.innerHTML=S.ok?`<div class="step"><h3>${priced?'Your quote is on its way.':'We’ve got your request.'}</h3><p>${priced?`It's coming ${by}.`:`This one needs a quick chat before we can price it, so we'll call you. We're also confirming ${by}.`}</p><p>Nothing after five minutes? ${txt?'Call':'Check your spam folder, or call'} us on <a class="tel" href="tel:${PHONE}">0483 936 872</a>.</p><button type="button" class="btn w" id="again">Ask about another property</button></div>`
-  :`<div class="step"><h3>That didn't go through.</h3><p>Your details are still here. Try again, or send them to us yourself.</p><pre>${esc(msg())}</pre><div class="acts"><button type="button" class="btn" id="retry">Try again</button><a class="btn w" href="sms:${PHONE}?&body=${m}">Text it to us</a><a class="btn w" href="mailto:${MAIL}?subject=Inspection%20quote&body=${m}">Email it</a></div>${back}</div>`}
- el.querySelectorAll('.opts button').forEach((b,i)=>b.onclick=()=>{if(S.step)S.when=whens[i];else{S.job=Object.keys(jobs)[i];S.est=''}S.step++;quote(1)});
- if($('bk'))$('bk').onclick=()=>{S.step--;quote(1)};
- if($('again'))$('again').onclick=()=>{Object.assign(S,{step:0,job:'',est:'',when:'',sub:'',ok:0});quote(1)};
- if($('retry'))$('retry').onclick=e=>{e.currentTarget.disabled=true;e.currentTarget.textContent='Sending…';send('')};
+${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(p*RATE)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
+ if(S.step==4)el.innerHTML=`<div class="step"><h3>${w('done')}</h3><p>${w('doneP')}</p>${call}</div>`;
+ el.querySelectorAll('#js button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+ el.querySelectorAll('#ds button').forEach(b=>b.onclick=()=>{S.day=b.dataset.d;el.querySelectorAll('#ds button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('nx').disabled=false});
+ el.querySelectorAll('#ps button').forEach(b=>b.onclick=()=>{S.part=b.dataset.p;el.querySelectorAll('#ps button').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+ if($('df'))$('df').onsubmit=e=>{e.preventDefault();S.step=2;book(1)};
+ if($('bk'))$('bk').onclick=()=>{S.err='';S.step--;book(1)};
+ if($('go'))$('go').onclick=e=>{const v=$('hp').value;e.currentTarget.disabled=true;e.currentTarget.textContent=w('wait');pay(v)};
  if($('qf')){const f=$('qf'),ph=$('ph');
-  f.oninput=()=>{S.sub=$('sub').value;S.name=$('nm').value;S.phone=ph.value;S.email=$('em').value;ph.setCustomValidity(ph.value.replace(/\D/g,'').length<8?'Please enter your full phone number.':'')};f.oninput();
-  f.querySelectorAll('[data-via]').forEach(b=>b.onclick=()=>{S.via=b.dataset.via;f.querySelectorAll('[data-via]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
-  f.onsubmit=e=>{e.preventDefault();$('go').disabled=true;$('go').textContent='Sending…';send($('hp').value)}}
+  f.oninput=()=>{S.sub=$('sub').value;S.name=$('nm').value;S.phone=ph.value;S.email=$('em').value;ph.setCustomValidity(ph.value.replace(/\D/g,'').length<8?w('badPh'):'')};f.oninput();
+  f.onsubmit=e=>{e.preventDefault();S.step=3;book(1)}}
  if(focus){const h=el.querySelector('h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}
 $('pc').oninput=e=>S.pc=e.target.value;
-const start=d=>{Object.assign(S,d||{});$('pc').value=S.pc;answer();est();quote()};
+const start=d=>{Object.assign(S,d||{});const paid=new URLSearchParams(location.search).has('paid');if(paid)S.step=4;$('pc').value=S.pc;answer();est();book();if(paid)$('book').scrollIntoView()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
