@@ -99,19 +99,18 @@ footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-h
 .small{font-size:15px}.hp{position:absolute;left:-9999px}
 .step .btn[disabled]{opacity:.55;cursor:default}
 .tel{white-space:nowrap}
-.rev{background:var(--bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 0 4px;overflow:clip}
+.rev{background:var(--bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 0;overflow:clip}
 .rs{display:flex;align-items:center;gap:12px;padding:0 max(5vw,18px);color:inherit;text-decoration:none}.rs svg{width:34px;height:34px;flex:none}.rs b{font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1}.rs>span{display:grid;font-weight:600;font-size:16px;line-height:1.3}
 .st{font-style:normal;font-size:18px;letter-spacing:1px;line-height:1.1;background:linear-gradient(90deg,#fbbc04 var(--p,100%),#c9cedb var(--p,100%));-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
-.rw{overflow:hidden;position:relative}.rt{display:flex;width:max-content;animation:mq 70s linear infinite}.rw:hover .rt,.rw.off .rt{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.rw{overflow:hidden;position:relative}.rt{display:flex;width:max-content;animation:mq 70s linear infinite}.rw.off .rt{animation-play-state:paused}@media(hover:hover){.rw:hover .rt{animation-play-state:paused}}@keyframes mq{to{transform:translateX(-50%)}}
 .rt figure{margin:0 0 0 12px;width:340px;flex:none;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:9px 14px;font-size:15px;line-height:1.35}.rt figcaption{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:3px}.rt .st{font-size:14px}.rt blockquote{margin:0}
-.rn{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 max(5vw,18px);font-size:13px}.rn button{background:none;border:0;color:inherit;text-decoration:underline;min-height:44px;margin:-6px 0;padding:0 8px;cursor:pointer;flex:none}
 .jobs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
 .jobs a{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);color:inherit;text-decoration:none;display:flex;flex-direction:column}
 .jobs span{position:relative;display:block}.jobs img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .jobs svg{position:absolute;left:50%;top:78%;width:60px;height:60px;transform:translate(-50%,-50%);transition:transform .15s}.jobs a:hover svg{transform:translate(-50%,-50%) scale(1.08)}
 .jobs div{padding:14px;display:grid;gap:6px;flex:1;align-content:start}.jobs p{font-size:16px;line-height:1.4}.jobs b{color:var(--blue);font-size:16px}
 @media(min-width:760px){
-.rev{grid-template-columns:auto minmax(0,1fr);gap:6px 24px}.rs{padding-right:0}.rn{grid-column:1/-1}
+.rev{grid-template-columns:auto minmax(0,1fr);gap:6px 24px}.rs{padding-right:0}
 .jobs{grid-template-columns:repeat(4,1fr);gap:18px}
 .hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}.hg .m{grid-column:2;grid-row:1/5;align-self:end;justify-self:center;width:min(100%,390px);margin-bottom:-52px}.hg h1,.hg p,.hg .chk{grid-column:1}.hg h1{align-self:end}.hg .chk{align-self:start}
 .hero::before{width:788px;border-width:84px;right:-120px;top:auto;bottom:-190px}
@@ -138,7 +137,7 @@ footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-h
 .spl{position:fixed;z-index:99;width:0;height:0;pointer-events:none}.spl i{position:absolute;left:0;top:0;display:block;box-sizing:border-box;opacity:0}
 .spl .dr{width:22px;height:22px;background:#22c3ff;border:2.5px solid #141e2f;border-radius:0 50% 50% 50%}
 .spl .bt{width:12px;height:12px;background:#22c3ff;border:2px solid #141e2f;border-radius:50%}.spl .rg{width:92px;height:34px;border:3px solid #3483fa;border-radius:50%}
-@media(prefers-reduced-motion:reduce){.rw{overflow-x:auto}.rn button,.rt figure[aria-hidden]{display:none}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.rw{overflow-x:auto}.rt figure[aria-hidden]{display:none}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -153,8 +152,7 @@ footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-h
 <div id="ans" aria-live="polite"></div></div>
 </div></div></section>
 <section class="rev" aria-labelledby="rvT"><a class="rs" href="https://www.google.com/maps?cid=7437370209549429146" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><b data-en="4.8">4,8</b><span id="rvT"><i class="st" style="--p:96%" aria-hidden="true">★★★★★</i><span data-en="on Google, from 21 reviews">na Googleu, iz 21 recenzije</span></span></a>
-<div class="rw" id="rw"><div class="rt" id="rt"></div></div>
-<div class="rn"><span data-en="A selection, some shortened or translated.">Izbor recenzija, neke skraćene ili prevedene.</span><button type="button" id="rp"></button></div></section>
+<div class="rw" id="rw"><div class="rt" id="rt"></div></div></section>
 <div class="facts"><ul><li data-en="From €220 + VAT">Od 220 € + PDV</li><li data-en="Neutral, blames nobody">Neutralno, bez prozivanja</li></ul></div>
 
 <section class="band" id="symptom"><div class="in est"><div><h2 data-en="What are|you seeing?"><span class="b">Što</span> primjećujete?</h2><p style="margin-top:16px" data-en="Pick the closest match and we'll show you where we'd usually start.">Odaberite ono što je najbliže i pokazat ćemo vam odakle obično krećemo.</p></div>
@@ -180,7 +178,7 @@ footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-h
 <div class="acts" style="justify-content:center"><a class="btn" href="#termin" data-en="Book a visit">Rezervirajte termin</a><a class="btn call" href="tel:+385992080227">099 2080 227</a></div>
 <p><span data-en="Monday to Friday, 9am to 5pm">Ponedjeljak do petak, 9 do 17 sati</span><br><a href="mailto:david@dcinspect.eu">david@dcinspect.eu</a><br><a href="https://www.instagram.com/dc_inspekt/">Instagram: dc_inspekt</a></p>
 <p>DC BULDING INSPECTORS, obrt za usluge i savjetovanje, vl. David Dunat<br>Bukovačka cesta 43, 10000 Zagreb<br>OIB 23853331970</p>
-<p class="fine" id="uvjeti" data-en="* The guarantee covers finding the cause of a leak or damp. It doesn’t cover pre-purchase inspections. If we don’t find the cause, we refund what you paid for the inspection, including the deposit. Refunds are subject to evidence and our assessment, and to repairs being carried out in line with our report and advice. Your statutory rights are not affected.">* Jamstvo vrijedi za traženje uzroka curenja ili vlage. Ne vrijedi za pregled prije kupnje. Ako ne pronađemo uzrok, vraćamo iznos koji ste platili za pregled, uključujući predujam. Povrat ovisi o dokazima i našoj procjeni te o tome da se popravci izvode u skladu s našim izvještajem i savjetima. Vaša zakonska prava ostaju ista.</p></div></footer>
+<p class="fine" id="uvjeti" data-en="* The guarantee covers finding the cause of a leak or damp. It doesn’t cover pre-purchase inspections. If we don’t find the cause, we refund what you paid for the inspection, including the deposit. Refunds are subject to evidence and our assessment, and to repairs being carried out in line with our report and advice. Your statutory rights are not affected.<br>The Google reviews shown are a selection, some shortened or translated.">* Jamstvo vrijedi za traženje uzroka curenja ili vlage. Ne vrijedi za pregled prije kupnje. Ako ne pronađemo uzrok, vraćamo iznos koji ste platili za pregled, uključujući predujam. Povrat ovisi o dokazima i našoj procjeni te o tome da se popravci izvode u skladu s našim izvještajem i savjetima. Vaša zakonska prava ostaju ista.<br>Prikazan je izbor Google recenzija, neke su skraćene ili prevedene.</p></div></footer>
 <div class="stick"><a class="btn call" href="tel:+385992080227" data-en="Call now">Nazovite sada</a><a class="btn" href="#termin" data-en="Book a visit">Rezervirajte termin</a></div>
 
 <script>
@@ -363,13 +361,13 @@ ${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" c
   f.onsubmit=e=>{e.preventDefault();S.step=4;book(1)}}
  // The steps differ in height, so bring the top of the form back into view on every step.
  if(focus){const h=el.querySelector('h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});scrollTo(0,scrollY+$('termin').getBoundingClientRect().top-16)}}
-const rvb=()=>{$('rp').textContent=$('rw').classList.contains('off')?t('Pokreni','Play'):t('Zaustavi','Pause')};
-$('rp').onclick=()=>{$('rw').classList.toggle('off');rvb()};
+// Tap the reviews to pause them, tap again to go on.
+$('rw').onclick=()=>$('rw').classList.toggle('off');
 function render(){
  const en=S.lang=='en';document.documentElement.lang=S.lang;$('lang').innerHTML=en?'HR<i>vatski</i>':'EN<i>glish</i>';$('lang').setAttribute('aria-label',en?'Hrvatski':'English');$('lang').lang=en?'hr':'en';
  tr.forEach(([e,h,g])=>e.innerHTML=en?g:h);
  const cards=a=>a.map(s=>`<article><img src="img/${s[0]}.webp" alt="" width="800" height="600" loading="lazy"><div><h3>${L(s[1])}</h3><p>${L(s[2])}</p>${s[3]?`<strong>${L(s[3])}</strong>`:''}</div></article>`).join('');
- const rv=h=>revs.map(v=>`<figure${h}><figcaption>${v[0]}<i class="st" role="img" aria-label="5/5">★★★★★</i></figcaption><blockquote>${L(v[1])}</blockquote></figure>`).join('');$('rt').innerHTML=rv('')+rv(' aria-hidden="true"');rvb();
+ const rv=h=>revs.map(v=>`<figure${h}><figcaption>${v[0]}<i class="st" role="img" aria-label="5/5">★★★★★</i></figcaption><blockquote>${L(v[1])}</blockquote></figure>`).join('');$('rt').innerHTML=rv('')+rv(' aria-hidden="true"');
  $('vids').innerHTML=past.map(j=>`<a href="https://www.instagram.com/reel/${j[3]}/" target="_blank" rel="noopener"><span><img src="img/${j[0]}.webp" alt="" width="600" height="750" loading="lazy"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#3483fa" stroke="#fff" stroke-width="4"/><path d="M24 18 43 30 24 42z" fill="#fff"/></svg></span><div><h3>${L(j[1])}</h3><p>${L(j[2])}</p><b>${t('Pogledajte video','Watch the video')}</b></div></a>`).join('');
  $('car').innerHTML=cards(services);$('more').innerHTML=cards(extras);
  $('fq').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${L(f[0])}</summary><p>${L(f[1])}</p></details>`).join('');
