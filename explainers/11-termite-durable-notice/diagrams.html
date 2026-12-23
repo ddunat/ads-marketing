@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.lbl{position:absolute;font-size:36px;font-weight:700;line-height:1.15;white-space:nowrap}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;color:#FAFBFF;font-weight:800}
+.ok{color:#22C3FF}
+svg{position:absolute;left:0;top:0}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+#card{position:absolute;left:150px;top:560px;width:780px;height:700px;border-radius:22px;background:#FAFBFF;color:#1E1E24;transform-origin:50% 50%;padding:48px 52px;box-sizing:border-box}
+#card .t{font-size:40px;font-weight:800;color:#3483FA;margin-bottom:30px}
+#card .row{display:flex;align-items:center;gap:22px;margin:0 0 26px}
+#card .row b{font-size:34px;font-weight:800}
+#card .row i{display:block;flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#22C3FF}
+#card .bar{height:16px;border-radius:8px;background:#D3D6E0;margin:-10px 0 26px 62px;width:420px}
+#q{position:absolute;left:0;right:0;top:760px;text-align:center;font-size:260px;font-weight:800;color:#9DA2B3}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb">Building inspection explainer</div>
+  <div class="h" id="hd">In the meter box</div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="box">
+    <!-- wall -->
+    <rect x="90" y="560" width="900" height="760" fill="#2A2C34"/>
+    <!-- meter box body -->
+    <rect x="420" y="640" width="420" height="600" rx="14" fill="#40424D" stroke="#9DA2B3" stroke-width="6"/>
+    <rect x="470" y="700" width="140" height="180" rx="8" fill="#1E1E24" stroke="#6E7180" stroke-width="4"/>
+    <rect x="660" y="700" width="130" height="90" rx="8" fill="#1E1E24" stroke="#6E7180" stroke-width="4"/>
+    <g stroke="#6E7180" stroke-width="6"><path d="M480 960 H780 M480 1020 H780 M480 1080 H780"/></g>
+    <!-- open door, swung to the left, with the notice on its inside face -->
+    <path d="M420 640 L200 600 L200 1280 L420 1240 Z" fill="#6E7180" stroke="#9DA2B3" stroke-width="6" stroke-linejoin="round"/>
+    <path id="mini" d="M240 760 L380 780 L380 960 L240 950 Z" fill="#FAFBFF"/>
+    <circle id="ring" cx="310" cy="865" r="120" fill="none" stroke="#22C3FF" stroke-width="7"/>
+  </svg>
+  <div id="card">
+    <div class="t">Termite durable notice</div>
+    <div class="row" id="r1"><i></i><b>System installed</b></div><div class="bar" id="b1"></div>
+    <div class="row" id="r2"><i></i><b>When it went in</b></div><div class="bar" id="b2"></div>
+    <div class="row" id="r3"><i></i><b>What it needs to keep working</b></div><div class="bar" id="b3"></div>
+    <div class="row" id="r4"><i></i><b>Inspections, barrier renewal</b></div><div class="bar" id="b4"></div>
+  </div>
+  <div id="q">?</div>
+  <div class="lbl" id="lNote" style="left:120px;top:1290px"><span class="pill">The notice</span></div>
+  <div class="lbl" id="std" style="left:90px;top:400px"><span class="pill" style="font-size:52px">AS 3660.1</span></div>
+  <div class="lbl" id="l0" style="left:90px;top:400px">A card on the <span class="ok">inside of the door</span></div>
+  <div class="lbl" id="l3" style="left:90px;top:400px">Missing or faded?</div>
+  <div class="lbl" id="l4" style="left:90px;top:450px">Nobody can tell <span class="ok">what's protecting the frame</span></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:690px;width:520px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=4.1, B=11.1, C=4.6;   /* scenes: where it is / what it records / missing; then 3 s end card */
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+function card(k){el('card').style.transform='scale('+(0.25+0.75*k)+') translate('+((1-k)*-560)+'px,'+((1-k)*350)+'px)';}
+function all0(){['hd','box','card','q','lNote','std','l0','l3','l4','ring','r1','r2','r3','r4','b1','b2','b3','b4'].forEach(function(i){op(i,0)});card(1);}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    el('eb').textContent='Building inspection explainer';el('hd').innerHTML='In the meter box';
+    op('hd',p(t,0,.5));op('box',p(t,0,.6));op('ring',p(t,1.1,1.1+.5));op('lNote',p(t,1.1,1.1+.5));op('l0',p(t,1.1,1.1+.5));
+    return;}
+  t-=A;
+  if(t<B){
+    el('eb').textContent='What the standard asks for';el('hd').innerHTML='What it records';
+    op('hd',1);op('box',1-p(t,0,0.8));
+    var k=p(t,0,0.9);op('card',k);card(k);
+    op('std',p(t,0.2,0.7));
+    [3.6,5.5,6.3,8.0].forEach(function(s,i){op('r'+(i+1),p(t,s,s+.4));op('b'+(i+1),p(t,s,s+.4));});
+    return;}
+  t-=B;
+  if(t<C){
+    el('eb').textContent='When it is missing';el('hd').innerHTML='No notice?';
+    op('hd',1);
+    var f=p(t,0.2,1.4);op('card',1-f);card(1);op('q',p(t,1.0,1.6));
+    op('l3',p(t,0.2,0.7));op('l4',p(t,2.2,2.2+.5));
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=C;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>

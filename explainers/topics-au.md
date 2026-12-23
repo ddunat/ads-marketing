@@ -26,7 +26,7 @@ Status: `todo` → `drafted YYYY-MM-DD` → `live` / `rejected`.
 | 8 | Damp-proof course: how it should be installed | AS 4773.2 / AS 3700, NCC | none | live 2026-12-22: [IG](https://www.instagram.com/reel/DhQ2LCIq0Il/) · [TikTok](https://www.tiktok.com/@dc.inspect/video/7722218418773953800) · [YouTube](https://www.youtube.com/shorts/QuknvLxTEa0) |
 | 9 | Bridged DPCs: garden beds, paving and render | NCC Housing Provisions | none | drafted 2026-12-23 |
 | 10 | Slab edge exposure and termites | AS 3660.1 | 75 mm exposed slab edge (confirm) | todo |
-| 11 | The termite durable notice in the meter box | AS 3660.1 | none | todo |
+| 11 | The termite durable notice in the meter box | AS 3660.1 | none | drafted 2026-12-24 |
 | 12 | How a pre-purchase building inspection works | AS 4349.1 | none | todo |
 | 13 | How a timber pest inspection works | AS 4349.3 | none | todo |
 | 14 | Building + pest together: what each one covers | AS 4349.1, AS 4349.3 | none | todo |

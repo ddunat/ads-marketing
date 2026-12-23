@@ -1,0 +1,29 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "meter.mp4", "start": 0.0, "end": 4.2, "ai": true, "hook": "The card in your meter box\\Nmatters more than you think."},
+  {"src": "diag.mp4", "in": 0.0, "start": 4.2, "end": 8.3},
+  {"src": "diag.mp4", "in": 4.1, "start": 8.3, "end": 19.4},
+  {"src": "meter.mp4", "in": 0.8, "start": 19.4, "end": 24.6, "ai": true},
+  {"src": "diag.mp4", "in": 15.2, "start": 24.6, "end": 29.2},
+  {"src": "inspector.mp4", "in": 0.2, "start": 29.2, "end": 34.95, "ai": true}
+ ],
+ "tail": {"src": "diag.mp4", "in": 19.8, "dur": 3.0},
+ "captions": [
+  [0.08, 1.48, "Next time you open your meter box,"],
+  [1.78, 3.90, "look for a small card on the inside of the door."],
+  [4.28, 4.96, "It's not junk."],
+  [5.32, 6.92, "It's the termite durable notice."],
+  [7.22, 10.70, "And on a new home, AS 3660.1 calls for one."],
+  [11.12, 13.56, "It records which termite management system was installed,"],
+  [13.82, 15.98, "when it went in, and what it needs to keep working,"],
+  [16.22, 18.96, "like regular inspections, or a chemical barrier being renewed."],
+  [19.50, 21.42, "Termites don't care how new the house is,"],
+  [21.58, 24.38, "and a barrier nobody's looking after can stop doing its job."],
+  [24.88, 26.46, "If the notice is missing or faded,"],
+  [26.80, 29.00, "nobody can tell what's meant to be protecting the frame."],
+  [29.46, 31.22, "On an inspection, we look for the notice,"],
+  [31.44, 34.82, "and we check the system it describes is still there and still intact."]
+ ]
+}

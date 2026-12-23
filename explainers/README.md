@@ -100,3 +100,14 @@ video: spec, caption, diagram HTML, `record.json`.
 
 Cost per video is about 530 Arcads credits: two Seedance shots at 252 each,
 voice-over about 16, diagrams 5.
+
+## Desk publishing (from 23 Dec 2026)
+
+The old `Artifact` tool is gone; the desk is now republished with the
+claude-artifacts server: `get_artifact` (slug `db7dc05b-ff42-4317-a975-21119c5553f2`)
+for the live version, `list_files`, then `publish_files` with
+`files: [{as: index.html, path: <local file>}]` and `base_version`. The file must
+start with `<!DOCTYPE html>`: wrap the desk fragment in a head with charset,
+viewport, the `<title>Draft Desk AU - Socials</title>` and a `claude:search` meta.
+If the live version differs from the last one published, read it first (it may carry
+David's decisions).
