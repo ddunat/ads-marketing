@@ -99,7 +99,13 @@ footer .m{width:250px}footer p{font-size:15px}
 .small{font-size:15px}.hp{position:absolute;left:-9999px}
 .step .btn[disabled]{opacity:.55;cursor:default}
 .tel{white-space:nowrap}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.jobs a{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);color:inherit;text-decoration:none;display:flex;flex-direction:column}
+.jobs span{position:relative;display:block}.jobs img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.jobs svg{position:absolute;left:50%;top:78%;width:60px;height:60px;transform:translate(-50%,-50%);transition:transform .15s}.jobs a:hover svg{transform:translate(-50%,-50%) scale(1.08)}
+.jobs div{padding:14px;display:grid;gap:6px;flex:1;align-content:start}.jobs p{font-size:16px;line-height:1.4}.jobs b{color:var(--blue);font-size:16px}
 @media(min-width:760px){
+.jobs{grid-template-columns:repeat(4,1fr);gap:18px}
 .hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}.hg .m{grid-column:2;grid-row:1/5;align-self:end;justify-self:center;width:min(100%,390px);margin-bottom:-52px}.hg h1,.hg p,.hg .chk{grid-column:1}.hg h1{align-self:end}.hg .chk{align-self:start}
 .hero::before{width:788px;border-width:84px;right:-120px;top:auto;bottom:-190px}
 .est,.q,.faq{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}.faq{align-items:start}
@@ -147,6 +153,9 @@ footer .m{width:250px}footer p{font-size:15px}
 <h3 style="margin-top:40px" data-en="Additional services">Dodatne usluge</h3>
 <p style="margin-top:8px" data-en="You can add the dye test when you book. We arrange the rest by phone. Prices don’t include VAT.">Test bojom možete dodati pri rezervaciji, a ostalo dogovaramo telefonom. Cijene su bez PDV-a.</p>
 <div class="finds extra" id="more"></div></div></section>
+
+<section class="band" id="jobs"><div class="in"><h2 data-en="Past|jobs."><span class="b">Naši</span> poslovi.</h2><p style="margin-top:14px" data-en="Short videos from our inspections in Melbourne. They open on Instagram.">Kratki videi s naših pregleda u Melbourneu. Otvaraju se na Instagramu.</p>
+<div class="jobs" id="vids"></div></div></section>
 
 <section class="band navy" id="termin"><div class="in q"><div><h2 data-en="Book|your visit."><span class="b">Rezervirajte</span> svoj termin.</h2><p style="margin-top:16px" data-en="Choose the day, tell us where the property is and pay a €50 deposit by card. It comes off the final price.">Odaberite dan, upišite gdje je nekretnina i karticom platite predujam od 50 €. Predujam se odbija od konačne cijene.</p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(280px,58%);margin:18px auto 0"></div>
 <div class="box"><div class="bar"><i id="bar"></i></div><div id="step"></div></div></div></section>
@@ -200,6 +209,12 @@ const services=[
 ['vlaga',['Ispitivanje vlage','Moisture testing'],['FLIR vlagomjerom provjeravamo koliko su zidovi i podovi vlažni i tražimo odakle vlaga dolazi, od podruma do krova.','We use a FLIR moisture meter to check how damp the walls and floors are, and look for the source, basement to roof.']],
 ['cctv',['Mala kamera za odvode','Small drain camera'],['Malom CCTV kamerom pregledavamo odvodne cijevi iznutra i tražimo pukotine.','We look inside the drain pipes with a small CCTV camera to check for cracks.']],
 ['nedostaci',['Građevinski nedostaci','Building defects'],['Pregledavamo hidroizolaciju i druge izvedene radove na mjestima gdje se vlaga pojavljuje.','We check the waterproofing and other finished work where the damp shows up.']]];
+// Past jobs: image, title, text, Instagram reel. Real footage only, one video per problem, four at most.
+const past=[
+['posao-tus',['Curenje tuša','Shower leak'],['Ispitivanje je pokazalo da hidroizolacija ne drži.','The leak test showed the waterproofing had failed.'],'CxfYTBwPhto'],
+['posao-krov',['Voda uz rub krova','Water at the roof edge'],['Opšav ne ide do kraja, pa voda ulazi u zid.','The capping stops short, so water gets into the wall.'],'Ddg38NYj7gT'],
+['posao-vlaga',['Skrivena vlaga','Hidden damp'],['Zid izgleda suho. Termokamera pokazuje da nije.','The wall looks dry. The thermal camera shows it isn’t.'],'DdIwpmPAcS_'],
+['posao-pod',['Nagnut pod','Sloping floor'],['Digitalna libela pokazala je razliku od 97 mm.','The digital level showed a 97 mm drop.'],'CynTYPqvipG']];
 const extras=[
 ['geofon',['Geofon','Geophone'],['Osjetljiv mikrofon kojim slušamo vodu u cijevima pod tlakom. Nije za kanalizaciju ni odvode.','A sensitive microphone that listens for water in pressurised pipes. Not for drains or sewers.'],['+ 220 €','+ €220']],
 ['plin',['Plin za praćenje','Tracer gas'],['Cijev praznimo i punimo dušikom s malo vodika, pa detektorom tražimo gdje izlazi. Plin nije otrovan ni zapaljiv. Geofon je uključen.','We empty the pipe, fill it with nitrogen and a little hydrogen, then scan for where it escapes. The mix isn’t toxic or flammable. The geophone is included.'],['od 580 €','from €580']],
@@ -323,6 +338,7 @@ function render(){
  const en=S.lang=='en';document.documentElement.lang=S.lang;$('lang').innerHTML=en?'HR<i>vatski</i>':'EN<i>glish</i>';$('lang').setAttribute('aria-label',en?'Hrvatski':'English');$('lang').lang=en?'hr':'en';
  tr.forEach(([e,h,g])=>e.innerHTML=en?g:h);
  const cards=a=>a.map(s=>`<article><img src="img/${s[0]}.webp" alt="" width="800" height="600" loading="lazy"><div><h3>${L(s[1])}</h3><p>${L(s[2])}</p>${s[3]?`<strong>${L(s[3])}</strong>`:''}</div></article>`).join('');
+ $('vids').innerHTML=past.map(j=>`<a href="https://www.instagram.com/reel/${j[3]}/" target="_blank" rel="noopener"><span><img src="img/${j[0]}.webp" alt="" width="600" height="750" loading="lazy"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#3483fa" stroke="#fff" stroke-width="4"/><path d="M24 18 43 30 24 42z" fill="#fff"/></svg></span><div><h3>${L(j[1])}</h3><p>${L(j[2])}</p><b>${t('Pogledajte video','Watch the video')}</b></div></a>`).join('');
  $('car').innerHTML=cards(services);$('more').innerHTML=cards(extras);
  $('fq').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${L(f[0])}</summary><p>${L(f[1])}</p></details>`).join('');
  city();sym();book()}
