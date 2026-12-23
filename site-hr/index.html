@@ -77,6 +77,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 .finds{display:grid;gap:20px;margin-top:28px}
 .finds article{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
 .finds div{padding:20px;display:grid;gap:6px}
+.extra{margin-top:20px}.extra article{display:grid;grid-template-columns:112px 1fr;align-items:center}.extra img{height:100%;aspect-ratio:auto}.extra div{padding:16px}.extra h3{font-size:19px}.extra p{font-size:15px}
 .faq{display:grid;gap:28px}
 details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
 summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:14px}
@@ -94,7 +95,7 @@ footer .m{width:230px}footer p{font-size:15px}
 .hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}.hg .m{grid-column:2;grid-row:1/5;width:112%;margin-left:-4%}.hg h1,.hg p,.hg .chk{grid-column:1}.hg h1{align-self:end}.hg .chk{align-self:start}
 .hero::before{width:788px;border-width:84px;right:-120px;top:auto;bottom:-190px}
 .est,.q,.faq{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}.faq{align-items:start}
-.finds{grid-template-columns:1fr 1fr}.pan,.box{padding:30px}}
+.finds{grid-template-columns:1fr 1fr}.extra article{grid-template-columns:180px 1fr}.pan,.box{padding:30px}}
 @media(max-width:480px){.nav,.lang .call{display:none}header img{height:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -115,8 +116,11 @@ footer .m{width:230px}footer p{font-size:15px}
 <section class="band" id="symptom"><div class="in est"><div><h2 data-en="What are|you seeing?"><span class="b">Što</span> primjećujete?</h2><p style="margin-top:16px" data-en="Pick the closest match and we'll show you where we'd usually start.">Odaberite ono što je najbliže i pokazat ćemo vam odakle obično krećemo.</p></div>
 <div class="pan"><div class="opts" id="syms"></div><div id="res" aria-live="polite"></div></div></div></section>
 
-<section class="band" id="services" style="background:var(--soft)"><div class="in"><div class="hd"><h2 data-en="How|we test."><span class="b">Kako</span> ispitujemo.</h2><div class="nav"><button class="btn w" id="prev" aria-label="Prethodna usluga">←</button><button class="btn w" id="next" aria-label="Sljedeća usluga">→</button></div></div>
-<div class="car" id="car" tabindex="0" aria-label="Usluge"></div></div></section>
+<section class="band" id="services" style="background:var(--soft)"><div class="in"><h2 data-en="How|we test."><span class="b">Kako</span> ispitujemo.</h2>
+<div class="finds" id="car"></div>
+<h3 style="margin-top:40px" data-en="Additional services">Dodatne usluge</h3>
+<p style="margin-top:8px" data-en="When imaging and moisture readings aren't enough to pinpoint the leak.">Kad termovizija i mjerenje vlage nisu dovoljni da točno odredimo mjesto curenja.</p>
+<div class="finds extra" id="more"></div></div></section>
 
 <section class="band navy" id="quote"><div class="in q"><div><h2 data-en="Three taps|to a quote."><span class="b">Do ponude</span> u tri dodira.</h2><p style="margin-top:16px" data-en="The price depends on the size of the property, the type of pipework and the location. Tell us the basics and we'll send you a quote.">Cijena ovisi o veličini objekta, vrsti instalacije i lokaciji. Javite nam osnovno i šaljemo vam ponudu.</p><img src="img/thumbs.webp" alt="" width="700" height="700" loading="lazy" style="width:min(280px,58%);margin:18px auto 0"></div>
 <div class="box"><div class="bar"><i id="bar"></i></div><div id="step"></div></div></div></section>
@@ -152,12 +156,13 @@ const syms=[
 [['Voda dolazi od susjeda','Water from the flat above'],['Pregledavamo oba stana.','We inspect both flats.'],['Potreban je pristanak obaju vlasnika. Izvještaj je neutralan i nikoga ne proziva.','Both owners need to agree. The report is neutral and doesn’t point the finger at anyone.'],0],
 [['Vlaga u podrumu','Damp basement'],['Krećemo od mjerenja vlage.','We start with moisture readings.'],['Uzrok može biti kapilarna vlaga, dotrajala hidroizolacija, kondenzacija, podzemna voda ili cijev koja curi.','The cause can be rising damp, failed waterproofing, condensation, groundwater or a leaking pipe.'],1]];
 const services=[
+['termo',['Termovizija','Thermal imaging'],['FLIR termokamerom snimamo temperaturu podova, zidova i stropova. Hladniji ili topliji trag pokazuje gdje treba dalje tražiti.','We use a FLIR thermal camera to image floors, walls and ceilings. A colder or warmer trace shows where to look next.']],
+['vlaga',['Ispitivanje vlage','Moisture testing'],['FLIR vlagomjerom provjeravamo koliko su zidovi i podovi vlažni i tražimo odakle vlaga dolazi, od podruma do krova.','We use a FLIR moisture meter to check how damp the walls and floors are, and look for the source, basement to roof.']]];
+const extras=[
 ['geofon',['Geofon','Geophone'],['Osjetljiv mikrofon kojim slušamo vodu u cijevima pod tlakom. Nije za kanalizaciju ni odvode.','A sensitive microphone that listens for water in pressurised pipes. Not for drains or sewers.']],
-['plin',['Plin za praćenje','Tracer gas'],['Cijev praznimo i punimo dušikom s malo vodika, pa detektorom tražimo gdje izlazi. Plin nije otrovan ni zapaljiv.','We empty the pipe, fill it with nitrogen and a little hydrogen, then scan for where it escapes. The mix isn’t toxic or flammable.']],
-['termo',['Termovizija','Thermal imaging'],['Snimamo temperaturu podova, zidova i stropova. Posebno korisno kod podnog grijanja.','We image the temperature of floors, walls and ceilings. Especially useful for underfloor heating.']],
-['vlaga',['Ispitivanje vlage','Damp testing'],['Mjerimo vlagu u zidovima i tražimo odakle dolazi, od podruma do krova.','We measure moisture in the walls and look for where it comes from, basement to roof.']]];
+['plin',['Plin za praćenje','Tracer gas'],['Cijev praznimo i punimo dušikom s malo vodika, pa detektorom tražimo gdje izlazi. Plin nije otrovan ni zapaljiv.','We empty the pipe, fill it with nitrogen and a little hydrogen, then scan for where it escapes. The mix isn’t toxic or flammable.']]];
 const faqs=[
-[['Morate li razbijati pločice?','Do you need to break tiles?'],['Ne. Curenje tražimo zvukom, plinom, termovizijom, mjerenjem vlage i ispitivanjem tlaka.','No. We look for leaks using sound, gas, thermal imaging, moisture readings and pressure tests.']],
+[['Morate li razbijati pločice?','Do you need to break tiles?'],['Ne. Curenje tražimo termovizijom i mjerenjem vlage, a po potrebi i ispitivanjem tlaka, geofonom ili plinom.','No. We look for leaks using thermal imaging and moisture readings, plus pressure tests, a geophone or gas when needed.']],
 [['Koliko traje pregled?','How long does it take?'],['Ovisi o veličini. Stan ili kuću obično pregledamo u jednom dolasku.','It depends on the size. A flat or house is usually done in one visit.']],
 [['Mogu li izvještaj poslati osiguranju?','Can I send the report to my insurer?'],['Da, izvještaj možete priložiti prijavi štete. O pokriću odlučuje osiguratelj prema uvjetima police.','Yes, you can attach it to your claim. The insurer decides what’s covered under your policy.']],
 [['Popravljate li i kvar?','Do you fix the leak too?'],['Možemo, uz zasebnu ponudu. Možete odabrati i svog izvođača.','We can, with a separate quote. You’re free to use your own contractor.']],
@@ -194,13 +199,10 @@ function quote(focus){
 function render(){
  const en=S.lang=='en';document.documentElement.lang=S.lang;$('lang').textContent=en?'Hrvatski':'English';$('lang').lang=en?'hr':'en';
  tr.forEach(([e,h,g])=>e.innerHTML=en?g:h);
- $('prev').ariaLabel=t('Prethodna usluga','Previous service');$('next').ariaLabel=t('Sljedeća usluga','Next service');$('car').ariaLabel=t('Usluge','Services');
- $('car').innerHTML=services.map(s=>`<article><img src="img/${s[0]}.webp" alt="" width="800" height="600"><div><h3>${L(s[1])}</h3><p>${L(s[2])}</p></div></article>`).join('');
+ const cards=a=>a.map(s=>`<article><img src="img/${s[0]}.webp" alt="" width="800" height="600" loading="lazy"><div><h3>${L(s[1])}</h3><p>${L(s[2])}</p></div></article>`).join('');
+ $('car').innerHTML=cards(services);$('more').innerHTML=cards(extras);
  $('fq').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${L(f[0])}</summary><p>${L(f[1])}</p></details>`).join('');
  city();sym();quote()}
-const move=d=>{const c=$('car');c.scrollBy({left:d*(c.firstElementChild.offsetWidth+18),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
-$('car').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();move(e.key=='ArrowRight'?1:-1)}};
 $('lang').onclick=()=>{S.lang=S.lang=='en'?'hr':'en';render()};
 $('buyBtn').onclick=()=>go(4);
 // Add ?lang=en to the link to open the page in English.
