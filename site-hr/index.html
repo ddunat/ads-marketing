@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>DC Inspect Hrvatska</title>
-<meta name="claude:search" content="Mobile-first Croatian website, with an English switch, for a leak detection and damp testing company in Zagreb, Split, Rijeka and Osijek. Visitors pick their city, choose the symptom they see to learn which test comes first, and send a quote request that is answered by text or email. Navy and bright blue brand colours with an illustrated inspector holding a thermal camera. Also a trades landing page or lead-generation site.">
+<meta name="claude:search" content="Mobile-first Croatian website, with an English switch, for a leak detection and damp testing company in Zagreb, Split, Rijeka, Osijek, Istria and Varaždin. Visitors pick their city, choose the symptom they see to learn which test comes first, and send a quote request that is answered by text or email. Navy and bright blue brand colours with an illustrated inspector holding a thermal camera. Also a trades landing page or lead-generation site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Detekcija curenja vode i ispitivanje vlage bez razbijanja. Zagreb, Split, Rijeka i Osijek.">
+<meta name="description" content="Detekcija curenja vode i ispitivanje vlage bez razbijanja. Zagreb, Split, Rijeka, Osijek, Istra i Varaždin.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
 <style>
 /* Colours and type from the DC Building Inspectors brand guidelines v1.0 */
@@ -122,12 +122,12 @@ footer .m{width:250px}footer p{font-size:15px}
 <div class="hg">
 <h1 data-en="We hunt leaks|without smashing tiles."><span class="b">Curenje tražimo</span> bez razbijanja.</h1>
 <div class="m"><img src="img/mascot.webp" alt="" width="740" height="1000"></div>
-<p data-en="Leak detection and damp testing in Zagreb, Split, Rijeka and Osijek. You get a written report with photos the same day, or your money back.">Detekcija curenja i ispitivanje vlage u Zagrebu, Splitu, Rijeci i Osijeku. Pisani izvještaj s fotografijama dobivate isti dan ili vam vraćamo novac.</p>
+<p data-en="Leak detection and damp testing in Zagreb, Split, Rijeka, Osijek, Istria and Varaždin. You get a written report with photos the same day, or your money back.">Detekcija curenja i ispitivanje vlage u Zagrebu, Splitu, Rijeci, Osijeku, Istri i Varaždinu. Pisani izvještaj s fotografijama dobivate isti dan ili vam vraćamo novac.</p>
 <div class="chk"><h3 id="cityQ" style="margin-bottom:14px" data-en="Where is the property?">Gdje je nekretnina?</h3>
 <div class="chips" id="cities" role="group" aria-labelledby="cityQ"></div>
 <div id="ans" aria-live="polite"></div></div>
 </div></div></section>
-<div class="facts"><ul><li data-en="5.0 on Google from 13 reviews">5,0 na Googleu iz 13 recenzija</li><li data-en="Written report with photos">Pisani izvještaj s fotografijama</li><li data-en="Neutral, blames nobody">Neutralno, bez prozivanja</li></ul></div>
+<div class="facts"><ul><li data-en="4.8 on Google from 21 reviews">4,8 na Googleu iz 21 recenzije</li><li data-en="Written report with photos">Pisani izvještaj s fotografijama</li><li data-en="Neutral, blames nobody">Neutralno, bez prozivanja</li></ul></div>
 
 <section class="band" id="symptom"><div class="in est"><div><h2 data-en="What are|you seeing?"><span class="b">Što</span> primjećujete?</h2><p style="margin-top:16px" data-en="Pick the closest match and we'll show you where we'd usually start.">Odaberite ono što je najbliže i pokazat ćemo vam odakle obično krećemo.</p></div>
 <div class="pan"><div class="opts" id="syms"></div><div id="res" aria-live="polite"></div></div></div></section>
@@ -165,7 +165,9 @@ const cities=[
 [['Split','Split'],['Da, radimo u Splitu.','Yes, we work in Split.'],['Pokrivamo i Solin, Kaštela, Podstranu i Trogir. Ostatak Dalmacije i otoci su po dogovoru.','Also Solin, Kaštela, Podstrana and Trogir. The rest of Dalmatia and the islands are by arrangement.']],
 [['Rijeka','Rijeka'],['Da, radimo u Rijeci.','Yes, we work in Rijeka.'],['Pokrivamo i Opatiju, Kastav, Viškovo i Kostrenu. Ostatak Kvarnera i otoci su po dogovoru.','Also Opatija, Kastav, Viškovo and Kostrena. The rest of Kvarner and the islands are by arrangement.']],
 [['Osijek','Osijek'],['Da, radimo u Osijeku.','Yes, we work in Osijek.'],['Pokrivamo i Čepin, Bilje, Dardu i Višnjevac. Ostatak Slavonije je po dogovoru.','Also Čepin, Bilje, Darda and Višnjevac. The rest of Slavonia is by arrangement.']],
-[['Negdje drugdje','Somewhere else'],['Javite nam lokaciju.','Tell us where it is.'],['Izvan ova četiri grada dolazimo po dogovoru. Nazovite 099 2080 227 pa ćemo provjeriti.','Outside these four cities we travel by arrangement. Call 099 2080 227 and we’ll check.']]];
+[['Istra','Istria'],['Da, radimo u Istri.','Yes, we work in Istria.'],['Pokrivamo Pulu, Poreč, Rovinj, Umag, Pazin i ostala mjesta u Istri.','Pula, Poreč, Rovinj, Umag, Pazin and the rest of Istria.']],
+[['Varaždin','Varaždin'],['Da, radimo u Varaždinu.','Yes, we work in Varaždin.'],['Pokrivamo grad i okolicu. Ostatak županije je po dogovoru.','We cover the city and the surrounding area. The rest of the county is by arrangement.']],
+[['Negdje drugdje','Somewhere else'],['Javite nam lokaciju.','Tell us where it is.'],['Izvan ovih područja dolazimo po dogovoru. Nazovite 099 2080 227 pa ćemo provjeriti.','Outside these areas we travel by arrangement. Call 099 2080 227 and we’ll check.']]];
 const syms=[
 [['Mrlja na zidu ili stropu','Stain on a wall or ceiling'],['Krećemo od termovizije i mjerenja vlage.','We start with thermal imaging and moisture readings.'],['Termokamera pokazuje razlike u temperaturi površine, a vlagomjer koliko je zid vlažan. Tako sužavamo područje bez štemanja.','The camera shows surface temperature differences and the meter shows how wet the wall is. That narrows the area without any chiselling.'],0],
 [['Tlak u cijevima pada','Pressure keeps dropping'],['Krećemo od tlačne probe.','We start with a pressure test.'],['Ako instalacija gubi tlak, mjesto dalje tražimo geofonom ili plinom za praćenje.','If the pipework is losing pressure, we go on with the geophone or tracer gas.'],0],
@@ -200,8 +202,8 @@ const tr=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.innerHTML,e.dat
 const go=(n)=>{if(n!=null){S.job=n;S.step=1}quote()};
 function city(){
  $('cities').innerHTML=cities.map((c,i)=>`<button type="button" aria-pressed="${i==S.city}">${L(c[0])}</button>`).join('');
- [...$('cities').children].forEach((b,i)=>b.onclick=()=>{S.city=i;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<4?cities[i][0][0]:'';city();quote();$('cities').children[i].focus()});
- const c=cities[S.city];$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><span>${L(c[2])}</span><a class="btn w" href="${S.city<4?'#quote':'tel:'+PHONE}">${S.city<4?t('Zatražite ponudu','Get my quote'):t('Nazovite','Call us')}</a></div>`:''}
+ [...$('cities').children].forEach((b,i)=>b.onclick=()=>{S.city=i;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<cities.length-1?cities[i][0][0]:'';city();quote();$('cities').children[i].focus()});
+ const c=cities[S.city],here=S.city<cities.length-1;$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><span>${L(c[2])}</span><a class="btn w" href="${here?'#quote':'tel:'+PHONE}">${here?t('Zatražite ponudu','Get my quote'):t('Nazovite','Call us')}</a></div>`:''}
 function sym(){
  $('syms').innerHTML=syms.map((s,i)=>`<button type="button" aria-pressed="${i==S.sym}">${L(s[0])}</button>`).join('');
  [...$('syms').children].forEach((b,i)=>b.onclick=()=>{S.sym=i;sym();$('syms').children[i].focus()});
