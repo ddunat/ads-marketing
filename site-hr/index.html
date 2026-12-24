@@ -89,7 +89,7 @@ details p{padding:0 18px 18px}
 footer{text-align:center}footer .in{display:grid;justify-items:center;gap:20px}
 footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-height:1.5;max-width:74ch;opacity:.85;scroll-margin-top:30vh}.ast{color:var(--blue);text-decoration:none;padding:0 .1em 0 0}
 .stick{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;justify-content:center;padding:12px 16px 16px;background:var(--bg);border-top:1px solid var(--line)}
-.stick .btn:last-child{flex:0 1 380px}
+.stick .btn:last-child{flex:0 1 380px}.stick{transition:transform .25s}@media(max-width:759px){.stick.away{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}}
 .btn.call{background:var(--sky);border-color:var(--sky);color:var(--navy)}.btn.call:hover{background:#5fd3ff}
 .sum{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px}.sum dt{color:#5b6577}.sum dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
 .box .tot output{font-size:46px}.box{overflow:clip;overflow-anchor:none}#book .q{align-items:start}.finds strong{font-size:20px;color:var(--blue)}
@@ -140,6 +140,21 @@ footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-h
 .spl{position:fixed;z-index:99;width:0;height:0;pointer-events:none}.spl i{position:absolute;left:0;top:0;display:block;box-sizing:border-box;opacity:0}
 .spl .dr{width:22px;height:22px;background:#22c3ff;border:2.5px solid #141e2f;border-radius:0 50% 50% 50%}
 .spl .bt{width:12px;height:12px;background:#22c3ff;border:2px solid #141e2f;border-radius:50%}.spl .rg{width:92px;height:34px;border:3px solid #3483fa;border-radius:50%}
+/* The live quote */
+.qh{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;margin-bottom:-10px}
+.v3{position:relative;border-radius:16px;overflow:hidden;background:#dfe9fb}.v3 canvas{display:block;width:100%;height:clamp(200px,29vh,300px);touch-action:pan-y;cursor:grab}
+.tabs{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;padding:3px;border-radius:99px;background:#fff;box-shadow:0 2px 10px #141e2f2e}.tabs button{border:0;background:none;border-radius:99px;min-height:38px;padding:4px 14px;font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap;cursor:pointer}.tabs [aria-pressed=true]{background:var(--navy);color:#fff}
+#xf{gap:12px;margin-top:-12px}#xf h3{margin-top:-4px}.cap{margin:-6px 0 0;font-size:14px;line-height:1.4;min-height:2.8em;color:#48536a}
+.pb{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 16px}.pb output{font-size:30px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.pb div:last-child{text-align:right;line-height:1.15}.pb small{display:block;font-size:13px;opacity:.85}
+.chip{display:inline-block;margin-top:3px;font-size:13px;font-weight:700;background:var(--sky);color:var(--navy);border-radius:99px;padding:1px 9px;animation:pop .28s ease-out}
+.step h4{margin:4px 0 -6px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiles button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:84px;padding:9px 3px;border:1px solid var(--smoke);border-radius:12px;background:#fff;color:var(--navy);font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;transition:border-color .15s,background .15s}.tiles button:hover{border-color:var(--blue)}.tiles [aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#e3eefe}.tiles svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tiles [aria-pressed=true] svg{color:#1f6fe8}
+.need .tiles button{border-color:#c98a00}
+.sw{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:2px 12px;cursor:pointer}.sw input{appearance:none;width:48px;height:28px;margin:0;border-radius:99px;background:#aab2c2;position:relative;cursor:pointer;transition:background .15s}.sw input::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .15s}.sw input:checked{background:var(--blue)}.sw input:checked::before{transform:translateX(20px)}.sw .small{grid-column:1/-1;font-size:14px;margin-top:4px}
+.ex:has(input:checked){background:#e3eefe}.ex .sw strong{color:#175fd0}
+.brk{grid-template-columns:1fr auto;gap:8px 0;background:var(--cloud);border-radius:12px;padding:14px 16px}.brk dt{color:#48536a;padding-right:14px;line-height:1.35}.brk .inc{grid-column:1/-1;text-align:left;font-weight:400;font-size:14px;line-height:1.4;color:#48536a;margin-top:-6px}.brk .tt{color:var(--navy);font-weight:700;border-top:1px solid var(--smoke);padding-top:8px}
+.okh{display:flex;gap:14px;align-items:center}.okh svg{width:48px;height:48px;flex:none}
+@media(max-width:380px){.tiles{gap:6px}.tiles button{font-size:12.5px;letter-spacing:-.02em}.tabs button{padding:4px 11px;font-size:13px}.box{padding:16px}.pb{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){.rw{overflow-x:auto}.rt figure[aria-hidden]{display:none}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -199,7 +214,7 @@ const CITY=[{p:[220],r:60},{p:[520],r:60},{p:[320],r:60},{p:[520],r:60},{p:[420]
 const AVAIL='https://raw.githubusercontent.com/ddunat/ads-marketing/free-times/hr.json';
 // Stripe payment link for the deposit. While it is empty the page takes no bookings and asks people to call.
 const PAY='https://buy.stripe.com/8x24gz4cR8xXf104Qoao800';
-let S={lang:'hr',city:-1,sym:0,step:0,job:'',x:{},day:'',time:0,more:0,name:'',phone:'',email:'',sub:'',ask:0,ref:'',err:''};
+let S={lang:'hr',city:-1,sym:0,step:0,job:'',x:{},day:'',time:0,more:0,name:'',phone:'',email:'',sub:'',ref:'',err:''};
 const t=(h,e)=>S.lang=='en'?e:h,L=a=>a[S.lang=='en'?1:0];
 // Every text below is [Croatian, English].
 const cities=[
@@ -264,8 +279,8 @@ const tr=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.innerHTML,e.dat
 const place=c=>L(c[0])+(c[3]?` <small>(${L(c[3])})</small>`:''),from=()=>S.city==cities.length-1?t('od ','from '):'';
 function city(){
  $('cities').innerHTML=cities.map((c,i)=>`<button type="button" aria-pressed="${i==S.city}">${place(c)}</button>`).join('');
- [...$('cities').children].forEach((b,i)=>b.onclick=()=>{setCity(i);city();book();seen()});
- const c=cities[S.city];$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><button type="button" class="back" id="cchg">${t('Promijenite','Change')}</button><span>${L(c[2])}</span><a class="btn" href="#termin">${t('Rezervirajte termin','Book a visit')}</a></div>`:'';
+ [...$('cities').children].forEach((b,i)=>b.onclick=()=>{setCity(i);S.err='';S.step=1;city();book(1)});
+ const c=cities[S.city];$('ans').innerHTML=c?`<div class="ans"><b>${L(c[1])}</b><button type="button" class="back" id="cchg">${t('Promijenite','Change')}</button><span>${L(c[2])}</span><a class="btn" href="#termin">${t('Pogledajte ponudu','See your quote')}</a></div>`:'';
  // On phones the answer takes the place of the city buttons, so the next button shows up without scrolling.
  const k=$('ans').parentNode;k.classList.toggle('on',!!c);if(c)$('cchg').onclick=()=>{k.classList.remove('on');$('cities').children[S.city].focus({preventScroll:true});seen(1)}}
 // Keep the whole card above the fixed buttons, whatever the phone's text size.
@@ -291,7 +306,7 @@ done:['Hvala, predujam je plaćen.','Thank you, your deposit is paid.'],doneP:['
 const w=k=>L(W[k]),LOC=()=>S.lang=='en'?'en-GB':'hr-HR',money=n=>n.toLocaleString(LOC(),{maximumFractionDigits:2})+' €';
 const area=()=>['zagreb','split','rijeka','osijek','istra','zadar','x'][S.city]||'',kind=()=>'all';
 const where=()=>`<div class="opts" id="wc">${cities.map((c,i)=>`<button type="button" aria-pressed="${i==S.city}">${place(c)}</button>`).join('')}</div>`;
-const whereBind=()=>[...$('wc').children].forEach((b,i)=>b.onclick=()=>{setCity(i);S.ask=0;city();book(1)});
+const whereBind=()=>[...$('wc').children].forEach((b,i)=>b.onclick=()=>{setCity(i);S.step=1;city();book(1)});
 const setCity=i=>{S.city=i;if(!S.sub||cities.some(c=>c[0][0]==S.sub))S.sub=i<cities.length-1?cities[i][0][0]:''};
 const jobList=()=>jobs.map(j=>[j[0],L(j[1])]),jobText=()=>L(jobs.find(j=>j[0]==S.job)[1]);
 const extrasList=()=>[
@@ -304,22 +319,135 @@ const total=()=>picked().reduce((a,e)=>Array.isArray(e[3])?[a[0]+e[3][0],a[1]+e[
 const span=(a,k=1)=>a[0]==a[1]||a.length<2?money(a[0]*k):t(`${(a[0]*k).toLocaleString(LOC())} do ${money(a[1]*k)}`,`${(a[0]*k).toLocaleString(LOC())} to ${money(a[1]*k)}`);
 const tag=e=>e[3]=='free'?t('besplatno','free'):'+ '+span(e[3]);
 const price=()=>S.job=='buy'?0:here().p[0],payLink=()=>PAY;
-// The place is asked only when it is not known yet, or when the customer taps Change.
-const asking=()=>S.step==1&&price()&&(S.city<0||S.ask);
+const jobBuy=()=>S.job=='buy';
 const placeStep=back=>`<div class="step"><h3>${t('Gdje je nekretnina?','Where is the property?')}</h3>${where()}${back}</div>`;
 const farNote=()=>from()?`<p class="small">${t('Cijena ovisi o udaljenosti. Za otoke do kojih se ide trajektom osnovni pregled je 1.480 € + PDV. Točan iznos potvrđujemo prije dolaska.','The price depends on the distance. For islands you reach by ferry, the standard inspection is €1,480 + VAT. We confirm the exact amount before we come.')}</p>`:'';
-const exStep=back=>`<form class="step" id="xf"><h3>${t('Želite li nešto dodati?','Would you like to add anything?')}</h3><p class="at">${t('Lokacija','Location')}: <b>${L(cities[S.city][0])}</b><button type="button" class="back" id="chg">${t('Promijenite','Change')}</button></p>
-<div class="ex"><div class="tick base"><b>${t('Osnovni pregled','Standard inspection')}</b><strong>${from()+span(here().p)} + ${t('PDV','VAT')}</strong><span class="small">${t('Termovizija, mjerenje vlage, mala kamera za odvode i pregled građevinskih nedostataka, na primjer hidroizolacije. Rezultate dobivate usmeno.','Thermal imaging, moisture readings, a small drain camera and a check for building defects such as failed waterproofing. You get the results verbally.')}</span></div></div>${farNote()}
-${extrasList().map(e=>`<div class="ex"><label class="tick"><input type="checkbox" data-x="${e[0]}"><b>${e[1]}</b><strong id="p_${e[0]}"></strong><span class="small">${e[2]}</span></label></div>`).join('')}
-<p class="small">${t('Sve cijene su bez PDV-a. Ukupnu cijenu vidite prije plaćanja.','Prices don’t include VAT. You see the full price before you pay.')}</p>
-<button class="btn" id="xn">${w('next')}</button>${back}</form>`;
-function exUpd(){
- extrasList().forEach(e=>{const k=e[0],b=$('step').querySelector(`[data-x=${k}]`);b.checked=!!S.x[k];$('p_'+k).textContent=tag(e)})}
-function exBind(){const f=$('xf');
- f.querySelectorAll('[data-x]').forEach(b=>b.onchange=()=>{const k=b.dataset.x;S.x[k]=b.checked?1:0;exUpd()});
- $('chg').onclick=()=>{S.ask=1;book(1)};
- f.onsubmit=e=>{e.preventDefault();S.step=2;book(1)};exUpd()}
-const pick=k=>{S.job=k;S.err='';S.ask=0;S.step=1;book(1)};
+// Small line drawings for the service tiles, 24 by 24.
+const ICO={leak:'M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z',damp:'M4 3v18h16M8 17c0-3 3-3 3-6s3-3 3-6M14 17c0-2 2-2.5 2-5',floor:'M3 19h18M5 15h12a2 2 0 0 0 0-4H7a2 2 0 0 1 0-4h12',above:'M3 5h18v3H3zM8 12v2M12 12v5M16 12v2M9 21h6',roof:'M2 9h20M4 9v11h16V9M8 5c1-1 2-1 3 0s2 1 3 0 2-1 3 0',drain:'M3 6h8a4 4 0 0 1 4 4v8M3 11h6a1 1 0 0 1 1 1v6M8 21h9',defects:'M3 4h18v16H3zM13 4l-3 6 4 3-3 7',buy:'M4 11l8-7 8 7v9H4zM9 20v-6h6v6',unsure:'M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 18v.1M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z'};
+// What the picture shows for each service.
+const CAP={
+leak:['Voda iza pločica. Oko vidi suh zid, a termokamera hladniji trag.','Water behind the tiles. The eye sees a dry wall, the thermal camera sees a colder trace.'],
+damp:['Vlaga u podrumu. Vlagomjerom provjeravamo koliko je zid mokar.','Damp in the basement. The moisture meter shows how wet the wall is.'],
+floor:['Podno grijanje. Topla voda koja curi vidi se kao topla mrlja.','Underfloor heating. Leaking warm water shows up as a warm patch.'],
+above:['Voda dolazi odozgo. Pregledavamo oba stana.','Water coming from above. We inspect both flats.'],
+roof:['Voda na ravnom krovu i trag na zidu ispod njega.','Water on a flat roof and the trace on the wall below.'],
+drain:['Odvodnu cijev pregledavamo iznutra malom kamerom.','We look inside the drain pipe with a small camera.'],
+defects:['Pukotina u zidu i vlaga ispod nje.','A crack in the wall and the damp below it.'],
+buy:['Pregledavamo cijelu kuću, od podruma do krova.','We check the whole house, basement to roof.'],
+unsure:['Krećemo od termovizije i mjerenja vlage.','We start with thermal imaging and moisture readings.'],
+'':['Odaberite problem i pokazat ćemo vam gdje gledamo. Kuću možete okretati prstom.','Pick a problem to see where we look. Drag the house to turn it.']};
+const inCity=()=>[['u Zagrebu','in Zagreb'],['u Splitu','in Split'],['u Rijeci','in Rijeka'],['u Osijeku','in Osijek'],['u Istri','in Istria'],['u Zadru','in Zadar']][S.city];
+const exStep=()=>`<form class="step" id="xf" novalidate><div class="qh"><span>${t('Vaša ponuda','Your quote')}</span><button type="button" class="back" id="chg">${t('Promijenite mjesto','Change place')}</button></div><h3>${t('Vaš pregled','Your inspection')}${inCity()?' '+L(inCity()):''}</h3>
+<div class="v3"><canvas id="cv" role="img" aria-label="${t('Ilustracija kuće s mjestom problema','Illustration of a house showing the problem')}"></canvas><div class="tabs" id="tabs"><button type="button">${t('Golim okom','By eye')}</button><button type="button">${t('Termokamera','Thermal')}</button></div></div><p class="cap" id="cap" aria-live="polite"></p>
+<div class="pb"><div>${t('Vaša cijena','Your price')}<br><span id="dl"></span></div><div><output id="pr"></output><small id="pv"></small></div></div>
+<h4>${w('q0')}</h4><div id="jw"><div class="tiles" id="js">${jobList().map(j=>`<button type="button" data-k="${j[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[j[0]]}"/></svg>${j[1]}</button>`).join('')}</div><p class="err" id="jerr" role="alert" hidden style="margin-top:10px">${t('Prvo odaberite što pregledavamo.','First pick what you need checked.')}</p></div>
+<div id="paid" class="step" style="animation:none"><h4>${t('Dodajte po želji','Add if you like')}</h4>
+${extrasList().map(e=>`<div class="ex"><label class="sw"><span><b>${e[1]}</b><br><strong>${tag(e)}</strong></span><input type="checkbox" role="switch" data-x="${e[0]}"><span class="small">${e[2]}</span></label></div>`).join('')}
+<dl class="sum brk" id="brk"></dl>${farNote()}
+<button class="btn" id="xn">${t('Odaberite termin','Choose a time')}</button><p class="small">${t('Danas plaćate samo predujam od 50 €. Ako ne pronađemo curenje, ne plaćate.','Today you only pay the €50 deposit. If we don’t find the leak, you don’t pay.')}<a class="ast" href="#uvjeti" aria-label="${t('Uvjeti jamstva','Guarantee terms')}">*</a></p></div>
+<p id="byp" hidden>${w('noPriceP')}</p><a class="btn call" href="tel:${PHONE}">${t('Imate pitanje? Nazovite','Questions? Call us')}</a></form>`;
+let shown=0,ticker=0;
+function exUpd(from0){
+ const buy=jobBuy(),n=total()[0],d=n-shown;
+ $('js').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==S.job));
+ $('cap').textContent=L(CAP[S.job]);$('paid').hidden=buy;$('byp').hidden=!buy;$('pv').hidden=buy;
+ extrasList().forEach(e=>$('step').querySelector(`[data-x=${e[0]}]`).checked=!!S.x[e[0]]);
+ const show=v=>$('pr')&&($('pr').textContent=from()+money(Math.round(v))),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ cancelAnimationFrame(ticker);
+ if(buy)$('pr').textContent=t('Po dogovoru','On request');
+ else if(from0||!d||calm)show(n);
+ else{const a=shown,t0=performance.now(),go=q=>{const k=Math.min(1,(q-t0)/450);show(a+(n-a)*(1-(1-k)**3));if(k<1)ticker=requestAnimationFrame(go)};go(t0)}
+ $('dl').innerHTML=d&&!from0&&!buy?`<span class="chip">${d>0?'+':'−'} ${money(Math.abs(d))}</span>`:'';shown=n;
+ $('pv').textContent=`+ ${t('PDV','VAT')}`;
+ $('brk').innerHTML=`<dt>${t('Osnovni pregled','Standard inspection')}</dt><dd>${from()+span(here().p)}</dd><dd class="inc">${t('Termovizija, mjerenje vlage, mala kamera za odvode i pregled građevinskih nedostataka. Rezultate dobivate usmeno.','Thermal imaging, moisture readings, a small drain camera and a check for building defects. You get the results verbally.')}</dd>${picked().map(e=>`<dt>${e[1]}</dt><dd>${tag(e)}</dd>`).join('')}<dt>${t('PDV','VAT')} 25 %</dt><dd>${money(n*(VAT-1))}</dd><dt class="tt">${t('Ukupno s PDV-om','Total with VAT')}</dt><dd class="tt" id="tt">${from()+span(total(),VAT)}</dd>`}
+function exBind(){const f=$('xf'),v=house($('cv')),tb=[...$('tabs').children];let own=0,tm=0;
+ const mode=h=>{tb.forEach((b,i)=>b.setAttribute('aria-pressed',i==h));v.heat(h)};
+ tb.forEach((b,i)=>b.onclick=()=>{own=1;clearTimeout(tm);mode(i)});
+ // After a problem is picked, the picture moves there and then shows it through the thermal camera, until the customer uses the switch.
+ const look=()=>{v.go(S.job);clearTimeout(tm);if(!own){mode(0);if(['leak','damp','floor','above','roof'].includes(S.job))tm=setTimeout(()=>f.isConnected&&mode(1),1500)}};
+ $('js').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.job=b.dataset.k;$('jw').classList.remove('need');$('jerr').hidden=true;exUpd();look();if($('cv').getBoundingClientRect().top<0)toForm()});
+ f.querySelectorAll('[data-x]').forEach(b=>b.onchange=()=>{S.x[b.dataset.x]=b.checked?1:0;exUpd()});
+ $('chg').onclick=()=>{S.step=0;book(1)};
+ f.onsubmit=e=>{e.preventDefault();if(!S.job){$('jw').classList.add('need');$('jerr').hidden=false;const y=$('jw').getBoundingClientRect().top-130;scrollBy(0,y);$('js').children[0].focus({preventScroll:true});return}if(jobBuy())return;S.step=2;book(1)};
+ mode(0);exUpd(1);look()}
+// The cutaway house: a small 3D drawing on a canvas, with no library. x goes right, y up, z towards the viewer.
+// Every surface has a daylight colour and a temperature from 0 (cold) to 1 (hot), so it can be shown both ways.
+function house(cv){
+ const g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,D=4,M=.5;
+ const IR=[[9,6,42],[78,14,140],[182,24,126],[238,92,42],[255,180,30],[255,247,200]];
+ const iron=t=>{t=Math.max(0,Math.min(.999,t))*5;const i=t|0,f=t-i;return IR[i].map((v,k)=>v+(IR[i+1][k]-v)*f)};
+ // Where to look for each service: centre x, y, z, size, turn, and the spot to mark.
+ const V={'':[.2,1.9,2,1,-.38],unsure:[.2,1.9,2,1,-.38],buy:[.2,1.9,2,1.05,.36],leak:[-2.3,4.4,1,2,-.3,-2.2,4.4,0],damp:[-.8,-1.3,1,1.75,-.25,-1.2,-2,0],floor:[2.7,.8,2,1.9,.25,3,0,2.3],above:[-2.3,1.7,1,1.9,-.3,-1.6,1.9,0],roof:[2.6,2.2,2,1.8,-.25,3,3,1.9],drain:[5,-1.3,4,1.7,.12,6.7,-1.75,4],defects:[2.5,1.4,1,2.1,-.25,1.75,1.4,0]};
+ let c=[...V[S.job].slice(0,5)],to=c,h=0,hot=0,grow=1,job=S.job,drag=0,turn=0,W,H,u,ca,sa,cp,sp,raf=0,last=0,time=0,vis=1;
+ const pr=([x,y,z])=>{x-=c[0];y-=c[1];z-=c[2];const X=x*ca+z*sa,Z=z*ca-x*sa;return[W/2+X*u,H*.47-(y*cp-Z*sp)*u]};
+ const mix=(rgb,t,l=1)=>{const a=iron(t),q=.93+.07*l;return'rgb('+rgb.map((v,k)=>Math.round(v*l+(a[k]*q-v*l)*h))+')'};
+ const path=p=>{g.beginPath();p.forEach((q,i)=>{const[X,Y]=pr(q);i?g.lineTo(X,Y):g.moveTo(X,Y)})};
+ const face=(p,n,rgb,t)=>{const s=(n[2]*ca-n[0]*sa)*cp+n[1]*sp;if(s<=.001)return 0;path(p);g.closePath();g.fillStyle=g.strokeStyle=mix(rgb,t,.8+.12*n[1]+.2*Math.max(0,n[2])+.06*n[0]);g.lineWidth=.8;g.fill();g.stroke();return 1};
+ const box=(x,y,z,a,b,d,rgb,t)=>{const X=x+a,Y=y+b,Z=z+d;
+  face([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],[1,0,0],rgb,t);face([[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z]],[-1,0,0],rgb,t);face([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],[0,1,0],rgb,t);face([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],[0,0,1],rgb,t)};
+ // A soft patch on the back wall (flat=0) or on a floor (flat=1): its colour by eye, how visible it is, and its temperature.
+ const patch=(x,y,z,rx,ry,flat,rgb,eye,temp)=>{const base=temp>.5?.72:.5;for(let k=0;k<7;k++){const r=(1-k/8)*grow,p=[];for(let i=0;i<26;i++){const a=i/26*6.283,q=r*(1+.1*Math.sin(a*3+k*.3)+.07*Math.sin(a*5+1)),X=x+Math.cos(a)*rx*q,Y=Math.sin(a)*ry*q;p.push(flat?[X,y,z+Y]:[X,Math.max(y+Y,flat===0?LOW:-9),z])}
+  path(p);g.closePath();g.globalAlpha=(eye+(.34-eye)*h);g.fillStyle=mix(rgb,base+(temp-base)*(k/6));g.fill()}g.globalAlpha=1};
+ let LOW=-9;
+ const line=(p,rgb,t,wd,al=1)=>{path(p);g.globalAlpha=al;g.strokeStyle=mix(rgb,t);g.lineWidth=wd*u;g.lineJoin=g.lineCap='round';g.stroke();g.globalAlpha=1};
+ const drops=(x,z,a,b,n=3)=>{for(let i=0;i<n;i++){const k=(time*.55+i/n)%1,[X,Y]=pr([x+(i%2)*.28,a+(b-a)*k*k,z]),r=.12*u*Math.min(1,k*6);g.beginPath();g.moveTo(X,Y-r*2);g.quadraticCurveTo(X+r*1.3,Y,X,Y+r);g.quadraticCurveTo(X-r*1.3,Y,X,Y-r*2);g.fillStyle=mix([34,150,255],.08);g.fill()}};
+ const WALL=[238,243,252],TILE=[190,214,245],WOOD=[222,190,148],SLAB=[36,52,82],WHITE=[255,255,255],BLUE=[52,131,250],NAVY=[30,45,74],GREY=[196,205,222],WET=[70,110,165];
+ // One room: back wall, the side wall that faces us, floor, and the cut edge of the floor.
+ const room=(x,X,y,Y,wall,floor,tw,back,things)=>{
+  face([[x,y,0],[X,y,0],[X,Y,0],[x,Y,0]],[0,0,1],wall,tw);
+  face([[x,y,D],[X,y,D],[X,y,0],[x,y,0]],[0,1,0],floor,tw-.06);
+  LOW=y;back&&back();
+  face([[x,y,0],[x,Y,0],[x,Y,D],[x,y,D]],[1,0,0],wall,tw-.04);face([[X,y,0],[X,Y,0],[X,Y,D],[X,y,D]],[-1,0,0],wall,tw-.04);
+  things&&things();
+  face([[x,y-.2,D],[X,y-.2,D],[X,y,D],[x,y,D]],[0,0,1],SLAB,.32);
+  const e=sa>0?X:x;face([[e-.08,y,D],[e+.08,y,D],[e+.08,Y,D],[e-.08,Y,D]],[0,0,1],SLAB,.34)};
+ const win=(x,y,a,b)=>{face([[x-.1,y-.1,.01],[x+a+.1,y-.1,.01],[x+a+.1,y+b+.1,.01],[x-.1,y+b+.1,.01]],[0,0,1],WHITE,.5);face([[x,y,.02],[x+a,y,.02],[x+a,y+b,.02],[x,y+b,.02]],[0,0,1],[150,200,250],.3)};
+ function draw(){
+  ca=Math.cos(c[4]+turn);sa=Math.sin(c[4]+turn);cp=Math.cos(.2);sp=Math.sin(.2);u=Math.min(W/16,H/13.4)*c[3];
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,mix([205,224,252],.1));bg.addColorStop(1,mix([238,244,254],.2));g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const is=k=>job==k;
+  const base=()=>room(-5,5,-3,-.2,[214,222,236],[176,187,206],.5,()=>{if(is('damp'))patch(-1.2,-2.5,.02,2.6,1.5,0,WET,.13,.06)},()=>{
+   box(-4.4,-3,.5,.9,1.9,.9,WHITE,.8);line([[-3.95,-1.1,.95],[-3.95,-.2,.95]],BLUE,.85,.13);box(3,-3,.4,1.5,.7,1.2,WOOD,.5);box(3.2,-2.3,.6,1,.6,.8,WOOD,.52)});
+  const left=()=>room(-5,M,0,2.8,WALL,WOOD,.6,()=>{win(-4.2,1.2,1.3,1.1);if(is('above')){patch(-1.6,2,.02,1.2,.75,0,[176,140,86],.13,.05);patch(-1.6,.02,1.2,.9,.6,1,WET,.09,.08)}},()=>{
+   box(-4.7,0,.1,2.5,.95,.8,WHITE,.6);box(-4.7,.95,.1,2.5,.08,.85,NAVY,.58);box(-3.4,0,2.7,1.5,.75,.9,WOOD,.58);if(is('above'))drops(-1.6,1.2,2,.1)});
+  const right=()=>room(M,5,0,2.8,WALL,WOOD,.6,()=>{win(3,1.15,1.35,1.15);
+    if(is('roof'))patch(2,2,.02,1,.75,0,[176,140,86],.12,.06);
+    if(is('defects')){patch(1.8,.6,.02,.8,.9,0,WET,.12,.1);line([[1.85,2.3,.03],[1.6,1.9,.03],[1.95,1.5,.03],[1.65,1.1,.03],[1.8,.6,.03]],[60,70,90],.15,.07)}
+    if(is('floor')){const p=[];for(let i=0;i<7;i++){const X=1.2+i*.55;p.push([X,.02,i%2?3.6:.6],[X,.02,i%2?.6:3.6])}line(p,[52,131,250],.86,.11,.28+.6*h);patch(3,.03,2.3,1.15,.85,1,WET,.05,1)}},()=>{
+   if(is('defects'))box(3,0,1.4,1.6,.6,.9,BLUE,.66);else if(!is('floor')){box(1,0,1.9,2.5,.5,1.1,BLUE,.66);box(1,.5,1.9,2.5,.55,.35,BLUE,.66)}else box(1,0,.1,2.2,.5,.55,BLUE,.62);box(4.2,0,.3,.5,1.05,.5,WOOD,.6);if(is('roof'))drops(2,.3,1.9,.1)});
+  const top=()=>{face([[M,3,0],[5.15,3,0],[5.15,3,D+.1],[M,3,D+.1]],[0,1,0],[206,214,229],.3);
+   if(is('roof')){patch(3,3.02,1.9,1.35,1.1,1,[34,140,245],.17,.03)}
+   face([[M,2.8,D+.1],[5.15,2.8,D+.1],[5.15,3,D+.1],[M,3,D+.1]],[0,0,1],SLAB,.3);
+   line([[M,3.7,.1],[5,3.7,.1]],NAVY,.3,.07);for(let i=0;i<6;i++)line([[.6+i*.88,3,.1],[.6+i*.88,3.7,.1]],NAVY,.3,.06);
+   if(!is('roof')){box(3,3,1.2,1.2,.45,.8,WHITE,.36);box(1.1,3,.4,.6,.65,.6,BLUE,.34)}};
+  const up=()=>{room(-5,M,3,5.8,TILE,[236,241,250],.6,()=>{for(let i=1;i<4;i++)line([[-5,3+i*.7,.01],[M,3+i*.7,.01]],WHITE,.62,.03,.8);win(-.9,4.3,.9,.9);
+     if(is('leak')){patch(-2.2,4.15,.02,1.2,1.15,0,WET,.045,.04)}line([[-3.3,5.3,.05],[-3.3,4.3,.05],[-3.3,3.9,.05]],GREY,.7,.09)},()=>{
+    box(-4.8,3,.15,2.9,.75,1.3,WHITE,.62);face([[-4.6,3.76,.3],[-2.1,3.76,.3],[-2.1,3.76,1.3],[-4.6,3.76,1.3]],[0,1,0],[150,205,250],.7);box(-1.4,3,.2,.7,.55,.9,WHITE,.58);box(-1.4,3.55,.2,.7,.55,.3,WHITE,.58)});
+   face([[-5,5.8,0],[M,5.8,0],[-2.25,7.7,0]],[0,0,1],[226,233,246],.4);
+   const L1=[[-5.3,5.7,0],[-2.25,7.85,0],[-2.25,7.85,D+.2],[-5.3,5.7,D+.2]],R1=[[M+.3,5.7,0],[-2.25,7.85,0],[-2.25,7.85,D+.2],[M+.3,5.7,D+.2]],a=[-.58,.81,0],b=[.58,.81,0];
+   const one=(p,n)=>face(p,n,BLUE,.28)||face(p,n.map(v=>-v),[40,95,190],.36);sa>0?(one(R1,b),one(L1,a)):(one(L1,a),one(R1,b));
+   line([L1[3],L1[2],R1[3]],SLAB,.3,.16)};
+  base();
+  // The ground around the house, cut at the front.
+  for(const[x,X]of[[-8.5,-5],[5,8.5]]){face([[x,0,D],[X,0,D],[X,0,0],[x,0,0]],[0,1,0],[150,205,170],.3);face([[x,-4,D],[X,-4,D],[X,0,D],[x,0,D]],[0,0,1],[122,104,92],.14)}
+  face([[-5,-4,D],[5,-4,D],[5,-3.2,D],[-5,-3.2,D]],[0,0,1],[122,104,92],.14);
+  if(is('drain')){patch(6.7,-2.5,D+.02,1.25,.8,2,[40,110,200],.13,.04);line([[5,-1.3,D+.03],[8.5,-1.9,D+.03]],[232,237,246],.42,.62);line([[5,-1.3,D+.04],[8.5,-1.9,D+.04]],[150,165,190],.3,.36);line([[6.5,-1.3,D+.05],[6.75,-1.6,D+.05],[6.6,-1.8,D+.05],[6.85,-2.05,D+.05]],[20,30,47],.05,.07);drops(6.7,D+.06,-2,-3.3)}
+  sa>0?(right(),left()):(left(),right());sa>0?(top(),up()):(up(),top());
+  const m=V[job];if(m[5]!=null){const[X,Y]=pr(m.slice(5)),k=calm?.4:(time*.7)%1;g.lineWidth=2.5;for(const q of[k,(k+.5)%1]){g.globalAlpha=(1-q)*.9;g.strokeStyle=h>.5?'#fff':'#0b6cf0';g.beginPath();g.arc(X,Y,8+q*30,0,7);g.stroke()}g.globalAlpha=1}
+ }
+ const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0)};
+ // Runs only while the picture is on the screen, and stops once the form moves on.
+ const tick=n=>{raf=0;if(!cv.isConnected)return;const d=Math.min(.05,(n-last)/1000||.016);last=n;time+=d;
+  const e=calm?1:1-Math.exp(-d*4.5);c=c.map((v,i)=>v+(to[i]-v)*e);h+=(hot-h)*(calm?1:1-Math.exp(-d*5));grow+=(1-grow)*(calm?1:1-Math.exp(-d*2.2));if(!drag)turn*=calm?0:Math.exp(-d*.6);
+  if(W!=cv.clientWidth||H!=cv.clientHeight)size();if(W)draw();if(vis&&!calm)raf=requestAnimationFrame(tick)};
+ const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+ new IntersectionObserver(e=>{vis=e.at(-1).isIntersecting;if(vis)wake()}).observe(cv);if(calm)addEventListener('resize',wake);
+ cv.onpointerdown=e=>{drag=e.clientX-turn*160;try{cv.setPointerCapture(e.pointerId)}catch{}};
+ cv.onpointermove=e=>{if(drag){turn=Math.max(-.6-c[4],Math.min(.6-c[4],(e.clientX-drag)/160));wake()}};
+ cv.onpointerup=cv.onpointercancel=()=>{drag=0};
+ wake();
+ return{heat:v=>{hot=v;wake()},go:k=>{if(k!=job)grow=.15;job=k;to=V[k].slice(0,5);wake()}}}
+const pick=k=>{S.job=k;S.err='';S.step=S.city<0?0:1;book(1)};
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 // Free start times by place, worked out from the calendar. See automation/slots.mjs.
 let A=window.SNAP||null;
@@ -348,31 +476,36 @@ async function pay(trap){
  clearTimeout(tm);busy=0;
  // Never take money for a booking we did not receive.
  if(!ok){S.err='send';return book(1)}
+ // Kept in this tab only, so the thank-you page can show the booking.
+ try{sessionStorage.dcb=JSON.stringify({day:S.day,time:S.time,sub:S.sub})}catch{}
  S.err='';location.href=link+'?'+new URLSearchParams({client_reference_id:S.ref,prefilled_email:S.email,locale:S.lang||'en'})}
 function book(focus){
  const el=$('step'),call=`<a class="btn call" href="tel:${PHONE}">${w('call')}</a>`,back=S.step&&S.step<5?`<button type="button" class="back" id="bk">${w('back')}</button>`:'';$('bar').style.width=[20,40,60,80,95,100][S.step]+'%';
  const fld=(id,l,k,type,ac)=>`<div><label for="${id}">${l}</label><input type="${type}" id="${id}" autocomplete="${ac}" maxlength="120" required value="${esc(S[k])}"></div>`;
- if(S.step==0)el.innerHTML=`<div class="step"><h3>${w('q0')}</h3><div class="opts" id="js">${jobList().map(j=>`<button type="button" data-k="${j[0]}">${j[1]}</button>`).join('')}</div></div>`;
- if(S.step==1&&!price())el.innerHTML=`<div class="step"><h3>${w('noPrice')}</h3><p>${w('noPriceP')}</p>${call}${back}</div>`;
- else if(asking()){el.innerHTML=placeStep(back);whereBind()}
- else if(S.step==1)el.innerHTML=exStep(back);
+ if(S.step==0){el.innerHTML=placeStep('');whereBind()}
+ if(S.step==1)el.innerHTML=exStep();
  if(S.step==2)el.innerHTML=dayStep(back);
  if(S.step==3)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
  if(S.step==4){el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd><dt>${t('Osnovni pregled','Standard inspection')}</dt><dd>${from()+span(here().p)}</dd>${picked().map(e=>`<dt>${e[1]}</dt><dd>${tag(e)}</dd>`).join('')}<dt>${w('sPrice')}</dt><dd>${from()+span(total())} + ${t('PDV','VAT')}<br><span class="small">${from()+span(total(),VAT)} ${t('s PDV-om','incl. VAT')}</span></dd></dl>${farNote()}
 <div class="tot"><span>${w('dep')}</span><output>${money(DEPOSIT)}</output><span class="small">${w('depP')}</span></div>
 <div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
 ${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(DEPOSIT)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
- if(S.step==5)el.innerHTML=`<div class="step"><h3>${w('done')}</h3><p>${w('doneP')}</p>${call}</div>`;
- el.querySelectorAll('#js button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+ if(S.step==5){let b={};try{b=JSON.parse(sessionStorage.dcb||'{}')}catch{}
+  const z=n=>b.day.replace(/-/g,'')+'T'+pad(b.time+n)+'0000';
+  el.innerHTML=`<div class="step"><div class="okh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#128a4a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${w('done')}</h3></div><p>${w('doneP')}</p>${b.day?`<dl class="sum brk"><dt>${w('sDay')}</dt><dd>${dayText(b.day,1)}, ${b.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(b.sub)}</dd><dt>${w('dep')}</dt><dd>${money(DEPOSIT)}</dd></dl><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${esc(new URLSearchParams({action:'TEMPLATE',text:'DC Building Inspectors',dates:z(0)+'/'+z(1),ctz:'Europe/Zagreb',location:b.sub}))}">${t('Dodajte u kalendar','Add to your calendar')}</a>`:''}${call}</div>`}
  if($('xf'))exBind();
  if($('df')){cal();$('df').onsubmit=e=>{e.preventDefault();S.step=3;book(1)}}
- if($('bk'))$('bk').onclick=()=>{S.err='';if(S.ask)S.ask=0;else S.step--;book(1)};
+ if($('bk'))$('bk').onclick=()=>{S.err='';S.step--;book(1)};
  if($('go'))$('go').onclick=e=>{const v=$('hp').value;e.currentTarget.disabled=true;e.currentTarget.textContent=w('wait');pay(v)};
  if($('qf')){const f=$('qf'),ph=$('ph');
   f.oninput=()=>{S.sub=$('sub').value;S.name=$('nm').value;S.phone=ph.value;S.email=$('em').value;ph.setCustomValidity(ph.value.replace(/\D/g,'').length<8?w('badPh'):'')};f.oninput();
   f.onsubmit=e=>{e.preventDefault();S.step=4;book(1)}}
  // The steps differ in height, so bring the top of the form back into view on every step.
- if(focus){const h=el.querySelector('h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});scrollTo(0,scrollY+$('termin').getBoundingClientRect().top-16)}}
+ if(focus){const h=el.querySelector('h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});toForm()}}
+// A long way off, it jumps there like a new screen; close by, it glides.
+const toForm=()=>{const d=$('termin').getBoundingClientRect().top-16;scrollBy({top:d,behavior:Math.abs(d)>innerHeight*1.5?'instant':'smooth'})};
+// On phones the fixed buttons step aside while the form fills the screen. It has its own buttons.
+addEventListener('scroll',()=>{const r=$('termin').getBoundingClientRect();document.querySelector('.stick').classList.toggle('away',r.top<innerHeight*.35&&r.bottom>innerHeight*.6)},{passive:true});
 // Tap the reviews to pause them, tap again to go on.
 $('rw').onclick=()=>$('rw').classList.toggle('off');
 function render(){
