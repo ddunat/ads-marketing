@@ -87,7 +87,7 @@ details p{padding:0 18px 18px}
 footer{text-align:center}footer .in{display:grid;justify-items:center;gap:20px}
 footer .m{width:250px}footer p{font-size:15px}
 .stick{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;justify-content:center;padding:12px 16px 16px;background:var(--bg);border-top:1px solid var(--line)}
-.stick .btn:last-child{flex:0 1 380px}.stick{transition:transform .25s}@media(max-width:759px){.stick.away{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}}
+.stick .btn:last-child{flex:0 1 380px}.stick{transition:transform .25s}.stick.away{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
 .ex{border:1px solid var(--smoke);border-radius:14px;background:#fff;padding:12px 14px}.ex:has(input:checked){border-color:var(--blue)}
 .ex strong{color:#1f6fe8;white-space:nowrap}.ex .small{grid-column:1/-1;font-weight:400;line-height:1.45}
 .jobs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
@@ -133,6 +133,7 @@ footer .m{width:250px}footer p{font-size:15px}
 .chip{display:inline-block;margin-top:3px;font-size:13px;font-weight:700;background:var(--sky);color:var(--navy);border-radius:99px;padding:1px 9px;animation:pop .28s ease-out}
 /* While the build stages are being chosen, the house and the price stay at the top, so each switch is seen on the house. */
 .bld .v3{position:sticky;top:6px;z-index:3;box-shadow:0 0 0 10px var(--paper)}.bld .v3 canvas{height:clamp(130px,24vh,240px)}.bld .pb{top:calc(clamp(130px,24vh,240px) + 14px);box-shadow:0 0 0 6px var(--paper);z-index:3}
+.bld .ex input{scroll-margin:calc(clamp(130px,24vh,240px) + 110px) 0 96px}
 .step h4{margin:4px 0 -6px;font-size:17px;font-weight:700;letter-spacing:-.01em}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiles button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:84px;padding:9px 3px;border:1px solid var(--smoke);border-radius:12px;background:#fff;color:var(--navy);font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;transition:border-color .15s,background .15s}.tiles button:hover{border-color:var(--blue)}.tiles [aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#e3eefe}.tiles svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tiles [aria-pressed=true] svg{color:#1f6fe8}
 .need .tiles button{border-color:#c98a00}
