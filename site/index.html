@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>DC Building Inspectors</title>
-<meta name="claude:search" content="Mobile-first website for a Melbourne building inspection company. Visitors check their postcode, swipe through services with prices, move a slider to estimate inspection cost, and book with a 10% card deposit or call. Navy and bright blue brand colours with an illustrated inspector in a bucket hat. Also a trades landing page or lead-generation site.">
+<meta name="claude:search" content="Mobile-first website for a Melbourne building inspection company. Visitors check their postcode, swipe through services with prices, see a live quote with a 3D house that changes with their choices, and book with a 10% card deposit or call. Navy and bright blue brand colours with an illustrated inspector in a bucket hat. Also a trades landing page or lead-generation site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pre-purchase building and pest inspections from $550 and new-build stage inspections across Melbourne. Same-day report with photos.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
@@ -87,14 +87,22 @@ details p{padding:0 18px 18px}
 footer{text-align:center}footer .in{display:grid;justify-items:center;gap:20px}
 footer .m{width:250px}footer p{font-size:15px}
 .stick{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;justify-content:center;padding:12px 16px 16px;background:var(--bg);border-top:1px solid var(--line)}
-.stick .btn:last-child{flex:0 1 380px}
+.stick .btn:last-child{flex:0 1 380px}.stick{transition:transform .25s}@media(max-width:759px){.stick.away{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}}
+.ex{border:1px solid var(--smoke);border-radius:14px;background:#fff;padding:12px 14px}.ex:has(input:checked){border-color:var(--blue)}
+.ex strong{color:#1f6fe8;white-space:nowrap}.ex .small{grid-column:1/-1;font-weight:400;line-height:1.45}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.jobs a{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);color:inherit;text-decoration:none;display:flex;flex-direction:column}
+.jobs span{position:relative;display:block}.jobs img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.jobs svg{position:absolute;left:50%;top:78%;width:60px;height:60px;transform:translate(-50%,-50%);transition:transform .15s}.jobs a:hover svg{transform:translate(-50%,-50%) scale(1.08)}
+.jobs div{padding:14px;display:grid;gap:6px;flex:1;align-content:start}.jobs p{font-size:16px;line-height:1.4}.jobs b{color:var(--blue);font-size:16px}
 .btn.call{background:var(--sky);border-color:var(--sky);color:var(--navy)}.btn.call:hover{background:#5fd3ff}
 .sum{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px}.sum dt{color:#5b6577}.sum dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
-.box .tot output{font-size:46px}.tm{font-weight:600}.t3{grid-template-columns:repeat(3,1fr)}#cal{display:grid;gap:14px}.err{background:#fff3d6;border-radius:12px;padding:14px;font-weight:600}
+.box .tot output{font-size:46px}.box{overflow:clip;overflow-anchor:none}#book .q{align-items:start}.tm{font-weight:600}.t3{grid-template-columns:repeat(3,1fr)}#cal{display:grid;gap:14px}.err{background:#fff3d6;border-radius:12px;padding:14px;font-weight:600}
 .small{font-size:15px}.hp{position:absolute;left:-9999px}
 .step .btn[disabled]{opacity:.55;cursor:default}
 .tel{white-space:nowrap}
 @media(min-width:760px){
+.jobs{grid-template-columns:repeat(4,1fr);gap:18px}
 .hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}.hg .m{grid-column:2;grid-row:1/5;align-self:end;justify-self:center;width:min(100%,330px);margin-bottom:-52px}.hg h1,.hg p,.hg .chk{grid-column:1}.hg h1{align-self:end}.hg .chk{align-self:start}
 .hero::before{width:788px;border-width:84px;right:-120px;top:auto;bottom:-190px}
 .est,.q,.faq{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}.faq{align-items:start}
@@ -116,6 +124,23 @@ footer .m{width:250px}footer p{font-size:15px}
 .spl{position:fixed;z-index:99;width:0;height:0;pointer-events:none}.spl i{position:absolute;left:0;top:0;display:block;box-sizing:border-box;opacity:0}
 .spl .dr{width:22px;height:22px;background:#22c3ff;border:2.5px solid #141e2f;border-radius:0 50% 50% 50%}
 .spl .bt{width:12px;height:12px;background:#22c3ff;border:2px solid #141e2f;border-radius:50%}.spl .rg{width:92px;height:34px;border:3px solid #3483fa;border-radius:50%}
+/* The live quote */
+.qh{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;margin-bottom:-10px}
+.v3{position:relative;border-radius:16px;overflow:hidden;background:#dfe9fb}.v3 canvas{display:block;width:100%;height:clamp(200px,29vh,300px);touch-action:pan-y;cursor:grab}
+.tabs{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;padding:3px;border-radius:99px;background:#fff;box-shadow:0 2px 10px #141e2f2e}.tabs button{border:0;background:none;border-radius:99px;min-height:38px;padding:4px 14px;font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap;cursor:pointer}.tabs [aria-pressed=true]{background:var(--navy);color:#fff}
+#xf{gap:12px;margin-top:-12px}#xf h3{margin-top:-4px}.cap{margin:-6px 0 0;font-size:14px;line-height:1.4;min-height:2.8em;color:#48536a}
+.pb{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 16px}.pb output{font-size:30px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.pb div:last-child{text-align:right;line-height:1.15}.pb small{display:block;font-size:13px;opacity:.85}
+.chip{display:inline-block;margin-top:3px;font-size:13px;font-weight:700;background:var(--sky);color:var(--navy);border-radius:99px;padding:1px 9px;animation:pop .28s ease-out}
+/* While the build stages are being chosen, the house and the price stay at the top, so each switch is seen on the house. */
+.bld .v3{position:sticky;top:6px;z-index:3;box-shadow:0 0 0 10px var(--paper)}.bld .v3 canvas{height:clamp(130px,24vh,240px)}.bld .pb{top:calc(clamp(130px,24vh,240px) + 14px);box-shadow:0 0 0 6px var(--paper);z-index:3}
+.step h4{margin:4px 0 -6px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiles button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:84px;padding:9px 3px;border:1px solid var(--smoke);border-radius:12px;background:#fff;color:var(--navy);font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;transition:border-color .15s,background .15s}.tiles button:hover{border-color:var(--blue)}.tiles [aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#e3eefe}.tiles svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tiles [aria-pressed=true] svg{color:#1f6fe8}
+.need .tiles button{border-color:#c98a00}
+.sw{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:2px 12px;cursor:pointer}.sw input{appearance:none;width:48px;height:28px;margin:0;border-radius:99px;background:#aab2c2;position:relative;cursor:pointer;transition:background .15s}.sw input::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .15s}.sw input:checked{background:var(--blue)}.sw input:checked::before{transform:translateX(20px)}.sw .small{grid-column:1/-1;font-size:14px;margin-top:4px}
+.ex:has(input:checked){background:#e3eefe}.ex .sw strong{color:#175fd0}
+.brk{grid-template-columns:1fr auto;gap:8px 0;background:var(--cloud);border-radius:12px;padding:14px 16px}.brk dt{color:#48536a;padding-right:14px;line-height:1.35}.brk .inc{grid-column:1/-1;text-align:left;font-weight:400;font-size:14px;line-height:1.4;color:#48536a;margin-top:-6px}.brk .tt{color:var(--navy);font-weight:700;border-top:1px solid var(--smoke);padding-top:8px}
+.okh{display:flex;gap:14px;align-items:center}.okh svg{width:48px;height:48px;flex:none}
+@media(max-width:380px){.tiles{gap:6px}.tiles button{font-size:12.5px;letter-spacing:-.02em}.tabs button{padding:4px 11px;font-size:13px}.box{padding:16px}.pb{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -135,22 +160,17 @@ footer .m{width:250px}footer p{font-size:15px}
 <section class="band" id="services"><div class="in"><div class="hd"><h2><span class="b">Pick your</span> inspection.</h2><div class="nav"><button class="btn w" id="prev" aria-label="Previous service">←</button><button class="btn w" id="next" aria-label="Next service">→</button></div></div>
 <div class="car" id="car" tabindex="0" aria-label="Services"></div></div></section>
 
-<section class="band navy" id="price"><div class="in est"><div><h2><span class="b">Your cost</span> in ten seconds.</h2><p style="margin-top:16px">Tell us if you're buying or building, then move the slider. Then book your day with a 10% deposit.</p></div>
-<div class="pan">
-<div class="seg"><button type="button" id="tBuy" aria-pressed="false">Buying a home</button><button type="button" id="tBuild" aria-pressed="true">Building new</button></div>
-<div id="buildOpts"><label for="st">Stage inspections: <span id="stN"></span></label><input type="range" id="st" min="1" max="4" step="1" value="2"><p class="small" id="stL"></p>
-<label class="tick" for="pci" style="margin-top:10px"><input type="checkbox" id="pci" checked>Add the final handover (PCI) inspection</label></div>
-<div class="tot"><span id="totL"></span><output id="tot" for="st pci"></output><span class="small" id="totN"></span></div>
-<a class="btn" href="#book" id="useEst">Book this</a></div></div></section>
-
-<section class="band" id="book"><div class="in q"><div><h2><span class="b">Book</span> your inspection.</h2><p style="margin-top:16px">Choose the day, tell us where the property is and pay a 10% deposit by card. It comes off the final price.</p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(300px,62%);margin:18px auto 0"></div>
-<div class="box"><div class="bar"><i id="bar"></i></div><div id="step"></div></div></div></section>
+<section class="band navy" id="book"><div class="in q"><div><h2><span class="b">Book</span> your inspection.</h2><p style="margin-top:16px">See your price, choose the day and pay a 10% deposit by card. It comes off the final price.</p><img src="img/thumbs.webp" alt="" width="900" height="900" loading="lazy" style="width:min(300px,62%);margin:18px auto 0"></div>
+<div class="box" id="termin"><div class="bar"><i id="bar"></i></div><div id="step"></div></div></div></section>
 
 <section class="band" id="finds" style="background:var(--soft)"><div class="in"><h2><span class="b">What we found</span> near you.</h2><p style="margin-top:14px">Defects from our own Melbourne inspections. Pictures are illustrations.</p>
 <div class="finds" id="fl"></div>
 <p style="margin-top:28px"><a class="btn" href="https://img1.wsimg.com/blobby/go/a2aec5d5-79ec-4b4d-808d-c6fb7f8b5e6e/Sample%20Pre%20Purchase%20Building%20%26%20Timber%20Pest%20Rep.pdf">See a sample report</a></p></div></section>
 
-<section class="band" id="faq"><div class="in faq"><div><h2><span class="b">Good</span> questions.</h2><p style="margin-top:16px">Something else on your mind? Call <a href="tel:0483936872">0483 936 872</a>, 7 days, 7:30am to 9pm.</p></div><div>
+<section class="band" id="jobs"><div class="in"><h2><span class="b">Past</span> jobs.</h2><p style="margin-top:14px">Short videos from our Melbourne inspections. They open on Instagram.</p>
+<div class="jobs" id="vids"></div></div></section>
+
+<section class="band" id="faq" style="background:var(--soft)"><div class="in faq"><div><h2><span class="b">Good</span> questions.</h2><p style="margin-top:16px">Something else on your mind? Call <a href="tel:0483936872">0483 936 872</a>, 7 days, 7:30am to 9pm.</p></div><div>
 <details open><summary>When do I get the report?</summary><p>The same day as the inspection, with photos. It's guaranteed, or your money back.</p></details>
 <details><summary>How soon can you get there?</summary><p>Usually within 24 to 48 hours of your enquiry.</p></details>
 <details><summary>What does a pre-purchase inspection cover?</summary><p>Structure, roof, roof space and subfloor, wet areas, safety hazards and evidence of timber pests such as termites. We use thermal imaging, moisture meters and laser levels. It's a visual inspection, so we don't drill or damage surfaces.</p></details>
@@ -162,10 +182,10 @@ footer .m{width:250px}footer p{font-size:15px}
 </div></div></section>
 
 <footer class="band navy"><div class="in"><img class="m" src="img/badge.webp" alt="" width="900" height="900" loading="lazy"><h2><span class="b">Inspect confidently,</span> build fearlessly.</h2>
-<div class="acts" style="justify-content:center"><a class="btn" href="#book">Book your inspection</a><a class="btn call" href="tel:0483936872">Call 0483 936 872</a></div>
+<div class="acts" style="justify-content:center"><a class="btn" href="#termin">Book your inspection</a><a class="btn call" href="tel:0483936872">Call 0483 936 872</a></div>
 <p>Open 7 days, 7:30am to 9pm<br><a href="mailto:david@dcinspect.com.au">david@dcinspect.com.au</a></p>
 <p>Registered Building Practitioner DB-U 66182. Professional indemnity insured.</p></div></footer>
-<div class="stick"><a class="btn call" href="tel:0483936872">Call now</a><a class="btn" href="#book">Book your inspection</a></div>
+<div class="stick"><a class="btn call" href="tel:0483936872">Call now</a><a class="btn" href="#termin">Book your inspection</a></div>
 
 <script>
 {
@@ -176,10 +196,10 @@ const HOOK='https://hooks.zapier.com/hooks/catch/12617246/Zg8oTTVWL4kpxxCI/';
 // Prices as listed on dcinspect.com.au. Change them here and the whole page follows. RATE is the deposit share.
 const P={buy:550,stage:600,pci:695},RATE=.1;
 // Free times, refreshed from the Australian calendar. While it is empty the page asks people to call.
-const AVAIL='';
-// Stripe payment links for the deposit: buy, pci, and stages:handover such as 2:1.
+const AVAIL='https://raw.githubusercontent.com/ddunat/ads-marketing/free-times/au.json';
+// Stripe payment links for the deposit: buy, and stages:handover such as 2:1. Each has a fixed amount, so change them if a price changes.
 // A missing link means no booking is taken for it and people are asked to call.
-const PAY={};
+const PAY={'buy':'https://buy.stripe.com/eVqfZag5d73L8XZek39Ve00','0:1':'https://buy.stripe.com/14A9AM4mv3Rz0rt8ZJ9Ve01','1:0':'https://buy.stripe.com/5kQ5kwg5dfAh4HJ2Bl9Ve02','2:0':'https://buy.stripe.com/4gM5kw9GPewd2zBb7R9Ve03','3:0':'https://buy.stripe.com/4gM8wIbOXds97TV1xh9Ve04','4:0':'https://buy.stripe.com/6oUfZag5dbk17TV7VF9Ve05','1:1':'https://buy.stripe.com/8x27sE8CL5ZHeij6RB9Ve06','2:1':'https://buy.stripe.com/cNicMY06f9bTcab1xh9Ve07','3:1':'https://buy.stripe.com/6oU3cof1973Lgqr1xh9Ve08','4:1':'https://buy.stripe.com/eVqdR2g5dfAh1vxfo79Ve09'};
 const money=n=>'$'+n.toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const services=[
 ['prepurchase','Pre-purchase building and pest','Structure, roof, subfloor, wet areas and termites, checked before you commit.','From '+money(P.buy)],
@@ -194,43 +214,50 @@ const finds=[
 ['termites','Werribee','Termite barrier missing on a brand-new home, picked up when we re-inspected the frame.'],
 ['balcony','Tarneit','Loose balcony balustrades at final handover. The builder was told to refix them.']];
 $('fl').innerHTML=finds.map(f=>`<article><img src="img/${f[0]}.webp" alt="" width="800" height="600" loading="lazy"><div><h3>${f[1]}</h3><p>${f[2]}</p></div></article>`).join('');
+// Past jobs: image, title, text, Instagram reel. Real footage only.
+const past=[
+['shower','Shower leak','The leak test showed the waterproofing had failed.','CxfYTBwPhto'],
+['roof','Water at the roof edge','The capping stops short, so water gets into the wall.','Ddg38NYj7gT'],
+['damp','Hidden damp','The wall looks dry. The thermal camera shows it isn’t.','DdIwpmPAcS_'],
+['floor','Sloping floor','The digital level showed a 97 mm drop.','CynTYPqvipG']];
+$('vids').innerHTML=past.map(j=>`<a href="https://www.instagram.com/reel/${j[3]}/" target="_blank" rel="noopener"><span><img src="img/job-${j[0]}.webp" alt="" width="600" height="750" loading="lazy"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#3483fa" stroke="#fff" stroke-width="4"/><path d="M24 18 43 30 24 42z" fill="#fff"/></svg></span><div><h3>${j[1]}</h3><p>${j[2]}</p><b>Watch the video</b></div></a>`).join('');
 const move=d=>{const c=$('car');c.scrollBy({left:d*(c.firstElementChild.offsetWidth+18),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('car').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();move(e.key=='ArrowRight'?1:-1)}};
 
-let S={pc:'',asked:0,mode:'build',st:2,pci:true,step:0,job:'',est:'',day:'',time:0,more:0,name:'',phone:'',email:'',sub:'',ref:'',err:''};
+let S={pc:'',asked:0,x:{},look:'',step:0,job:'',day:'',time:0,more:0,name:'',phone:'',email:'',sub:'',ref:'',err:''};
 const names={3029:'Tarneit and Truganina',3030:'Werribee and Point Cook',3806:'Berwick',3810:'Pakenham',3977:'Cranbourne',3150:'Glen Waverley',3198:'Seaford',3020:'Sunshine',3340:'Bacchus Marsh',3429:'Sunbury',3931:'Mornington',3000:'the CBD'};
 const metro=n=>n>=3000&&n<=3207||n>=3335&&n<=3341||n>=3427&&n<=3429||n>=3750&&n<=3810||n>=3910&&n<=3944||n>=3975&&n<=3980;
 function answer(){
  if(!S.asked){$('ans').innerHTML='';return}
- const n=+S.pc,ok=/^\d{4}$/.test(S.pc);let h,p,b='<a class="btn w" href="#book">Book your inspection</a>';
+ const n=+S.pc,ok=/^\d{4}$/.test(S.pc);let h,p,b='<a class="btn" href="#termin">See your quote</a>';
  if(!ok){h='That needs four digits.';p='Try something like 3030.';b=''}
  else if(metro(n)){h='Yes! We cover '+(names[n]||S.pc)+'.';p='We can usually be there within 24 to 48 hours.'}
  else if(n>=3000&&n<4000){h='Give us a quick call.';p='You’re outside our usual Melbourne area, so we’ll check for you on 0483 936 872.';b='<a class="btn call" href="tel:'+PHONE+'">Call us</a>'}
  else{h='Sorry, that’s too far for us.';p='We inspect in and around Melbourne, Victoria.';b=''}
  $('ans').innerHTML=`<div class="ans"><b>${esc(h)}</b><span>${p}</span>${b}</div>`}
-$('chk').onsubmit=e=>{e.preventDefault();S.pc=$('pc').value.trim();S.asked=1;answer()};
+$('chk').onsubmit=e=>{e.preventDefault();S.pc=$('pc').value.trim();S.asked=1;answer();if(covered())place()};
 
-const stages=['Pre-slab','Frame','Lock-up','Fixing and waterproofing'];
-const estText=()=>S.mode=='buy'?'Pre-purchase building and pest':S.st+(S.st>1?' build stages':' build stage')+(S.pci?' + handover (PCI)':'');
-function est(){
- const buy=S.mode=='buy';$('tBuy').setAttribute('aria-pressed',buy);$('tBuild').setAttribute('aria-pressed',!buy);$('buildOpts').hidden=buy;
- $('st').value=S.st;$('pci').checked=S.pci;$('stN').textContent=S.st+' of 4';
- $('stL').textContent=S.st==4?'Pre-slab, frame, lock-up, and fixing with waterproofing.':'Choose any '+S.st+' from pre-slab, frame, lock-up, or fixing with waterproofing.';
- $('totL').textContent=estText();$('tot').textContent=(buy?'From ':'')+money(buy?P.buy:S.st*P.stage+(S.pci?P.pci:0));
- $('totN').textContent=buy?'Depends on the size and condition of the home.':money(P.stage)+' a stage'+(S.pci?', plus '+money(P.pci)+' for handover':'')+'.'}
-$('tBuy').onclick=()=>{S.mode='buy';est()};$('tBuild').onclick=()=>{S.mode='build';est()};
-$('st').oninput=e=>{S.st=+e.target.value;est()};$('pci').onchange=e=>{S.pci=e.target.checked;est()};
-$('useEst').onclick=()=>{S.job=S.mode;S.est=S.mode=='build'?S.st+':'+(+S.pci):'';S.err='';S.step=1;book()};
-
-const jobs={buy:'Pre-purchase building and pest',stage:'One build stage',pci:'Handover (PCI)',stages:'Several build stages',reno:'Renovating',dispute:'Building dispute'};
+const covered=()=>/^\d{4}$/.test(S.pc)&&metro(+S.pc);
+// Once we know the place, the quote opens straight away.
+const place=()=>{S.asked=1;$('pc').value=S.pc;answer();S.err='';S.step=1;book(1)};
+const jobs={buy:'Buying a home',build:'New build stages',pci:'Handover (PCI)',reno:'Renovating',dispute:'Building dispute',unsure:'Not sure yet'};
+// Build stages in the order they happen: key, name, what we look at.
+const stages=[
+['slab','Pre-slab','Before the concrete pour: formwork, steel mesh, membrane and pipes.'],
+['frame','Frame','Studs, bracing, tie-downs and roof trusses, before the walls are covered.'],
+['lock','Lock-up','Roof, outside walls, windows and doors.'],
+['fix','Fixing and waterproofing','Wet-area waterproofing, plaster, doors and cabinets.'],
+['pci','Handover (PCI)','Every defect listed before you make the final payment.']];
+const isBuild=()=>S.job=='build'||S.job=='pci',on=()=>isBuild()?stages.filter(x=>S.x[x[0]]):[];
+const key=()=>S.job=='buy'?'buy':on().filter(x=>x[0]!='pci').length+':'+(S.x.pci?1:0);
 const W={
 call:'Call now',back:'Back',next:'Next',wait:'Opening payment…',
 q0:'What do you need inspected?',
-noPrice:'We price this one by phone.',noPriceP:'It depends on the property and what you need. Call us and we’ll agree the price and the day.',
-q1:'Which day suits you?',time:'What time?',today:'Today',more:'More dates',full:'We have no free times near that postcode right now. Please call us.',noCal:'We can’t show the free times right now. Call us and we’ll find one.',gone:'That time has just been taken and nothing was charged. Go back and pick another.',later:'Need a weekend, a later date, or it’s urgent? Call 0483 936 872.',
+noPriceP:'It depends on the property and what you need. Call us and we’ll agree the price and the day.',
+q1:'Which day suits you?',time:'What time?',more:'More dates',full:'We have no free times near that postcode right now. Please call us.',noCal:'We can’t show the free times right now. Call us and we’ll find one.',gone:'That time has just been taken and nothing was charged. Go back and pick another.',later:'Need a weekend, a later date, or it’s urgent? Call 0483 936 872.',
 q2:'Where are we going?',sub:'Property address',nm:'Your name',ph:'Your mobile',em:'Your email',badPh:'Please enter your full phone number.',
-q3:'Check and pay the deposit.',sJob:'Inspection',sDay:'Day',sSub:'Property',sPrice:'Price',
+q3:'Check and pay the deposit.',sJob:'Inspection',sDay:'Day',sSub:'Property',sPrice:'Total',
 dep:'10% deposit',depP:'It comes off the final price.',pay:'Pay',
 terms:'You pay by card through Stripe. We confirm your booking after payment. If we can’t offer you a time, you get the full deposit back. <a href="https://dcinspect.com.au/privacy-policy">Privacy policy</a>',
 off:'Card payment isn’t switched on yet. Please call us to book.',
@@ -238,26 +265,155 @@ send:'The booking didn’t go through and nothing was charged. Try again or call
 done:'Thank you, your deposit is paid.',doneP:'Your booking confirmation is coming by email.'};
 const w=k=>W[k],LOC=()=>'en-AU';
 const area=()=>/^3\d{3}$/.test(S.pc)?S.pc:'',kind=()=>S.job=='buy'?'buy':'build';
-const where=()=>`<div><label for="bpc">Property postcode</label><input type="text" id="bpc" inputmode="numeric" maxlength="4" autocomplete="postal-code" value="${esc(S.pc)}"></div>`;
-const whereBind=()=>{$('bpc').oninput=e=>{S.pc=$('pc').value=e.target.value.trim();cal()}};
-const jobList=()=>Object.entries(jobs);
-const jobText=()=>{if(!S.est)return jobs[S.job];const [n,p]=S.est.split(':');return n+(n>1?' build stages':' build stage')+(+p?' + handover (PCI)':'')};
-const price=()=>{if(S.est){const [n,p]=S.est.split(':');return n*P.stage+p*P.pci}return P[S.job]||0};
-const priceText=()=>(S.job=='buy'?'from ':'')+money(price()),payLink=()=>PAY[S.est||S.job];
-// Several stages are chosen with the slider, so send people there.
-const pick=k=>{if(k=='stages'){S.mode='build';est();$('price').scrollIntoView();return}S.job=k=='stage'?'build':k;S.est=k=='stage'?'1:0':'';S.err='';S.step=1;book(1)};
+// Small line drawings for the service tiles, 24 by 24.
+const ICO={buy:'M4 11l8-7 8 7v9H4zM9 20v-6h6v6',build:'M3 20h18M5 20V9M12 20V9M19 20V9M5 9h14M5 9l7-5 7 5M5 15h14',pci:'M6 4h12v17H6zM9 4V2.5h6V4M9 12l2 2 4-4M9 18h6',reno:'M14 5l5 5M4 20l9-9M12.500 3.500l8 8-3 3-8-8zM4 20l3 .5',dispute:'M12 4v16M7 20h10M4 8h16M4 8l-2 6h5zM20 8l-3 6h5z',unsure:'M9 9a3 3 0 1 1 4.5 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18v.1M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19z'};
+// What the picture shows.
+const CAP={buy:'Cracks, hidden damp and termites. The thermal camera shows what the eye can’t.',slab:'Pre-slab. We check the mesh, membrane, formwork and pipes before the concrete covers them.',frame:'Frame. We check the studs, bracing, tie-downs and roof trusses.',lock:'Lock-up. Roof, outside walls, windows and doors are in.',fix:'Fixing. We check the waterproofing before the tiles go on.',pci:'Handover. Cracks, loose balustrades and unfinished work, listed for your builder to fix.','':'Pick what you need to see where we look. Drag the house to turn it.'};
+const view=()=>S.job=='buy'?'buy':isBuild()?S.look:'';
+const total=()=>S.job=='buy'?P.buy:on().reduce((a,x)=>a+(x[0]=='pci'?P.pci:P.stage),0),priced=()=>S.job=='buy'||isBuild();
+const from=()=>S.job=='buy'?'from ':'',payLink=()=>PAY[key()];
+const jobText=()=>S.job=='buy'?'Pre-purchase building and pest':on().map(x=>x[1]).join(', ');
+const place0=()=>`<form class="step" id="wf" novalidate><h3>Where is the property?</h3><div><label for="bpc">Postcode</label><input type="text" id="bpc" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="3030" value="${esc(S.pc)}"></div><p class="err" id="perr" role="alert" hidden></p><button class="btn">See your quote</button></form>`;
+const placeBind=()=>$('wf').onsubmit=e=>{e.preventDefault();S.pc=$('bpc').value.trim();if(covered())return place();$('perr').hidden=false;$('perr').innerHTML=/^\d{4}$/.test(S.pc)?`That’s outside our usual Melbourne area. Call us on <a href="tel:${PHONE}">0483 936 872</a> and we’ll check for you.`:'That needs four digits, like 3030.'};
+const exStep=()=>`<form class="step" id="xf" novalidate><div class="qh"><span>Your quote</span><button type="button" class="back" id="chg">Change postcode</button></div><h3>Your inspection in ${esc(names[S.pc]||S.pc)}</h3>
+<div class="v3"><canvas id="cv" role="img" aria-label="Illustration of a house showing where we look"></canvas><div class="tabs" id="tabs"><button type="button">By eye</button><button type="button">Thermal</button></div></div><p class="cap" id="cap" aria-live="polite"></p>
+<div class="pb"><div>Your price<br><span id="dl"></span></div><div><output id="pr"></output><small id="pv"></small></div></div>
+<h4>${w('q0')}</h4><div id="jw"><div class="tiles" id="js">${Object.entries(jobs).map(j=>`<button type="button" data-k="${j[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[j[0]]}"/></svg>${j[1]}</button>`).join('')}</div><p class="err" id="jerr" role="alert" hidden style="margin-top:10px"></p></div>
+<div id="stg" class="step" style="animation:none"><h4>Choose your inspections</h4>
+${stages.map(e=>`<div class="ex"><label class="sw"><span><b>${e[1]}</b><br><strong>+ ${money(e[0]=='pci'?P.pci:P.stage)}</strong></span><input type="checkbox" role="switch" data-x="${e[0]}"><span class="small">${e[2]}</span></label></div>`).join('')}</div>
+<div id="paid" class="step" style="animation:none"><dl class="sum brk" id="brk"></dl><p class="small" id="pn"></p>
+<button class="btn" id="xn">Choose a time</button><p class="small">Today you only pay the 10% deposit. You get the report the same day as the inspection, or your money back.</p></div>
+<p id="byp" hidden>${w('noPriceP')}</p><a class="btn call" href="tel:${PHONE}">Questions? Call us</a></form>`;
+let shown=0,ticker=0;
+function exUpd(from0){
+ const no=!priced(),call=no&&!!S.job,n=total(),d=n-shown;
+ $('js').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==S.job));
+ $('cap').textContent=CAP[view()];$('stg').hidden=!isBuild();$('xf').classList.toggle('bld',isBuild());$('paid').hidden=call;$('byp').hidden=!call;$('brk').hidden=!n;$('tabs').hidden=['slab','frame','lock'].includes(view());
+ stages.forEach(e=>$('stg').querySelector(`[data-x=${e[0]}]`).checked=!!S.x[e[0]]);
+ const show=v=>$('pr')&&($('pr').textContent=from()+money(Math.round(v))),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ cancelAnimationFrame(ticker);
+ if(no)$('pr').textContent=call?'On request':'From '+money(P.buy);
+ else if(from0||!d||calm)show(n);
+ else{const a=shown,t0=performance.now(),go=q=>{const k=Math.min(1,(q-t0)/450);show(a+(n-a)*(1-(1-k)**3));if(k<1)ticker=requestAnimationFrame(go)};go(t0)}
+ $('dl').innerHTML=d&&!from0&&!no&&shown?`<span class="chip">${d>0?'+':'−'} ${money(Math.abs(d))}</span>`:'';shown=no?0:n;
+ $('pv').textContent=!no&&n?money(n*RATE)+' deposit today':'';
+ $('brk').innerHTML=(S.job=='buy'?`<dt>Pre-purchase building and pest</dt><dd>From ${money(P.buy)}</dd><dd class="inc">Structure, roof, subfloor, wet areas and termites, with thermal imaging and moisture meters.</dd>`:on().map(e=>`<dt>${e[1]}</dt><dd>${money(e[0]=='pci'?P.pci:P.stage)}</dd>`).join(''))+`<dt class="tt">Total</dt><dd class="tt" id="tt">${from()+money(n)}</dd><dt>10% deposit today</dt><dd>${money(n*RATE)}</dd>`;
+ $('pn').textContent=S.job=='buy'?'The final price depends on the size and condition of the home. We confirm it before we come.':on().length>1?'You pick the day of the first inspection now. We book the others with you as the build moves along.':'';$('pn').hidden=!$('pn').textContent}
+function exBind(){const f=$('xf'),v=house($('cv'),view()),tb=[...$('tabs').children];let own=0,tm=0;
+ const mode=h=>{tb.forEach((b,i)=>b.setAttribute('aria-pressed',i==h));v.heat(h)};
+ tb.forEach((b,i)=>b.onclick=()=>{own=1;clearTimeout(tm);mode(i)});
+ // A home for sale is shown through the thermal camera after a moment, until the customer uses the switch.
+ const look=()=>{const k=view();v.go(k);clearTimeout(tm);if(['slab','frame','lock'].includes(k))v.heat(0);else if(!own){mode(0);if(k=='buy')tm=setTimeout(()=>f.isConnected&&mode(1),2200)}};
+ const ok=()=>{$('jw').classList.remove('need');$('jerr').hidden=true};
+ $('js').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k!=S.job){S.x=k=='build'?{slab:1}:k=='pci'?{pci:1}:{};S.look=k=='build'?'slab':k=='pci'?'pci':''}S.job=k;ok();exUpd();look();if($('cv').getBoundingClientRect().top<0)toForm()});
+ f.querySelectorAll('[data-x]').forEach(b=>b.onchange=()=>{const k=b.dataset.x;S.x[k]=b.checked?1:0;S.look=b.checked?k:on().at(-1)?.[0]||'';ok();exUpd();look()});
+ $('chg').onclick=()=>{S.step=0;book(1)};
+ f.onsubmit=e=>{e.preventDefault();if(!S.job||isBuild()&&!on().length){$('jw').classList.add('need');$('jerr').textContent=S.job?'Choose at least one inspection.':'First pick what you need inspected.';$('jerr').hidden=false;const y=$('jw').getBoundingClientRect().top-130;scrollBy(0,y);$('js').children[0].focus({preventScroll:true});return}if(!priced())return;S.step=2;book(1)};
+ mode(0);exUpd(1);look()}
+// The cutaway house: a small 3D drawing on a canvas, with no library. x goes right, y up, z towards the viewer.
+// Every surface has a daylight colour and a temperature from 0 (cold) to 1 (hot), so it can be shown both ways.
+function house(cv,k0){
+ const g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,D=4,M=.5;
+ const IR=[[9,6,42],[78,14,140],[182,24,126],[238,92,42],[255,180,30],[255,247,200]];
+ const iron=t=>{t=Math.max(0,Math.min(.999,t))*5;const i=t|0,f=t-i;return IR[i].map((v,k)=>v+(IR[i+1][k]-v)*f)};
+ // Where to look: centre x, y, z, size, turn, tilt.
+ const V={'':[.2,2.2,2,1,-.38,.2],buy:[.1,2.6,2,1,-.34,.2],slab:[0,-.2,2,1.15,-.38,.6],frame:[0,3.3,2,1,-.36,.2],lock:[0,3.3,2,1,.34,.2],fix:[-2.2,4.3,1,1.95,-.3,.2],pci:[.1,3.2,2,1.02,-.34,.2]};
+ // The spots to mark.
+ const P={'':[],buy:[[1.75,1.4,0],[-1.35,1.1,0],[-3,-.7,4]],slab:[[-2.9,.7,1.4],[3.4,-.1,2.6]],frame:[[-2.25,6.6,0],[2.7,1.4,0]],lock:[[3.6,1.7,0],[1,3,2]],fix:[[-3.6,3.1,1.6]],pci:[[1.75,1.4,0],[4,3.6,.1],[-1.1,4.8,0]]};
+ // How far the house is built: 1 before the slab, 2 frame, 3 lock-up, 4 fixing, 5 finished.
+ const LV={slab:1,frame:2,lock:3,fix:4};
+ let c=[...V[k0]],to=c,h=0,hot=0,grow=1,job=k0,drag=0,turn=0,W,H,u,ca,sa,cp,sp,raf=0,last=0,time=0,vis=1;
+ const pr=([x,y,z])=>{x-=c[0];y-=c[1];z-=c[2];const X=x*ca+z*sa,Z=z*ca-x*sa;return[W/2+X*u,H*.47-(y*cp-Z*sp)*u]};
+ const mix=(rgb,t,l=1)=>{const a=iron(t),q=.93+.07*l;return'rgb('+rgb.map((v,k)=>Math.round(v*l+(a[k]*q-v*l)*h))+')'};
+ const path=p=>{g.beginPath();p.forEach((q,i)=>{const[X,Y]=pr(q);i?g.lineTo(X,Y):g.moveTo(X,Y)})};
+ const face=(p,n,rgb,t)=>{const s=(n[2]*ca-n[0]*sa)*cp+n[1]*sp;if(s<=.001)return 0;path(p);g.closePath();g.fillStyle=g.strokeStyle=mix(rgb,t,.8+.12*n[1]+.2*Math.max(0,n[2])+.06*n[0]);g.lineWidth=.8;g.fill();g.stroke();return 1};
+ const box=(x,y,z,a,b,d,rgb,t)=>{const X=x+a,Y=y+b,Z=z+d;
+  face([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],[1,0,0],rgb,t);face([[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z]],[-1,0,0],rgb,t);face([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],[0,1,0],rgb,t);face([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],[0,0,1],rgb,t)};
+ // A soft patch on the back wall (flat=0) or on a floor (flat=1): its colour by eye, how visible it is, and its temperature.
+ const patch=(x,y,z,rx,ry,flat,rgb,eye,temp)=>{const base=temp>.5?.72:.5;for(let k=0;k<7;k++){const r=(1-k/8)*grow,p=[];for(let i=0;i<26;i++){const a=i/26*6.283,q=r*(1+.1*Math.sin(a*3+k*.3)+.07*Math.sin(a*5+1)),X=x+Math.cos(a)*rx*q,Y=Math.sin(a)*ry*q;p.push(flat?[X,y,z+Y]:[X,Math.max(y+Y,flat===0?LOW:-9),z])}
+  path(p);g.closePath();g.globalAlpha=(eye+(.34-eye)*h);g.fillStyle=mix(rgb,base+(temp-base)*(k/6));g.fill()}g.globalAlpha=1};
+ let LOW=-9;
+ const line=(p,rgb,t,wd,al=1)=>{path(p);g.globalAlpha=al;g.strokeStyle=mix(rgb,t);g.lineWidth=wd*u;g.lineJoin=g.lineCap='round';g.stroke();g.globalAlpha=1};
+ const WALL=[238,243,252],TILE=[190,214,245],WOOD=[222,190,148],SLAB=[36,52,82],WHITE=[255,255,255],BLUE=[52,131,250],NAVY=[30,45,74],GREY=[196,205,222],WET=[70,110,165];
+ // One room: back wall, the side wall that faces us, floor, and the cut edge of the floor.
+ const room=(x,X,y,Y,wall,floor,tw,back,things)=>{
+  face([[x,y,0],[X,y,0],[X,Y,0],[x,Y,0]],[0,0,1],wall,tw);
+  face([[x,y,D],[X,y,D],[X,y,0],[x,y,0]],[0,1,0],floor,tw-.06);
+  LOW=y;back&&back();
+  face([[x,y,0],[x,Y,0],[x,Y,D],[x,y,D]],[1,0,0],wall,tw-.04);face([[X,y,0],[X,Y,0],[X,Y,D],[X,y,D]],[-1,0,0],wall,tw-.04);
+  things&&things();
+  face([[x,y-.2,D],[X,y-.2,D],[X,y,D],[x,y,D]],[0,0,1],SLAB,.32);
+  const e=sa>0?X:x;face([[e-.08,y,D],[e+.08,y,D],[e+.08,Y,D],[e-.08,Y,D]],[0,0,1],SLAB,.34)};
+ const win=(x,y,a,b)=>{face([[x-.1,y-.1,.01],[x+a+.1,y-.1,.01],[x+a+.1,y+b+.1,.01],[x-.1,y+b+.1,.01]],[0,0,1],WHITE,.5);face([[x,y,.02],[x+a,y,.02],[x+a,y+b,.02],[x,y+b,.02]],[0,0,1],[150,200,250],.3)};
+ const STUD=[214,170,110],SOIL=[122,104,92];
+ const left=(f)=>room(-5,M,0,2.8,WALL,f?WOOD:GREY,.6,()=>{win(-4.2,1.2,1.3,1.1);if(job=='buy')patch(-1.35,1.05,.02,1.15,.95,0,[176,140,86],.09,.02)},()=>{if(!f)return;
+   box(-4.7,0,.1,2.5,.95,.8,WHITE,.6);box(-4.7,.95,.1,2.5,.08,.85,NAVY,.58);if(f>1)box(-3.4,0,2.7,1.5,.75,.9,WOOD,.58)});
+ const right=(f)=>room(M,5,0,2.8,WALL,f?WOOD:GREY,.6,()=>{win(3,1.15,1.35,1.15);if(job=='buy'||job=='pci')line([[1.85,2.3,.03],[1.6,1.9,.03],[1.95,1.5,.03],[1.65,1.1,.03],[1.8,.6,.03]],[60,70,90],.15,.07)},()=>{if(f<2)return;
+   box(2.6,0,1.9,2,.5,1.1,BLUE,.66);box(2.6,.5,1.9,2,.55,.35,BLUE,.66);box(4.2,0,.3,.5,1.05,.5,WOOD,.6)});
+ const top=(f)=>{face([[M,3,0],[5.15,3,0],[5.15,3,D+.1],[M,3,D+.1]],[0,1,0],[206,214,229],.3);
+  face([[M,2.8,D+.1],[5.15,2.8,D+.1],[5.15,3,D+.1],[M,3,D+.1]],[0,0,1],SLAB,.3);if(!f)return;
+  // One loose balustrade at the handover.
+  const x=job=='pci'?.35:0;line([[M,3.7,.1],[3.2,3.7,.1],[5,3.7-x,.1+x]],NAVY,.3,.07);for(let i=0;i<6;i++)line([[.6+i*.88,3,.1],[.6+i*.88+(i>3?x*.5:0),3.7-(i>3?x*.8:0),.1]],NAVY,.3,.06);box(1.1,3,1.4,.6,.65,.6,BLUE,.34)};
+ const up=(f)=>{room(-5,M,3,5.8,f?TILE:WALL,f?[236,241,250]:GREY,.6,()=>{if(f)for(let i=1;i<4;i++)line([[-5,3+i*.7,.01],[M,3+i*.7,.01]],WHITE,.62,.03,.8);win(-.9,4.3,.9,.9);
+    if(job=='fix')face([[-4.9,3,.03],[-2.3,3,.03],[-2.3,5.2,.03],[-4.9,5.2,.03]],[0,0,1],[60,140,235],.45);
+    if(job=='pci')patch(-1.7,4.7,.02,.45,.4,0,[120,90,60],.1,.35);if(f)line([[-3.3,5.3,.05],[-3.3,4.3,.05],[-3.3,3.9,.05]],GREY,.7,.09)},()=>{if(!f)return;
+    if(job=='fix'){face([[-4.9,3.02,.1],[-2.3,3.02,.1],[-2.3,3.02,2.6],[-4.9,3.02,2.6]],[0,1,0],[60,140,235],.42);line([[-3.75,3.05,1.6],[-3.45,3.05,1.6]],NAVY,.3,.22)}
+    else{box(-4.8,3,.15,2.9,.75,1.3,WHITE,.62);face([[-4.6,3.76,.3],[-2.1,3.76,.3],[-2.1,3.76,1.3],[-4.6,3.76,1.3]],[0,1,0],[150,205,250],.7)}
+    box(-1.4,3,.2,.7,.55,.9,WHITE,.58);box(-1.4,3.55,.2,.7,.55,.3,WHITE,.58)});
+  face([[-5,5.8,0],[M,5.8,0],[-2.25,7.7,0]],[0,0,1],[226,233,246],.4);
+  const L1=[[-5.3,5.7,0],[-2.25,7.85,0],[-2.25,7.85,D+.2],[-5.3,5.7,D+.2]],R1=[[M+.3,5.7,0],[-2.25,7.85,0],[-2.25,7.85,D+.2],[M+.3,5.7,D+.2]],a=[-.58,.81,0],b=[.58,.81,0];
+  const one=(p,n)=>face(p,n,BLUE,.28)||face(p,n.map(v=>-v),[40,95,190],.36);sa>0?(one(R1,b),one(L1,a)):(one(L1,a),one(R1,b));
+  line([L1[3],L1[2],R1[3]],SLAB,.3,.16)};
+ // Timber frame: back walls, the outer side walls, the upper floor and the roof trusses.
+ const studs=()=>{const b=(p,q,w=.13)=>line([p,q],STUD,.5,w);
+  const wall=(x,X,y,Y)=>{b([x,y,0],[X,y,0]);b([x,Y,0],[X,Y,0]);for(let i=x;i<=X+.01;i+=(X-x)/Math.round((X-x)/.62))b([i,y,0],[i,Y,0],.1);b([x,y,0],[x+1.7,Y,0],.07)};
+  const side=(x,y,Y)=>{b([x,y,0],[x,y,D]);b([x,Y,0],[x,Y,D]);for(let i=0;i<=6;i++)b([x,y,D*i/6],[x,Y,D*i/6],.1)};
+  wall(-5,M,0,2.8);wall(M,5,0,2.8);wall(-5,M,3,5.8);side(sa>0?-5:5,0,2.8);side(sa>0?5:-5,0,2.8);side(M,0,2.8);
+  for(let i=0;i<=8;i++)b([-5,2.9,D*i/8],[5,2.9,D*i/8],.12);b([-5,2.9,D],[5,2.9,D],.16);side(-5,3,5.8);side(M,3,5.8);
+  for(let i=0;i<=5;i++){const z=D*i/5;b([-5.3,5.75,z],[-2.25,7.8,z]);b([-2.25,7.8,z],[M+.3,5.75,z]);b([-5,5.8,z],[M,5.8,z]);b([-2.25,5.8,z],[-2.25,7.8,z],.08);b([-3.6,5.8,z],[-2.25,7.8,z],.07);b([-.9,5.8,z],[-2.25,7.8,z],.07)}};
+ function draw(){
+  ca=Math.cos(c[4]+turn);sa=Math.sin(c[4]+turn);cp=Math.cos(c[5]);sp=Math.sin(c[5]);u=Math.min(W/16,H/13.4)*c[3];
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,mix([205,224,252],.1));bg.addColorStop(1,mix([238,244,254],.2));g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const lv=LV[job]||5;
+  // The ground, cut at the front.
+  face([[-8.5,0,0],[8.5,0,0],[8.5,0,-3],[-8.5,0,-3]],[0,1,0],[150,205,170],.3);
+  if(job=='buy'){face([[-5,-4,D],[5,-4,D],[5,-1.4,D],[-5,-1.4,D]],[0,0,1],SOIL,.14);
+   // An older home on stumps, with a termite trail in the subfloor.
+   room(-5,5,-1.4,-.2,[92,80,74],[122,104,92],.22,0,()=>{for(const x of[-4,-1.6,.8,3.2])box(x,-1.4,2.6,.35,1.2,.35,GREY,.24)});line([[-3.2,-1.4,3.1],[-3.05,-1.1,3.1],[-3.2,-.8,3.1],[-3,-.45,3.1],[-3.1,-.2,3.1]],[92,52,24],.8,.13)}
+  else{face([[-5,-4,D],[5,-4,D],[5,-.6,D],[-5,-.6,D]],[0,0,1],SOIL,.14);face([[-5,-.6,D],[5,-.6,D],[5,0,D],[-5,0,D]],[0,0,1],lv<2?STUD:[200,206,216],.34)}
+  for(const[x,X]of[[-8.5,-5],[5,8.5]]){face([[x,0,D],[X,0,D],[X,0,0],[x,0,0]],[0,1,0],[150,205,170],.3);face([[x,-4,D],[X,-4,D],[X,0,D],[x,0,D]],[0,0,1],SOIL,.14)}
+  if(lv<3)face([[-5,0,D],[5,0,D],[5,0,0],[-5,0,0]],[0,1,0],lv<2?[96,150,214]:[206,211,220],.36);
+  if(lv<2){for(let i=1;i<20;i++)line([[-5+i*.5,.05,.1],[-5+i*.5,.05,D-.1]],[70,80,100],.3,.045);for(let i=1;i<8;i++)line([[-4.9,.05,i*.5],[4.9,.05,i*.5]],[70,80,100],.3,.045);
+   for(const e of[[[-5,.1,0],[5,.1,0]],[[-5,.1,0],[-5,.1,D]],[[5,.1,0],[5,.1,D]],[[-5,.1,D],[5,.1,D]]])line(e,STUD,.4,.22);
+   for(const[x,z]of[[-3.6,1.4],[-2.9,1.4],[-1,2.4],[2.6,1]])line([[x,0,z],[x,.95,z]],WHITE,.5,.2)}
+  else if(lv<3)studs();
+  else{const f=lv<4?0:job=='fix'?1:2;sa>0?(right(f),left(f)):(left(f),right(f));sa>0?(top(f>1),up(f)):(up(f),top(f>1))}
+  g.lineWidth=2.5;P[job].forEach((m,n)=>{const[X,Y]=pr(m),k=calm?.4:(time*.7+n*.3)%1;for(const q of[k,(k+.5)%1]){g.globalAlpha=(1-q)*.9;g.strokeStyle=h>.5?'#fff':'#0b6cf0';g.beginPath();g.arc(X,Y,6+q*22,0,7);g.stroke()}});g.globalAlpha=1
+ }
+ const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0)};
+ // Runs only while the picture is on the screen, and stops once the form moves on.
+ const tick=n=>{raf=0;if(!cv.isConnected)return;const d=Math.min(.05,(n-last)/1000||.016);last=n;time+=d;
+  const e=calm?1:1-Math.exp(-d*4.5);c=c.map((v,i)=>v+(to[i]-v)*e);h+=(hot-h)*(calm?1:1-Math.exp(-d*5));grow+=(1-grow)*(calm?1:1-Math.exp(-d*2.2));if(!drag)turn*=calm?0:Math.exp(-d*.6);
+  if(W!=cv.clientWidth||H!=cv.clientHeight)size();if(W)draw();if(vis&&!calm)raf=requestAnimationFrame(tick)};
+ const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+ new IntersectionObserver(e=>{vis=e.at(-1).isIntersecting;if(vis)wake()}).observe(cv);if(calm)addEventListener('resize',wake);
+ cv.onpointerdown=e=>{drag=e.clientX-turn*160;try{cv.setPointerCapture(e.pointerId)}catch{}};
+ cv.onpointermove=e=>{if(drag){turn=Math.max(-.6-c[4],Math.min(.6-c[4],(e.clientX-drag)/160));wake()}};
+ cv.onpointerup=cv.onpointercancel=()=>{drag=0};
+ wake();
+ return{heat:v=>{hot=v;wake()},go:k=>{if(k!=job)grow=.15;job=k;to=V[k];wake()}}}
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 // Free start times by place, worked out from the calendar. See automation/slots.mjs.
 let A=window.SNAP||null;
 async function loadA(){if(!AVAIL)return;try{const r=await fetch(AVAIL,{cache:'no-store'}),j=await r.json();A=r.ok&&Date.now()-Date.parse(j.at)<3*36e5?j:null}catch{A=null}}
 const nowDay=()=>iso(new Date());
-function slots(){const m=A?.sets[A.areas[area()]?.[kind()]];if(!m)return[];const t=nowDay(),h=new Date().getHours();
- return A.days.map((d,i)=>[d,A.hours.filter((x,j)=>m[i]>>j&1&&(d>t||S.x?.urgent&&d==t&&x>h+1))]).filter(x=>x[0]>=t&&x[1].length)}
+function slots(){const m=A?.sets[A.areas[area()]?.[kind()]];if(!m)return[];const t=nowDay();
+ return A.days.map((d,i)=>[d,A.hours.filter((x,j)=>m[i]>>j&1&&d>t)]).filter(x=>x[0]>=t&&x[1].length)}
 const has=()=>slots().some(x=>x[0]==S.day&&x[1].includes(S.time));
-function dayStep(back){return `<form class="step" id="df"><h3>${w('q1')}</h3>${where()}<div id="cal"></div><button class="btn" id="nx">${w('next')}</button><p class="small">${w('later')}</p>${back}</form>`}
+function dayStep(back){return `<form class="step" id="df"><h3>${on().length>1?'When is the first inspection?':w('q1')}</h3><div id="cal"></div><button class="btn" id="nx">${w('next')}</button><p class="small">${w('later')}</p>${back}</form>`}
 function cal(){
  const all=area()?slots():[],ds=all.slice(0,S.more?40:8),d=ds.find(x=>x[0]==S.day);if(!d)S.day='';if(!d||!d[1].includes(S.time))S.time=0;
- $('cal').innerHTML=!area()?'':!A?`<p class="err">${w('noCal')}</p>`:!all.length?`<p class="err">${w('full')}</p>`:`<div class="opts" id="ds">${ds.map(x=>`<button type="button" data-d="${x[0]}" aria-pressed="${x[0]==S.day}">${x[0]==nowDay()?w('today'):dayText(x[0])}</button>`).join('')}</div>${all.length>ds.length?`<button type="button" class="back" id="mr">${w('more')}</button>`:''}${d?`<p class="tm">${w('time')}</p><div class="opts t3" id="ts">${d[1].map(h=>`<button type="button" data-t="${h}" aria-pressed="${h==S.time}">${h}:00</button>`).join('')}</div>`:''}`;
+ $('cal').innerHTML=!area()?'':!A?`<p class="err">${w('noCal')}</p>`:!all.length?`<p class="err">${w('full')}</p>`:`<div class="opts" id="ds">${ds.map(x=>`<button type="button" data-d="${x[0]}" aria-pressed="${x[0]==S.day}">${dayText(x[0])}</button>`).join('')}</div>${all.length>ds.length?`<button type="button" class="back" id="mr">${w('more')}</button>`:''}${d?`<p class="tm">${w('time')}</p><div class="opts t3" id="ts">${d[1].map(h=>`<button type="button" data-t="${h}" aria-pressed="${h==S.time}">${h}:00</button>`).join('')}</div>`:''}`;
  $('nx').hidden=!A||!all.length;$('nx').disabled=!S.time;
  const on=(a,f)=>$('cal').querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>{const v=b.dataset[a];f(v);cal();$('cal').querySelector(`[data-${a}="${v}"]`)?.focus({preventScroll:true})});
  on('d',v=>S.day=v);on('t',v=>S.time=+v);if($('mr'))$('mr').onclick=()=>{S.more=1;cal()}}
@@ -268,35 +424,44 @@ async function pay(trap){
  const link=payLink();if(!link){S.err='off';return book(1)}
  busy=1;await loadA();if(!has()){busy=0;S.err='gone';return book(1)}
  S.ref=S.ref||'web-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
- const body=new URLSearchParams({ref:S.ref,job:S.job,est:S.est||'',day:S.day,time:S.time+':00',sub:S.sub,name:S.name,phone:S.phone,email:S.email,lang:S.lang||'en',website:trap});
+ const body=new URLSearchParams({ref:S.ref,job:S.job=='buy'?'buy':'build',est:S.job=='buy'?'':key(),add:on().map(x=>x[0]).join(', '),pc:S.pc,total:from()+money(total()),deposit:money(total()*RATE),day:S.day,time:S.time+':00',sub:S.sub,name:S.name,phone:S.phone,email:S.email,lang:S.lang||'en',website:trap});
  const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);let ok=0;
  try{ok=(await fetch(HOOK,{method:'POST',body,signal:c.signal})).ok}catch{}
  clearTimeout(tm);busy=0;
  // Never take money for a booking we did not receive.
  if(!ok){S.err='send';return book(1)}
+ // Kept in this tab only, so the thank-you page can show the booking.
+ try{sessionStorage.dcb=JSON.stringify({day:S.day,time:S.time,sub:S.sub,dep:money(total()*RATE)})}catch{}
  S.err='';location.href=link+'?'+new URLSearchParams({client_reference_id:S.ref,prefilled_email:S.email,locale:S.lang||'en'})}
 function book(focus){
- const el=$('step'),call=`<a class="btn call" href="tel:${PHONE}">${w('call')}</a>`,back=S.step&&S.step<4?`<button type="button" class="back" id="bk">${w('back')}</button>`:'';$('bar').style.width=[25,50,75,90,100][S.step]+'%';
+ const el=$('step'),call=`<a class="btn call" href="tel:${PHONE}">${w('call')}</a>`,back=S.step&&S.step<5?`<button type="button" class="back" id="bk">${w('back')}</button>`:'';$('bar').style.width=[20,40,60,80,95,100][S.step]+'%';
  const fld=(id,l,k,type,ac)=>`<div><label for="${id}">${l}</label><input type="${type}" id="${id}" autocomplete="${ac}" maxlength="120" required value="${esc(S[k])}"></div>`;
- if(S.step==0)el.innerHTML=`<div class="step"><h3>${w('q0')}</h3><div class="opts" id="js">${jobList().map(j=>`<button type="button" data-k="${j[0]}">${j[1]}</button>`).join('')}</div></div>`;
- if(S.step==1&&!price())el.innerHTML=`<div class="step"><h3>${w('noPrice')}</h3><p>${w('noPriceP')}</p>${call}${back}</div>`;
- else if(S.step==1)el.innerHTML=dayStep(back);
- if(S.step==2)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
- if(S.step==3){const p=price();el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd><dt>${w('sPrice')}</dt><dd>${priceText()}</dd></dl>
-<div class="tot"><span>${w('dep')}</span><output>${money(p*RATE)}</output><span class="small">${w('depP')}</span></div>
+ if(S.step==0){el.innerHTML=place0();placeBind()}
+ if(S.step==1)el.innerHTML=exStep();
+ if(S.step==2)el.innerHTML=dayStep(back);
+ if(S.step==3)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
+ if(S.step==4){const n=total();el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${on().length>1?'First inspection':w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}, ${esc(S.pc)}</dd><dt>${w('sPrice')}</dt><dd>${from()+money(n)}</dd></dl>
+<div class="tot"><span>${w('dep')}</span><output>${money(n*RATE)}</output><span class="small">${w('depP')}</span></div>
 <div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
-${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(p*RATE)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
- if(S.step==4)el.innerHTML=`<div class="step"><h3>${w('done')}</h3><p>${w('doneP')}</p>${call}</div>`;
- el.querySelectorAll('#js button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
- if($('df')){whereBind();cal();$('df').onsubmit=e=>{e.preventDefault();S.step=2;book(1)}}
+${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(n*RATE)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
+ if(S.step==5){let b={};try{b=JSON.parse(sessionStorage.dcb||'{}')}catch{}
+  const z=n=>b.day.replace(/-/g,'')+'T'+pad(b.time+n)+'0000';
+  el.innerHTML=`<div class="step"><div class="okh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#128a4a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${w('done')}</h3></div><p>${w('doneP')}</p>${b.day?`<dl class="sum brk"><dt>${w('sDay')}</dt><dd>${dayText(b.day,1)}, ${b.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(b.sub)}</dd><dt>Deposit</dt><dd>${esc(b.dep)}</dd></dl><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${esc(new URLSearchParams({action:'TEMPLATE',text:'DC Building Inspectors',dates:z(0)+'/'+z(1),ctz:'Australia/Melbourne',location:b.sub}))}">Add to your calendar</a>`:''}${call}</div>`}
+ if($('xf'))exBind();
+ if($('df')){cal();$('df').onsubmit=e=>{e.preventDefault();S.step=3;book(1)}}
  if($('bk'))$('bk').onclick=()=>{S.err='';S.step--;book(1)};
  if($('go'))$('go').onclick=e=>{const v=$('hp').value;e.currentTarget.disabled=true;e.currentTarget.textContent=w('wait');pay(v)};
  if($('qf')){const f=$('qf'),ph=$('ph');
   f.oninput=()=>{S.sub=$('sub').value;S.name=$('nm').value;S.phone=ph.value;S.email=$('em').value;ph.setCustomValidity(ph.value.replace(/\D/g,'').length<8?w('badPh'):'')};f.oninput();
-  f.onsubmit=e=>{e.preventDefault();S.step=3;book(1)}}
- if(focus){const h=el.querySelector('h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}
+  f.onsubmit=e=>{e.preventDefault();S.step=4;book(1)}}
+ // The steps differ in height, so bring the top of the form back into view on every step.
+ if(focus){const h=el.querySelector('h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});toForm()}}
+// A long way off, it jumps there like a new screen; close by, it glides.
+const toForm=()=>{const d=$('termin').getBoundingClientRect().top-16;scrollBy({top:d,behavior:Math.abs(d)>innerHeight*1.5?'instant':'smooth'})};
+// On phones the fixed buttons step aside while the form fills the screen. It has its own buttons.
+addEventListener('scroll',()=>{const r=$('termin').getBoundingClientRect();document.querySelector('.stick').classList.toggle('away',r.top<innerHeight*.35&&r.bottom>innerHeight*.6)},{passive:true});
 $('pc').oninput=e=>S.pc=e.target.value;
-const start=d=>{Object.assign(S,d||{});const paid=new URLSearchParams(location.search).has('paid');if(paid)S.step=4;$('pc').value=S.pc;answer();est();book();if(paid)$('book').scrollIntoView()};
+const start=d=>{Object.assign(S,d||{});const paid=new URLSearchParams(location.search).has('paid');if(paid)S.step=5;$('pc').value=S.pc;answer();book();if(paid)$('termin').scrollIntoView()};
 loadA().then(()=>{if($('cal'))cal()});
 // A tap makes a water drop land and splash at the finger. It is only decoration: it never blocks a tap or delays a button.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('click',e=>{
