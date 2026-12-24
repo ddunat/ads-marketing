@@ -110,4 +110,5 @@ for the live version, `list_files`, then `publish_files` with
 start with `<!DOCTYPE html>`: wrap the desk fragment in a head with charset,
 viewport, the `<title>Draft Desk AU - Socials</title>` and a `claude:search` meta.
 If the live version differs from the last one published, read it first (it may carry
-David's decisions).
+David's decisions). `update_desk.py` drops everything above the `<title>` line, so
+put the doctype head back after running it, before publishing.

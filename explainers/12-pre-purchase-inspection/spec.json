@@ -1,0 +1,28 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "roof.mp4", "in": 0.7, "start": 0.0, "end": 5.3, "ai": true, "hook": "What the open home\\Ndoesn't show you."},
+  {"src": "diag.mp4", "in": 0.0, "start": 5.3, "end": 17.0},
+  {"src": "diag.mp4", "in": 11.7, "start": 17.0, "end": 23.4},
+  {"src": "subfloor_c.mp4", "in": 0.5, "start": 23.4, "end": 28.8, "ai": true},
+  {"src": "diag.mp4", "in": 18.1, "start": 28.8, "end": 32.6},
+  {"src": "roof.mp4", "in": 2.6, "start": 32.6, "end": 36.0, "ai": true}
+ ],
+ "tail": {"src": "diag.mp4", "in": 21.9, "dur": 3.0},
+ "captions": [
+  [0.06, 2.28, "An open home shows you the house at its best."],
+  [2.66, 5.10, "A pre-purchase building inspection shows you the rest."],
+  [5.48, 8.74, "In Australia, it's done to AS 4349.1,"],
+  [8.98, 10.58, "the standard for property inspections."],
+  [10.94, 13.60, "We go through the roof space, the subfloor where there's access,"],
+  [13.86, 16.74, "the inside, the outside, and the site around the house."],
+  [17.08, 19.42, "We're looking for major defects, safety hazards,"],
+  [19.56, 21.14, "and the things that'll need attention soon."],
+  [21.42, 23.00, "And where we can't see, we say so."],
+  [23.46, 26.56, "Furniture, stored goods and locked rooms can limit an inspection,"],
+  [26.80, 28.44, "and the report records every one."],
+  [28.88, 32.40, "Then you get a written report, with photos, while you can still ask questions."],
+  [32.74, 35.88, "Buy without one, and you find out what's wrong after the keys are yours."]
+ ]
+}

@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.lbl{position:absolute;font-size:36px;font-weight:700;line-height:1.15;white-space:nowrap}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;color:#FAFBFF;font-weight:800}
+.ok{color:#22C3FF}
+svg{position:absolute;left:0;top:0}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+.row{position:absolute;left:90px;font-size:44px;font-weight:800;display:flex;align-items:center;gap:26px}
+.row i{display:block;width:44px;height:44px;border-radius:50%;background:#22C3FF;flex:0 0 auto}
+#rep{position:absolute;left:190px;top:600px;width:700px;height:720px;border-radius:22px;background:#FAFBFF;color:#1E1E24;padding:46px;box-sizing:border-box}
+#rep .t{font-size:42px;font-weight:800;color:#3483FA;margin-bottom:28px}
+#rep .ph{display:flex;gap:18px;margin-bottom:30px}
+#rep .ph b{flex:1;height:150px;border-radius:12px;background:#BCBFCC}
+#rep .ln{height:18px;border-radius:9px;background:#D3D6E0;margin-bottom:22px}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb">Building inspection explainer</div>
+  <div class="h" id="hd">What gets inspected</div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="house">
+    <!-- zone highlights -->
+    <path id="zRoof" d="M260 850 L540 610 L820 850 Z" fill="#22C3FF" opacity=".35"/>
+    <rect id="zIn" x="290" y="856" width="500" height="290" fill="#22C3FF" opacity=".35"/>
+    <rect id="zSub" x="290" y="1156" width="500" height="94" fill="#22C3FF" opacity=".35"/>
+    <path id="zOut" d="M260 850 L540 610 L820 850 L800 850 V1150 H280 V850 Z" fill="none" stroke="#22C3FF" stroke-width="16"/>
+    <rect id="zSite" x="90" y="1250" width="900" height="40" fill="#22C3FF" opacity=".35"/>
+    <!-- house -->
+    <path d="M260 850 L540 610 L820 850" fill="none" stroke="#9DA2B3" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M280 850 H800" stroke="#6E7180" stroke-width="6"/>
+    <rect x="280" y="850" width="520" height="300" fill="none" stroke="#9DA2B3" stroke-width="10"/>
+    <path d="M540 850 V1150" stroke="#6E7180" stroke-width="6"/>
+    <rect x="350" y="930" width="120" height="100" fill="none" stroke="#6E7180" stroke-width="6"/>
+    <rect x="610" y="980" width="90" height="170" fill="none" stroke="#6E7180" stroke-width="6"/>
+    <g fill="#6E7180"><rect x="300" y="1150" width="20" height="100"/><rect x="430" y="1150" width="20" height="100"/><rect x="630" y="1150" width="20" height="100"/><rect x="760" y="1150" width="20" height="100"/></g>
+    <path d="M90 1250 H990" stroke="#9DA2B3" stroke-width="6"/>
+    <g id="tree"><rect x="900" y="1130" width="16" height="120" fill="#6E7180"/><circle cx="908" cy="1100" r="56" fill="#40424D"/></g>
+  </svg>
+  <div class="lbl" id="lRoof" style="left:450px;top:700px"><span class="pill">Roof space</span></div>
+  <div class="lbl" id="lIn" style="left:470px;top:1060px"><span class="pill">Inside</span></div>
+  <div class="lbl" id="lSub" style="left:440px;top:1170px"><span class="pill">Subfloor</span></div>
+  <div class="lbl" id="lOut" style="left:820px;top:880px"><span class="pill">Outside</span></div>
+  <div class="lbl" id="lSite" style="left:120px;top:1300px"><span class="pill">The site</span></div>
+  <div class="lbl" id="std" style="left:90px;top:400px"><span class="pill" style="font-size:52px">AS 4349.1</span></div>
+  <div class="row" id="r1" style="top:640px"><i></i>Major defects</div>
+  <div class="row" id="r2" style="top:740px"><i></i>Safety hazards</div>
+  <div class="row" id="r3" style="top:840px"><i></i>What needs attention soon</div>
+  <div class="lbl" id="l4" style="left:90px;top:1000px">Where we can't see, <span class="ok">we say so</span></div>
+  <div class="lbl" id="l5" style="left:90px;top:1060px">Furniture, stored goods, locked rooms</div>
+  <div id="rep"><div class="t">Written report</div><div class="ph"><b></b><b></b><b></b></div><div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:86%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:74%"></div></div>
+  <div class="lbl" id="l6" style="left:90px;top:400px">With photos, <span class="ok">while you can still ask</span></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:690px;width:520px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=11.7, B=6.4, C=3.8;   /* scenes: areas / what we look for / the report; then 3 s end card */
+var Z=[6.2,7.1,8.7,9.5,10.5];                   /* roof, inside, subfloor, outside, site: start of each highlight in scene A */
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+var zs=['Roof','Sub','In','Out','Site'];
+function all0(){['hd','house','std','r1','r2','r3','l4','l5','rep','l6'].forEach(function(i){op(i,0)});zs.forEach(function(z){op('z'+z,0);op('l'+z,0)});}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    el('eb').textContent='Building inspection explainer';el('hd').innerHTML='What gets inspected';
+    op('hd',p(t,0,.5));op('house',p(t,0,.6));op('std',p(t,1.4,1.9));
+    zs.forEach(function(z,i){var a=p(t,Z[i],Z[i]+.4),b=i<4?1-0.6*p(t,Z[i+1],Z[i+1]+.4):1;el('z'+z).style.opacity=(z=='Out'?1:0.35)*a*b;op('l'+z,a);});
+    return;}
+  t-=A;
+  if(t<B){
+    el('eb').textContent='What the standard covers';el('hd').innerHTML='What we look for';
+    op('hd',1);op('std',p(t,0,.5));
+    op('r1',p(t,0.6,0.6+.4));op('r2',p(t,2.0,2.0+.4));op('r3',p(t,2.8,2.8+.4));
+    op('l4',p(t,4.5,4.5+.4));op('l5',p(t,5.6,5.6+.4));
+    return;}
+  t-=B;
+  if(t<C){
+    el('eb').textContent='After the inspection';el('hd').innerHTML='Then the report';
+    op('hd',1);op('rep',p(t,0,.6));op('l6',p(t,0.4,0.9));
+    el('rep').style.transform='translateY('+(40*(1-p(t,0,.6)))+'px)';
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=C;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>
