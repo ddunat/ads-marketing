@@ -1,0 +1,129 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.lbl{position:absolute;font-size:36px;font-weight:700;line-height:1.15;white-space:nowrap}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;color:#FAFBFF;font-weight:800}
+.ok{color:#22C3FF}
+svg{position:absolute;left:0;top:0}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+.row{position:absolute;left:90px;font-size:50px;font-weight:800;display:flex;align-items:center;gap:28px;white-space:nowrap}
+.row i{display:block;width:48px;height:48px;border-radius:50%;background:#22C3FF;flex:0 0 auto}
+.card{position:absolute;left:190px;top:600px;width:700px;height:620px;border-radius:22px;background:#FAFBFF;color:#1E1E24;padding:46px;box-sizing:border-box}
+.card .t{font-size:42px;font-weight:800;color:#3483FA;margin-bottom:34px}
+.card .r{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800;margin-bottom:16px}
+.card .r i{width:34px;height:34px;border-radius:50%;background:#22C3FF;display:block}
+.card .ln{height:16px;border-radius:8px;background:#D3D6E0;margin:0 0 34px 54px}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb"></div>
+  <div class="h" id="hd"></div>
+  <div class="lbl" id="std" style="left:90px;top:400px"><span class="pill" style="font-size:52px">AS 4349.3</span></div>
+  <!-- scene A: three things -->
+  <div class="row" id="a1" style="top:700px"><i></i>Termites</div>
+  <div class="row" id="a2" style="top:820px"><i></i>Wood borers</div>
+  <div class="row" id="a3" style="top:940px"><i></i>Timber rot</div>
+  <!-- scene B: house -->
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="house">
+    <path id="zRoof" d="M260 850 L540 610 L820 850 Z" fill="#22C3FF"/>
+    <rect id="zIn" x="290" y="856" width="500" height="290" fill="#22C3FF"/>
+    <rect id="zSub" x="290" y="1156" width="500" height="94" fill="#22C3FF"/>
+    <path id="zOut" d="M260 850 L540 610 L820 850 L800 850 V1150 H280 V850 Z" fill="none" stroke="#22C3FF" stroke-width="16"/>
+    <rect id="zSite" x="60" y="1250" width="960" height="40" fill="#22C3FF"/>
+    <path d="M260 850 L540 610 L820 850" fill="none" stroke="#9DA2B3" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M280 850 H800" stroke="#6E7180" stroke-width="6"/>
+    <rect x="280" y="850" width="520" height="300" fill="none" stroke="#9DA2B3" stroke-width="10"/>
+    <path d="M540 850 V1150" stroke="#6E7180" stroke-width="6"/>
+    <rect x="350" y="930" width="120" height="100" fill="none" stroke="#6E7180" stroke-width="6"/>
+    <rect x="610" y="980" width="90" height="170" fill="none" stroke="#6E7180" stroke-width="6"/>
+    <g fill="#6E7180"><rect x="300" y="1150" width="20" height="100"/><rect x="430" y="1150" width="20" height="100"/><rect x="630" y="1150" width="20" height="100"/><rect x="760" y="1150" width="20" height="100"/></g>
+    <path d="M60 1250 H1020" stroke="#9DA2B3" stroke-width="6"/>
+    <g id="yard">
+      <rect x="920" y="1130" width="16" height="120" fill="#6E7180"/><circle cx="928" cy="1100" r="56" fill="#40424D"/>
+      <g stroke="#6E7180" stroke-width="8"><path d="M90 1170 V1250 M140 1170 V1250 M190 1170 V1250 M70 1195 H210"/></g>
+      <rect x="850" y="1228" width="40" height="22" rx="4" fill="#6E7180"/>
+    </g>
+  </svg>
+  <div class="lbl" id="lIn" style="left:470px;top:1060px"><span class="pill">Inside</span></div>
+  <div class="lbl" id="lRoof" style="left:450px;top:700px"><span class="pill">Roof space</span></div>
+  <div class="lbl" id="lSub" style="left:440px;top:1170px"><span class="pill">Subfloor</span></div>
+  <div class="lbl" id="lOut" style="left:820px;top:880px"><span class="pill">Outside</span></div>
+  <div class="lbl" id="lSite" style="left:90px;top:1296px"><span class="pill">The grounds</span></div>
+  <div class="lbl" id="lYard" style="left:90px;top:410px">Fences, trees, <span class="ok">old stumps</span></div>
+  <!-- scene C: conditions -->
+  <div class="row" id="c1" style="top:520px"><i></i>Leaking pipes</div>
+  <div class="row" id="c2" style="top:640px"><i></i>Poor drainage</div>
+  <div class="row" id="c3" style="top:760px"><i></i>Timber touching soil</div>
+  <div class="row" id="c4" style="top:880px"><i></i>Garden beds on walls</div>
+  <!-- scene D: report -->
+  <div class="card" id="rep"><div class="t">Timber pest report</div>
+    <div class="r" id="d1"><i></i>What we found</div><div class="ln" style="width:70%"></div>
+    <div class="r" id="d2"><i></i>What's attracting them</div><div class="ln" style="width:60%"></div>
+    <div class="ln" style="width:80%;margin-left:0"></div><div class="ln" style="width:55%;margin-left:0"></div></div>
+  <!-- scene E: eaten stud -->
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="stud">
+    <rect x="380" y="520" width="320" height="820" fill="#C9A26B"/>
+    <g id="gal" fill="#1E1E24">
+      <path d="M470 560 C440 700 520 760 480 900 C450 1020 520 1100 490 1300 L520 1300 C550 1100 480 1020 510 900 C550 760 470 700 500 560Z"/>
+      <path d="M590 600 C620 720 560 820 600 960 C630 1080 570 1160 600 1280 L630 1280 C600 1160 660 1080 630 960 C590 820 650 720 620 600Z"/>
+      <ellipse cx="540" cy="760" rx="40" ry="60"/><ellipse cx="560" cy="1080" rx="34" ry="54"/>
+    </g>
+    <rect x="370" y="510" width="22" height="840" fill="#FAFBFF"/>
+  </svg>
+  <div class="lbl" id="e1" style="left:90px;top:410px">The paint <span class="ok">still looks perfect</span></div>
+  <div class="lbl" id="e2" style="left:720px;top:880px">Eaten<br>from inside</div>
+  <div class="lbl" id="e3" style="left:120px;top:600px;text-align:right">Paint<br>surface</div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:690px;width:520px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=7.6,B=8.0,C=8.1,D=3.2,E5=4.7;
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+var ALL=['hd','std','a1','a2','a3','house','zRoof','zIn','zSub','zOut','zSite','lIn','lRoof','lSub','lOut','lSite','lYard','c1','c2','c3','c4','rep','d1','d2','stud','gal','e1','e2','e3'];
+function all0(){ALL.forEach(function(i){op(i,0)});}
+function head(e,h){el('eb').textContent=e;el('hd').textContent=h;}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    head('Building inspection explainer','Timber pest inspection');
+    op('hd',p(t,0,.5));op('std',p(t,0.6,1.1));
+    op('a1',p(t,5.0,5.4));op('a2',p(t,5.9,6.3));op('a3',p(t,6.8,7.2));
+    return;}
+  t-=A;
+  if(t<B){
+    head('Where we look','The whole property');op('hd',1);op('house',1);
+    var Z=[['In',0.3,.35],['Roof',1.2,.35],['Sub',2.2,.35],['Out',3.8,1],['Site',4.9,.35]];
+    Z.forEach(function(z,i){var a=p(t,z[1],z[1]+.4),b=i<4?1-0.6*p(t,Z[i+1][1],Z[i+1][1]+.4):1;op('z'+z[0],z[2]*a*b);op('l'+z[0],a);});
+    op('lYard',p(t,5.9,6.3));
+    return;}
+  t-=B;
+  if(t<C){
+    head('Just as important','What invites them in');op('hd',p(t,0,.4));
+    op('c1',p(t,2.9,3.3));op('c2',p(t,3.8,4.2));op('c3',p(t,4.7,5.1));op('c4',p(t,6.2,6.6));
+    return;}
+  t-=C;
+  if(t<D){
+    head('After the inspection','Then the report');op('hd',1);op('rep',p(t,0,.5));
+    el('rep').style.transform='translateY('+(40*(1-p(t,0,.5)))+'px)';
+    op('d1',p(t,1.2,1.6));op('d2',p(t,2.2,2.6));
+    return;}
+  t-=D;
+  if(t<E5){
+    head('Left alone','Termites work unseen');op('hd',1);op('stud',1);op('e3',p(t,0.2,0.6));
+    op('gal',p(t,1.2,2.2));op('e2',p(t,1.8,2.3));op('e1',p(t,3.2,3.6));
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=E5;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>

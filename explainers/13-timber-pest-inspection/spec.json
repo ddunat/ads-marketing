@@ -1,0 +1,27 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "mud2.mp4", "in": 0.0, "start": 0.0, "end": 5.6, "ai": true, "hook": "Termites rarely show\\Nthemselves."},
+  {"src": "diag.mp4", "in": 0.0, "start": 5.6, "end": 21.2},
+  {"src": "tap2.mp4", "in": 0.5, "start": 21.2, "end": 26.3, "ai": true},
+  {"src": "diag.mp4", "in": 15.6, "start": 26.3, "end": 42.35}
+ ],
+ "tail": {"src": "diag.mp4", "in": 31.6, "dur": 3.0},
+ "captions": [
+  [0.08, 1.80, "Termites rarely show themselves."],
+  [2.24, 5.32, "That's why a timber pest inspection doesn't just look for termites."],
+  [5.72, 8.96, "In Australia, it's done to AS 4349.3."],
+  [9.36, 12.94, "We look for three things: termites, wood borers, and timber rot."],
+  [13.34, 16.72, "We check inside, the roof space, the subfloor where there's access,"],
+  [17.04, 20.86, "the outside, and the grounds, including fences, trees and old stumps."],
+  [21.30, 23.76, "We tap and sound the timbers, and use moisture meters"],
+  [23.82, 26.04, "and a thermal camera to find what the eye can't."],
+  [26.48, 28.80, "Just as important are the conditions that invite them in:"],
+  [29.22, 32.08, "leaking pipes, poor drainage, timber touching the soil,"],
+  [32.30, 34.16, "and garden beds piled against the walls."],
+  [34.56, 37.32, "The report tells you what we found, and what's attracting them."],
+  [37.74, 39.68, "Leave termites alone, and they eat the frame"],
+  [39.72, 42.16, "from the inside while the paint still looks perfect."]
+ ]
+}

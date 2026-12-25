@@ -27,8 +27,8 @@ Status: `todo` → `drafted YYYY-MM-DD` → `live` / `rejected`.
 | 9 | Bridged DPCs: garden beds, paving and render | NCC Housing Provisions | none | drafted 2026-12-23 |
 | 10 | Slab edge exposure and termites | AS 3660.1 | 75 mm exposed slab edge (confirm) | todo |
 | 11 | The termite durable notice in the meter box | AS 3660.1 | none | drafted 2026-12-24 |
-| 12 | How a pre-purchase building inspection works | AS 4349.1 | none | drafted 2026-12-25 |
-| 13 | How a timber pest inspection works | AS 4349.3 | none | todo |
+| 12 | How a pre-purchase building inspection works | AS 4349.1 | none | live 2026-12-26 |
+| 13 | How a timber pest inspection works | AS 4349.3 | none | drafted 2026-12-26 |
 | 14 | Building + pest together: what each one covers | AS 4349.1, AS 4349.3 | none | todo |
 | 15 | Construction stage inspections in Victoria: the five stages | Domestic Building Contracts Act 1995 (Vic) | none | todo |
 | 16 | Base / slab stage: what to check before the pour | AS 2870, AS 3660.1 | none | todo |
