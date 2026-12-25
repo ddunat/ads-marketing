@@ -208,7 +208,8 @@ const PHONE='0483936872';
 // The booking is posted here before the customer goes to Stripe to pay.
 const HOOK='https://hooks.zapier.com/hooks/catch/12617246/Zg8oTTVWL4kpxxCI/';
 // Prices as listed on dcinspect.com.au. Change them here and the whole page follows. RATE is the deposit share.
-const P={buy:550,stage:600,pci:695},RATE=.1;
+// The repair cost estimate (rce) is $220 + GST. It is due with the balance, so the deposit and the payment links stay the same.
+const P={buy:550,stage:600,pci:695,rce:220},RCE=Math.round(P.rce*110)/100,RATE=.1;
 // Free times, refreshed from the Australian calendar. While it is empty the page asks people to call.
 const AVAIL='https://raw.githubusercontent.com/ddunat/ads-marketing/free-times/au.json';
 // Stripe payment links for the deposit: buy, and stages:handover such as 2:1. Each has a fixed amount, so change them if a price changes.
@@ -273,13 +274,13 @@ noPriceP:'It depends on the property and what you need. Call us and we’ll agre
 q1:'Which day suits you?',time:'What time?',more:'More dates',full:'We have no free times near that postcode right now. Please call us.',noCal:'We can’t show the free times right now. Call us and we’ll find one.',gone:'That time has just been taken and nothing was charged. Go back and pick another.',later:'Need a weekend, a later date, or it’s urgent? Call 0483 936 872.',
 q2:'Where are we going?',sub:'Property address',nm:'Your name',ph:'Your mobile',em:'Your email',badPh:'Please enter your full phone number.',
 q3:'Check and pay the deposit.',sJob:'Inspection',sDay:'Day',sSub:'Property',sPrice:'Total',
-dep:'10% deposit',depP:'It comes off the final price.',pay:'Pay',
+dep:'10% deposit',depP:'It comes off the final price.',rceP:'The deposit is 10% of the inspection. You pay for the estimate with the rest.',rceG:'The repair cost estimate comes after the report, usually within 12 to 24 hours.',pay:'Pay',
 terms:'You pay by card through Stripe. We confirm your booking after payment. If we can’t offer you a time, you get the full deposit back. Once it’s paid, we tell Meta that a booking was made, without your name or contact details, so we can measure our ads. <a href="https://dcinspect.com.au/privacy-policy">Privacy policy</a>',
 off:'Card payment isn’t switched on yet. Please call us to book.',
 send:'The booking didn’t go through and nothing was charged. Try again or call us.',
 gar:'Same-day report, or your money back.',garP:'You get your report, with photos, the same day as the inspection. If you don’t, we give you your money back, including the deposit.',
 done:'Your inspection is reserved. Here’s what happens next.',hi:'Thank you for booking. This page answers the questions people usually ask us before the inspection. Come back to it whenever you need it.',doneP:'Your booking confirmation is coming by email, usually within a few minutes. If you can’t see it, check your spam folder.'};
-const gar=()=>`<div class="gar"><b>${w('gar')}</b><span>${w('garP')}</span></div>`;
+const gar=r=>`<div class="gar"><b>${w('gar')}</b><span>${w('garP')}${r?' '+w('rceG'):''}</span></div>`;
 const w=k=>W[k],LOC=()=>'en-AU';
 const area=()=>/^3\d{3}$/.test(S.pc)?S.pc:'',kind=()=>S.job=='buy'?'buy':'build';
 // Small line drawings for the service tiles, 24 by 24.
@@ -287,7 +288,7 @@ const ICO={buy:'M4 11l8-7 8 7v9H4zM9 20v-6h6v6',build:'M3 20h18M5 20V9M12 20V9M1
 // What the picture shows.
 const CAP={buy:'Cracks, hidden damp and termites. The thermal camera shows what the eye can’t.',slab:'Pre-slab. We check the mesh, membrane, formwork and pipes before the concrete covers them.',frame:'Frame. We check the studs, bracing, tie-downs and roof trusses.',lock:'Lock-up. Roof, outside walls, windows and doors are in.',fix:'Fixing. We check the waterproofing before the tiles go on.',pci:'Handover. Cracks, loose balustrades and unfinished work, listed for your builder to fix.','':'Pick what you need to see where we look. Drag the house to turn it.'};
 const view=()=>S.job=='buy'?'buy':isBuild()?S.look:'';
-const total=()=>S.job=='buy'?P.buy:on().reduce((a,x)=>a+(x[0]=='pci'?P.pci:P.stage),0),priced=()=>S.job=='buy'||isBuild();
+const insp=()=>S.job=='buy'?P.buy:on().reduce((a,x)=>a+(x[0]=='pci'?P.pci:P.stage),0),total=()=>insp()&&insp()+(S.rce?RCE:0),priced=()=>S.job=='buy'||isBuild();
 const from=()=>S.job=='buy'?'from ':'',payLink=()=>PAY[key()];
 const jobText=()=>S.job=='buy'?'Pre-purchase building and pest':on().map(x=>x[1]).join(', ');
 const place0=()=>`<form class="step" id="wf" novalidate><h3>Where is the property?</h3><div><label for="bpc">Postcode</label><input type="text" id="bpc" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="3030" value="${esc(S.pc)}"></div><p class="err" id="perr" role="alert" hidden></p><button class="btn">See your quote</button></form>`;
@@ -298,7 +299,8 @@ const exStep=()=>`<form class="step" id="xf" novalidate><div class="qh"><span>Yo
 <h4>${w('q0')}</h4><div id="jw"><div class="tiles" id="js">${Object.entries(jobs).map(j=>`<button type="button" data-k="${j[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[j[0]]}"/></svg>${j[1]}</button>`).join('')}</div><p class="err" id="jerr" role="alert" hidden style="margin-top:10px"></p></div>
 <div id="stg" class="step" style="animation:none"><h4>Choose your inspections</h4>
 ${stages.map(e=>`<div class="ex"><label class="sw"><span><b>${e[1]}</b><br><strong>+ ${money(e[0]=='pci'?P.pci:P.stage)}</strong></span><input type="checkbox" role="switch" data-x="${e[0]}"><span class="small">${e[2]}</span></label></div>`).join('')}</div>
-<div id="paid" class="step" style="animation:none"><dl class="sum brk" id="brk"></dl><p class="small" id="pn"></p>
+<div id="paid" class="step" style="animation:none"><h4>Add if you like</h4><div class="ex"><label class="sw"><span><b>Repair cost estimate</b><br><strong>+ ${money(P.rce)} + GST</strong></span><input type="checkbox" role="switch" id="rce"><span class="small">What the defects in your report should cost to fix, priced by a registered quantity surveyor. Use it to negotiate or plan repairs. Usually ready 12 to 24 hours after your report.<span id="r1"> The price is for one report.</span></span></label></div>
+<dl class="sum brk" id="brk"></dl><p class="small" id="pn"></p>
 <p class="sn"></p><button class="btn" id="xn">Choose a time</button><p class="small">Today you only pay the 10% deposit. You get the report the same day as the inspection, or your money back.</p></div>
 <p id="byp" hidden>${w('noPriceP')}</p><a class="btn call" href="tel:${PHONE}">Questions? Call us</a></form>`;
 let shown=0,ticker=0;
@@ -307,14 +309,15 @@ function exUpd(from0){soon();
  $('js').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==S.job));
  $('cap').textContent=CAP[view()];$('stg').hidden=!isBuild();$('xf').classList.toggle('bld',isBuild());$('paid').hidden=call;$('byp').hidden=!call;$('brk').hidden=!n;$('tabs').hidden=['slab','frame','lock'].includes(view());
  stages.forEach(e=>$('stg').querySelector(`[data-x=${e[0]}]`).checked=!!S.x[e[0]]);
+ $('rce').checked=!!S.rce;$('r1').hidden=on().length<2;
  const show=v=>$('pr')&&($('pr').textContent=from()+money(Math.round(v))),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  cancelAnimationFrame(ticker);
  if(no)$('pr').textContent=call?'On request':'From '+money(P.buy);
  else if(from0||!d||calm)show(n);
  else{const a=shown,t0=performance.now(),go=q=>{const k=Math.min(1,(q-t0)/450);show(a+(n-a)*(1-(1-k)**3));if(k<1)ticker=requestAnimationFrame(go)};go(t0)}
  $('dl').innerHTML=d&&!from0&&!no&&shown?`<span class="chip">${d>0?'+':'−'} ${money(Math.abs(d))}</span>`:'';shown=no?0:n;
- $('pv').textContent=!no&&n?money(n*RATE)+' deposit today':'';
- $('brk').innerHTML=(S.job=='buy'?`<dt>Pre-purchase building and pest</dt><dd>From ${money(P.buy)}</dd><dd class="inc">Structure, roof, subfloor, wet areas and termites, with thermal imaging and moisture meters.</dd>`:on().map(e=>`<dt>${e[1]}</dt><dd>${money(e[0]=='pci'?P.pci:P.stage)}</dd>`).join(''))+`<dt class="tt">Total</dt><dd class="tt" id="tt">${from()+money(n)}</dd><dt>10% deposit today</dt><dd>${money(n*RATE)}</dd>`;
+ $('pv').textContent=!no&&n?money(insp()*RATE)+' deposit today':'';
+ $('brk').innerHTML=(S.job=='buy'?`<dt>Pre-purchase building and pest</dt><dd>From ${money(P.buy)}</dd><dd class="inc">Structure, roof, subfloor, wet areas and termites, with thermal imaging and moisture meters.</dd>`:on().map(e=>`<dt>${e[1]}</dt><dd>${money(e[0]=='pci'?P.pci:P.stage)}</dd>`).join(''))+(S.rce?`<dt>Repair cost estimate</dt><dd>${money(RCE)} incl. GST</dd>`:'')+`<dt class="tt">Total</dt><dd class="tt" id="tt">${from()+money(n)}</dd><dt>${S.rce?'Deposit':w('dep')} today</dt><dd>${money(insp()*RATE)}</dd>${S.rce?`<dd class="inc">${w('rceP')}</dd>`:''}`;
  $('pn').textContent=S.job=='buy'?'The final price depends on the size and condition of the home. We confirm it before we come.':on().length>1?'You pick the day of the first inspection now. We book the others with you as the build moves along.':'';$('pn').hidden=!$('pn').textContent}
 function exBind(){const f=$('xf'),v=house($('cv'),view()),tb=[...$('tabs').children];let own=0,tm=0;
  const mode=h=>{tb.forEach((b,i)=>b.setAttribute('aria-pressed',i==h));v.heat(h)};
@@ -324,6 +327,7 @@ function exBind(){const f=$('xf'),v=house($('cv'),view()),tb=[...$('tabs').child
  const ok=()=>{$('jw').classList.remove('need');$('jerr').hidden=true};
  $('js').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k!=S.job){S.x=k=='build'?{slab:1}:k=='pci'?{pci:1}:{};S.look=k=='build'?'slab':k=='pci'?'pci':''}S.job=k;ok();exUpd();look();if($('cv').getBoundingClientRect().top<0)toForm()});
  f.querySelectorAll('[data-x]').forEach(b=>b.onchange=()=>{const k=b.dataset.x;S.x[k]=b.checked?1:0;S.look=b.checked?k:on().at(-1)?.[0]||'';ok();exUpd();look()});
+ $('rce').onchange=e=>{S.rce=e.target.checked?1:0;exUpd()};
  $('chg').onclick=()=>{S.step=0;book(1)};
  f.onsubmit=e=>{e.preventDefault();if(!S.job||isBuild()&&!on().length){$('jw').classList.add('need');$('jerr').textContent=S.job?'Choose at least one inspection.':'First pick what you need inspected.';$('jerr').hidden=false;const y=$('jw').getBoundingClientRect().top-130;scrollBy(0,y);$('js').children[0].focus({preventScroll:true});return}if(!priced())return;S.step=2;book(1)};
  mode(0);exUpd(1);look()}
@@ -447,14 +451,14 @@ async function pay(trap){
  const link=payLink();if(!link){S.err='off';return book(1)}
  busy=1;await loadA();if(!has()){busy=0;S.err='gone';return book(1)}
  S.ref=S.ref||'web-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
- const body=new URLSearchParams({ref:S.ref,job:S.job=='buy'?'buy':'build',est:S.job=='buy'?'':key(),add:on().map(x=>x[0]).join(', '),pc:S.pc,total:from()+money(total()),deposit:money(total()*RATE),day:S.day,time:S.time+':00',sub:S.sub,name:S.name,phone:S.phone,email:S.email,lang:S.lang||'en',website:trap});
+ const body=new URLSearchParams({ref:S.ref,job:S.job=='buy'?'buy':'build',est:S.job=='buy'?'':key(),add:[...on().map(x=>x[0]),...(S.rce?['rce']:[])].join(', '),pc:S.pc,total:from()+money(total()),deposit:money(insp()*RATE),day:S.day,time:S.time+':00',sub:S.sub,name:S.name,phone:S.phone,email:S.email,lang:S.lang||'en',website:trap});
  const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);let ok=0;
  try{ok=(await fetch(HOOK,{method:'POST',body,signal:c.signal})).ok}catch{}
  clearTimeout(tm);busy=0;
  // Never take money for a booking we did not receive.
  if(!ok){S.err='send';return book(1)}
  // Kept in this tab only, so the thank-you page can show the booking.
- try{sessionStorage.dcb=JSON.stringify({day:S.day,time:S.time,sub:S.sub,job:S.job=='buy'?'buy':key()=='0:1'?'pci':'build',dep:money(total()*RATE),ref:S.ref,amt:total()*RATE,fbc:CLICK&&'fb.1.'+Date.now()+'.'+CLICK})}catch{}
+ try{sessionStorage.dcb=JSON.stringify({day:S.day,time:S.time,sub:S.sub,job:S.job=='buy'?'buy':key()=='0:1'?'pci':'build',dep:money(insp()*RATE),ref:S.ref,amt:insp()*RATE,rce:S.rce?1:0,fbc:CLICK&&'fb.1.'+Date.now()+'.'+CLICK})}catch{}
  S.err='';location.href=link+'?'+new URLSearchParams({client_reference_id:S.ref,prefilled_email:S.email,locale:S.lang||'en'})}
 // Tells Meta about a paid booking. It loads on the confirmation page only, once per booking, and sends no names, emails or addresses.
 const PIXEL='821976388791436';
@@ -469,14 +473,14 @@ const HELLO='';
 const vid=v=>v?`<video controls playsinline preload="none" src="${v}" poster="${v.replace(/\.\w+$/,'.webp')}"></video>`:'';
 // Stars, name, quote: real Google reviews, shortened only where … shows.
 const say=(n,who,q)=>`<figure class="say">“${q}”<figcaption>${who} <i class="st" role="img" aria-label="${n}/5">${'★'.repeat(n)+'☆'.repeat(5-n)}</i> Google</figcaption></figure>`;
-const qa=job=>[
+const qa=(job,r)=>[
 ['What happens during the inspection, and how long does it take?',job&&job!='buy'?`<p>Our inspector checks the work done so far, takes photos and lists every defect we find for your builder to fix.</p>`:`<p>Our inspector checks the structure, roof, roof space and subfloor, wet areas, safety hazards and signs of timber pests such as termites. We use thermal imaging, moisture meters and laser levels.</p><p>Allow 2 to 3 hours for most homes. Apartments take at least an hour.</p>`],
 ['Will you damage anything or leave a mess?','<p>No. It’s a visual inspection, so we don’t drill or damage surfaces.</p>'],
 ['What’s in the report, and when does it arrive?',`<p>Every defect we find, with photos. You get it the same day as the inspection. <a href="https://img1.wsimg.com/blobby/go/a2aec5d5-79ec-4b4d-808d-c6fb7f8b5e6e/Sample%20Pre%20Purchase%20Building%20%26%20Timber%20Pest%20Rep.pdf" target="_blank" rel="noopener">See a sample report</a></p>`+say(5,'Coco X.','I got the inspection report on the same day and it is very detailed, which helped me a lot with my decision making.')],
-['What if my report is late?',gar(),1]];
-const after=(job,day)=>`<h2>What happens next</h2><ol class="nxt">${day&&Date.parse(day)-Date.parse(nowDay())<1728e5?'':`<li><span><b>The day before</b>, we email you a reminder.</span></li>`}<li><span><b>On the day</b>, we inspect the property. You’re welcome to come along and walk through what we find.</span></li><li><span><b>The same day</b>, you get your report with photos.</span></li></ol>
+['What if my report is late?',gar(r),1]];
+const after=(job,day,r)=>`<h2>What happens next</h2><ol class="nxt">${day&&Date.parse(day)-Date.parse(nowDay())<1728e5?'':`<li><span><b>The day before</b>, we email you a reminder.</span></li>`}<li><span><b>On the day</b>, we inspect the property. You’re welcome to come along and walk through what we find.</span></li><li><span><b>The same day</b>, you get your report with photos.</span></li>${r?'<li><span><b>12 to 24 hours after the report</b>, you usually get your repair cost estimate.</span></li>':''}</ol>
 <h2>What should I have ready?</h2><ol class="nxt"><li><span>${job=='buy'?'The name and number of the real estate agent, so we can arrange access.':job?'The name and number of your site supervisor, so we can arrange access.':'The name and number of the agent or site supervisor, so we can arrange access.'} Reply to our email with them.</span></li><li><span>${job=='buy'?'Anything that worries you about the house. We’ll look at it closely.':job?'The plans, if you have them.':'The plans, or anything that worries you about the property.'}</span></li></ol>
-<h2>Your questions</h2><div class="qa">${qa(job).map(q=>`<details${q[2]?' open':''}><summary>${q[0]}</summary>${vid(q[3])}${q[1]}</details>`).join('')}</div>
+<h2>Your questions</h2><div class="qa">${qa(job,r).map(q=>`<details${q[2]?' open':''}><summary>${q[0]}</summary>${vid(q[3])}${q[1]}</details>`).join('')}</div>
 <h2>How it went for others</h2>${job&&job!='buy'?say(5,'Adrian','David and his team… conducted thorough inspections at each stage of our knockdown and rebuild project in Yarraville. The inspection reports provided gave us peace of mind and kept the builder accountable for their work.'):say(4,'T L','We engaged DC Building Inspectors to inspect 3 properties and finally secured a purchase… very comprehensive reports that were easy to follow and with accompanied photos indicating the defects.')}${say(5,'Dave S.','Very quick from enquiry to inspection. The report was very thorough and the inspector called to run through any enquiries we had.')}
 <h3>And when plans changed on the day</h3>${say(5,'Lesley R.','We were very impressed by the support provided to facilitate a change of inspection venue in the same suburb on the same day… We received our report later that day.')}
 <p class="small">A selection of our Google reviews. Some are shortened.</p>
@@ -488,13 +492,13 @@ function book(focus){
  if(S.step==1)el.innerHTML=exStep();
  if(S.step==2)el.innerHTML=dayStep(back);
  if(S.step==3)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
- if(S.step==4){const n=total();el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${on().length>1?'First inspection':w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}, ${esc(S.pc)}</dd><dt>${w('sPrice')}</dt><dd>${from()+money(n)}</dd></dl>
-<div class="tot"><span>${w('dep')}</span><output>${money(n*RATE)}</output><span class="small">${w('depP')}</span></div>
+ if(S.step==4){const n=total();el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${on().length>1?'First inspection':w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}, ${esc(S.pc)}</dd>${S.rce?`<dt>Repair cost estimate</dt><dd>${money(RCE)} incl. GST</dd>`:''}<dt>${w('sPrice')}</dt><dd>${from()+money(n)}</dd></dl>
+<div class="tot"><span>${S.rce?'Deposit':w('dep')}</span><output>${money(insp()*RATE)}</output><span class="small">${w('depP')}${S.rce?' '+w('rceP'):''}</span></div>
 <div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
-${gar()}${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(n*RATE)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
+${gar(S.rce)}${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(insp()*RATE)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
  if(S.step==5){let b={};try{b=JSON.parse(sessionStorage.dcb||'{}')}catch{}
   const z=n=>b.day.replace(/-/g,'')+'T'+pad(b.time+n)+'0000';
-  el.innerHTML=`<div class="step"><div class="okh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#128a4a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>${w('done')}</h1></div><div class="hi">${vid(HELLO)}<p>${w('hi')}</p><b>David Dunat</b></div>${b.day?`<dl class="sum brk" style="grid-template-columns:auto 1fr"><dt>${w('sDay')}</dt><dd>${dayText(b.day,1)}, ${b.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(b.sub)}</dd><dt>Deposit</dt><dd>${esc(b.dep)}</dd></dl><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${esc(new URLSearchParams({action:'TEMPLATE',text:'DC Building Inspectors',dates:z(0)+'/'+z(1),ctz:'Australia/Melbourne',location:b.sub}))}">Add to your calendar</a>`:''}<p class="small">${w('doneP')}</p>${after(b.job,b.day)}${call}</div>`;sold(b)}
+  el.innerHTML=`<div class="step"><div class="okh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#128a4a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>${w('done')}</h1></div><div class="hi">${vid(HELLO)}<p>${w('hi')}</p><b>David Dunat</b></div>${b.day?`<dl class="sum brk" style="grid-template-columns:auto 1fr"><dt>${w('sDay')}</dt><dd>${dayText(b.day,1)}, ${b.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(b.sub)}</dd><dt>Deposit</dt><dd>${esc(b.dep)}</dd></dl><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${esc(new URLSearchParams({action:'TEMPLATE',text:'DC Building Inspectors',dates:z(0)+'/'+z(1),ctz:'Australia/Melbourne',location:b.sub}))}">Add to your calendar</a>`:''}<p class="small">${w('doneP')}</p>${after(b.job,b.day,b.rce)}${call}</div>`;sold(b)}
  if($('xf'))exBind();soon();
  if($('df')){cal();$('df').onsubmit=e=>{e.preventDefault();S.step=3;book(1)}}
  if($('bk'))$('bk').onclick=()=>{S.err='';S.step--;book(1)};
