@@ -76,7 +76,8 @@ video: spec, caption, diagram HTML, `record.json`.
 7. **Assemble**: `python3 assemble.py spec.json out.mp4` (fonts from `fonts/`).
    Look at a contact sheet of the result before going further.
 8. **Caption** for the post: line one answers the question people search, line
-   two is the consequence, blank line, `Melbourne.`. **No digits**: the release
+   two is the consequence, blank line, `profiles.AU.cta_line` (the website
+   link, David 25 Dec 2026), blank line, `Melbourne.`. **No digits**: the release
    gate refuses figures in captions, and the standard is on screen anyway. Run
    `gates.review_caption(caption, profile=profiles.AU)` from the DC-Inspect-App
    pipeline.
