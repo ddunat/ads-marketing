@@ -139,6 +139,8 @@ footer .m{width:250px}footer p{font-size:15px}
 .need .tiles button{border-color:#c98a00}
 .sw{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:2px 12px;cursor:pointer}.sw input{appearance:none;width:48px;height:28px;margin:0;border-radius:99px;background:#aab2c2;position:relative;cursor:pointer;transition:background .15s}.sw input::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .15s}.sw input:checked{background:var(--blue)}.sw input:checked::before{transform:translateX(20px)}.sw .small{grid-column:1/-1;font-size:14px;margin-top:4px}
 .ex:has(input:checked){background:#e3eefe}.ex .sw strong{color:#175fd0}
+.pb .g{display:block;font-size:13px;opacity:.8}.pb output i{font-style:normal;font-size:.55em;font-weight:600}
+.lv{grid-template-columns:1fr auto;gap:4px 12px;margin:8px 0;font-size:14px}.lv dt{color:#48536a}.lv dd{margin:0;font-weight:700}.ex p{margin:0}
 .brk{grid-template-columns:1fr auto;gap:8px 0;background:var(--cloud);border-radius:12px;padding:14px 16px}.brk dt{color:#48536a;padding-right:14px;line-height:1.35}.brk .inc{grid-column:1/-1;text-align:left;font-weight:400;font-size:14px;line-height:1.4;color:#48536a;margin-top:-6px}.brk .tt{color:var(--navy);font-weight:700;border-top:1px solid var(--smoke);padding-top:8px}
 .okh{display:flex;gap:14px;align-items:center}.okh svg{width:48px;height:48px;flex:none}
 @media(max-width:380px){.tiles{gap:6px}.tiles button{font-size:12.5px;letter-spacing:-.02em}.tabs button{padding:4px 11px;font-size:13px}.box{padding:16px}.pb{padding:10px 12px}}
@@ -207,19 +209,23 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const PHONE='0483936872';
 // The booking is posted here before the customer goes to Stripe to pay.
 const HOOK='https://hooks.zapier.com/hooks/catch/12617246/Zg8oTTVWL4kpxxCI/';
-// Prices as listed on dcinspect.com.au. Change them here and the whole page follows. RATE is the deposit share.
-// The repair cost estimate (rce) is $220 + GST. It is due with the balance, so the deposit and the payment links stay the same.
-const P={buy:550,stage:600,pci:695,rce:220},RCE=Math.round(P.rce*110)/100,RATE=.1;
+// Prices from the quoting card, all including GST: a stage is $600 + GST and handover $660 + GST. Change them here and the whole page follows. RATE is the deposit share.
+const P={buy:550,stage:660,pci:726},RATE=.1;
+// What a pre-purchase inspection costs by home.
+const SIZES=[['Apartment, 1 to 3 bedrooms',550],['House, 2 bedrooms',550],['House, 3 bedrooms',605],['House, 4 bedrooms',649],['House, 5 bedrooms',847],['House on stumps or a subfloor',726]];
+// Repair cost estimate: one add-on, three prices before GST. The report decides which one applies, so the customer never picks.
+// It is due with the balance, so the deposit and the payment links stay the same.
+const RCE=[['Fewer than 5 major defects',180],['All minor defects',220],['6 to 10 major defects',280]],gst=n=>Math.round(n*110)/100,RMIN=gst(RCE[0][1]);
 // Free times, refreshed from the Australian calendar. While it is empty the page asks people to call.
 const AVAIL='https://raw.githubusercontent.com/ddunat/ads-marketing/free-times/au.json';
 // Stripe payment links for the deposit: buy, and stages:handover such as 2:1. Each has a fixed amount, so change them if a price changes.
 // A missing link means no booking is taken for it and people are asked to call.
-const PAY={'buy':'https://buy.stripe.com/eVqfZag5d73L8XZek39Ve00','0:1':'https://buy.stripe.com/14A9AM4mv3Rz0rt8ZJ9Ve01','1:0':'https://buy.stripe.com/5kQ5kwg5dfAh4HJ2Bl9Ve02','2:0':'https://buy.stripe.com/4gM5kw9GPewd2zBb7R9Ve03','3:0':'https://buy.stripe.com/4gM8wIbOXds97TV1xh9Ve04','4:0':'https://buy.stripe.com/6oUfZag5dbk17TV7VF9Ve05','1:1':'https://buy.stripe.com/8x27sE8CL5ZHeij6RB9Ve06','2:1':'https://buy.stripe.com/cNicMY06f9bTcab1xh9Ve07','3:1':'https://buy.stripe.com/6oU3cof1973Lgqr1xh9Ve08','4:1':'https://buy.stripe.com/eVqdR2g5dfAh1vxfo79Ve09'};
+const PAY={'buy':'https://buy.stripe.com/eVqfZag5d73L8XZek39Ve00','0:1':'https://buy.stripe.com/aFa4gs7yHewdfmna3N9Ve0a','1:0':'https://buy.stripe.com/00w00c06fewd4HJgsb9Ve0b','2:0':'https://buy.stripe.com/6oU5kw6uD73Lcab4Jt9Ve0c','3:0':'https://buy.stripe.com/00wcMYf193Rz0rt4Jt9Ve0d','4:0':'https://buy.stripe.com/4gMbIUf19bk14HJgsb9Ve0e','1:1':'https://buy.stripe.com/bJe9AM6uDbk14HJ2Bl9Ve0f','2:1':'https://buy.stripe.com/8x200caKTewd2zB1xh9Ve0g','3:1':'https://buy.stripe.com/3cI5kw4mvgElgqrdfZ9Ve0h','4:1':'https://buy.stripe.com/14A3co9GPewd7TVek39Ve0i'};
 const money=n=>'$'+n.toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const services=[
-['prepurchase','Pre-purchase building and pest','Structure, roof, subfloor, wet areas and termites, checked before you commit.','From '+money(P.buy)],
-['stages','New-build stages','Pre-slab, frame, lock-up, then fixing and waterproofing. Book one or all four.',money(P.stage)+' a stage'],
-['handover','Handover (PCI)','Every defect in your new home listed before you make the final payment.',money(P.pci)],
+['prepurchase','Pre-purchase building and pest','Structure, roof, subfloor, wet areas and termites, checked before you commit.','From '+money(P.buy)+' incl. GST'],
+['stages','New-build stages','Pre-slab, frame, lock-up, then fixing and waterproofing. Book one or all four.',money(P.stage)+' a stage, incl. GST'],
+['handover','Handover (PCI)','Every defect in your new home listed before you make the final payment.',money(P.pci)+' incl. GST'],
 ['renovation','Renovation inspection','What can move, what can’t, and a repair cost estimate to budget from.','Call for a quote'],
 ['witness','Expert witness reports','Independent reports for building disputes at VCAT and DBDRV.','Call for a quote']];
 $('car').innerHTML=services.map(s=>`<article><img src="img/${s[0]}.webp" alt="" width="800" height="600"><div><h3>${s[1]}</h3><p>${s[2]}</p><strong>${s[3]}</strong></div></article>`).join('');
@@ -273,8 +279,8 @@ q0:'What do you need inspected?',
 noPriceP:'It depends on the property and what you need. Call us and we’ll agree the price and the day.',
 q1:'Which day suits you?',time:'What time?',more:'More dates',full:'We have no free times near that postcode right now. Please call us.',noCal:'We can’t show the free times right now. Call us and we’ll find one.',gone:'That time has just been taken and nothing was charged. Go back and pick another.',later:'Need a weekend, a later date, or it’s urgent? Call 0483 936 872.',
 q2:'Where are we going?',sub:'Property address',nm:'Your name',ph:'Your mobile',em:'Your email',badPh:'Please enter your full phone number.',
-q3:'Check and pay the deposit.',sJob:'Inspection',sDay:'Day',sSub:'Property',sPrice:'Total',
-dep:'10% deposit',depP:'It comes off the final price.',rceP:'The deposit is 10% of the inspection. You pay for the estimate with the rest.',rceG:'The repair cost estimate comes after the report, usually within 12 to 24 hours.',pay:'Pay',
+q3:'Check and pay the deposit.',sJob:'Inspection',sDay:'Day',sSub:'Property',sPrice:'Total incl. GST',
+dep:'10% deposit',depP:'It comes off the final price.',rceP:'The deposit is 10% of the inspection. You pay for the estimate with the rest.',rceR:'The total starts at the lowest estimate price. We confirm yours once the report is done.',rceG:'The repair cost estimate comes after the report, usually within 12 to 24 hours.',pay:'Pay',
 terms:'You pay by card through Stripe. We confirm your booking after payment. If we can’t offer you a time, you get the full deposit back. Once it’s paid, we tell Meta that a booking was made, without your name or contact details, so we can measure our ads. <a href="https://dcinspect.com.au/privacy-policy">Privacy policy</a>',
 off:'Card payment isn’t switched on yet. Please call us to book.',
 send:'The booking didn’t go through and nothing was charged. Try again or call us.',
@@ -288,19 +294,19 @@ const ICO={buy:'M4 11l8-7 8 7v9H4zM9 20v-6h6v6',build:'M3 20h18M5 20V9M12 20V9M1
 // What the picture shows.
 const CAP={buy:'Cracks, hidden damp and termites. The thermal camera shows what the eye can’t.',slab:'Pre-slab. We check the mesh, membrane, formwork and pipes before the concrete covers them.',frame:'Frame. We check the studs, bracing, tie-downs and roof trusses.',lock:'Lock-up. Roof, outside walls, windows and doors are in.',fix:'Fixing. We check the waterproofing before the tiles go on.',pci:'Handover. Cracks, loose balustrades and unfinished work, listed for your builder to fix.','':'Pick what you need to see where we look. Drag the house to turn it.'};
 const view=()=>S.job=='buy'?'buy':isBuild()?S.look:'';
-const insp=()=>S.job=='buy'?P.buy:on().reduce((a,x)=>a+(x[0]=='pci'?P.pci:P.stage),0),total=()=>insp()&&insp()+(S.rce?RCE:0),priced=()=>S.job=='buy'||isBuild();
-const from=()=>S.job=='buy'?'from ':'',payLink=()=>PAY[key()];
+const insp=()=>S.job=='buy'?P.buy:on().reduce((a,x)=>a+(x[0]=='pci'?P.pci:P.stage),0),total=()=>insp()&&insp()+(S.rce?RMIN:0),priced=()=>S.job=='buy'||isBuild();
+const from=()=>S.job=='buy'||S.rce?'from ':'',rceT=()=>`${money(RMIN)} to ${money(gst(RCE[2][1]))}`,payLink=()=>PAY[key()];
 const jobText=()=>S.job=='buy'?'Pre-purchase building and pest':on().map(x=>x[1]).join(', ');
 const place0=()=>`<form class="step" id="wf" novalidate><h3>Where is the property?</h3><div><label for="bpc">Postcode</label><input type="text" id="bpc" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="3030" value="${esc(S.pc)}"></div><p class="err" id="perr" role="alert" hidden></p><button class="btn">See your quote</button></form>`;
 const placeBind=()=>$('wf').onsubmit=e=>{e.preventDefault();S.pc=$('bpc').value.trim();if(covered())return place();$('perr').hidden=false;$('perr').innerHTML=/^\d{4}$/.test(S.pc)?`That’s outside our usual Melbourne area. Call us on <a href="tel:${PHONE}">0483 936 872</a> and we’ll check for you.`:'That needs four digits, like 3030.'};
 const exStep=()=>`<form class="step" id="xf" novalidate><div class="qh"><span>Your quote</span><button type="button" class="back" id="chg">Change postcode</button></div><h3>Your inspection in ${esc(names[S.pc]||S.pc)}</h3>
 <div class="v3"><canvas id="cv" role="img" aria-label="Illustration of a house showing where we look"></canvas><div class="tabs" id="tabs"><button type="button">By eye</button><button type="button">Thermal</button></div></div><p class="cap" id="cap" aria-live="polite"></p>
-<div class="pb"><div>Your price<br><span id="dl"></span></div><div><output id="pr"></output><small id="pv"></small></div></div>
+<div class="pb"><div>Your price<small class="g">incl. GST</small><span id="dl"></span></div><div><output id="pr"></output><small id="pv"></small></div></div>
 <h4>${w('q0')}</h4><div id="jw"><div class="tiles" id="js">${Object.entries(jobs).map(j=>`<button type="button" data-k="${j[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[j[0]]}"/></svg>${j[1]}</button>`).join('')}</div><p class="err" id="jerr" role="alert" hidden style="margin-top:10px"></p></div>
 <div id="stg" class="step" style="animation:none"><h4>Choose your inspections</h4>
 ${stages.map(e=>`<div class="ex"><label class="sw"><span><b>${e[1]}</b><br><strong>+ ${money(e[0]=='pci'?P.pci:P.stage)}</strong></span><input type="checkbox" role="switch" data-x="${e[0]}"><span class="small">${e[2]}</span></label></div>`).join('')}</div>
-<div id="paid" class="step" style="animation:none"><h4>Add if you like</h4><div class="ex"><label class="sw"><span><b>Repair cost estimate</b><br><strong>+ ${money(P.rce)} + GST</strong></span><input type="checkbox" role="switch" id="rce"><span class="small">What the defects in your report should cost to fix, priced by a registered quantity surveyor. Use it to negotiate or plan repairs. Usually ready 12 to 24 hours after your report.<span id="r1"> The price is for one report.</span></span></label></div>
-<dl class="sum brk" id="brk"></dl><p class="small" id="pn"></p>
+<div id="paid" class="step" style="animation:none"><h4>Add if you like</h4><div class="ex"><label class="sw"><span><b>Repair cost estimate</b><br><strong>${money(RCE[0][1])} to ${money(RCE[2][1])} + GST</strong></span><input type="checkbox" role="switch" id="rce"><span class="small">What the defects in your report should cost to fix, priced by a registered quantity surveyor. Use it to negotiate or plan repairs. Usually ready 12 to 24 hours after your report.</span></label><dl class="sum lv">${RCE.map(r=>`<dt>${r[0]}</dt><dd>${money(r[1])} + GST</dd>`).join('')}</dl><p class="small">Just switch it on. Your report decides which price applies, and we confirm it with you first.<span id="r1"> The price is for one report.</span></p></div>
+<dl class="sum brk" id="brk"></dl><dl class="sum brk" id="sz"><dt class="inc"><b>Price by home, incl. GST</b></dt>${SIZES.map(x=>`<dt>${x[0]}</dt><dd>${money(x[1])}</dd>`).join('')}</dl><p class="small" id="pn"></p>
 <p class="sn"></p><button class="btn" id="xn">Choose a time</button><p class="small">Today you only pay the 10% deposit. You get the report the same day as the inspection, or your money back.</p></div>
 <p id="byp" hidden>${w('noPriceP')}</p><a class="btn call" href="tel:${PHONE}">Questions? Call us</a></form>`;
 let shown=0,ticker=0;
@@ -310,15 +316,16 @@ function exUpd(from0){soon();
  $('cap').textContent=CAP[view()];$('stg').hidden=!isBuild();$('xf').classList.toggle('bld',isBuild());$('paid').hidden=call;$('byp').hidden=!call;$('brk').hidden=!n;$('tabs').hidden=['slab','frame','lock'].includes(view());
  stages.forEach(e=>$('stg').querySelector(`[data-x=${e[0]}]`).checked=!!S.x[e[0]]);
  $('rce').checked=!!S.rce;$('r1').hidden=on().length<2;
- const show=v=>$('pr')&&($('pr').textContent=from()+money(Math.round(v))),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const show=v=>$('pr')&&($('pr').innerHTML=(from()&&'<i>from </i>')+money(Math.round(v))),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  cancelAnimationFrame(ticker);
- if(no)$('pr').textContent=call?'On request':'From '+money(P.buy);
+ if(no)$('pr').innerHTML=call?'On request':'<i>From </i>'+money(P.buy);
  else if(from0||!d||calm)show(n);
  else{const a=shown,t0=performance.now(),go=q=>{const k=Math.min(1,(q-t0)/450);show(a+(n-a)*(1-(1-k)**3));if(k<1)ticker=requestAnimationFrame(go)};go(t0)}
  $('dl').innerHTML=d&&!from0&&!no&&shown?`<span class="chip">${d>0?'+':'−'} ${money(Math.abs(d))}</span>`:'';shown=no?0:n;
  $('pv').textContent=!no&&n?money(insp()*RATE)+' deposit today':'';
- $('brk').innerHTML=(S.job=='buy'?`<dt>Pre-purchase building and pest</dt><dd>From ${money(P.buy)}</dd><dd class="inc">Structure, roof, subfloor, wet areas and termites, with thermal imaging and moisture meters.</dd>`:on().map(e=>`<dt>${e[1]}</dt><dd>${money(e[0]=='pci'?P.pci:P.stage)}</dd>`).join(''))+(S.rce?`<dt>Repair cost estimate</dt><dd>${money(RCE)} incl. GST</dd>`:'')+`<dt class="tt">Total</dt><dd class="tt" id="tt">${from()+money(n)}</dd><dt>${S.rce?'Deposit':w('dep')} today</dt><dd>${money(insp()*RATE)}</dd>${S.rce?`<dd class="inc">${w('rceP')}</dd>`:''}`;
- $('pn').textContent=S.job=='buy'?'The final price depends on the size and condition of the home. We confirm it before we come.':on().length>1?'You pick the day of the first inspection now. We book the others with you as the build moves along.':'';$('pn').hidden=!$('pn').textContent}
+ $('brk').innerHTML=(S.job=='buy'?`<dt>Pre-purchase building and pest</dt><dd>From ${money(P.buy)}</dd><dd class="inc">Structure, roof, subfloor, wet areas and termites, with thermal imaging and moisture meters.</dd>`:on().map(e=>`<dt>${e[1]}</dt><dd>${money(e[0]=='pci'?P.pci:P.stage)}</dd>`).join(''))+(S.rce?`<dt>Repair cost estimate, incl. GST</dt><dd>${rceT()}</dd>`:'')+`<dt class="tt">Total incl. GST</dt><dd class="tt" id="tt">${from()+money(n)}</dd><dt>${S.rce?'Deposit':w('dep')} today</dt><dd>${money(insp()*RATE)}</dd>${S.rce?`<dd class="inc">${w('rceR')} ${w('rceP')}</dd>`:''}`;
+ $('sz').hidden=S.job!='buy';
+ $('pn').textContent=S.job=='buy'?'We confirm your price before we come.':on().length?'These prices are for homes with up to 4 bedrooms. If yours is bigger, we confirm the price before we come.'+(on().length>1?' You pick the day of the first inspection now. We book the others with you as the build moves along.':''):'';$('pn').hidden=!$('pn').textContent}
 function exBind(){const f=$('xf'),v=house($('cv'),view()),tb=[...$('tabs').children];let own=0,tm=0;
  const mode=h=>{tb.forEach((b,i)=>b.setAttribute('aria-pressed',i==h));v.heat(h)};
  tb.forEach((b,i)=>b.onclick=()=>{own=1;clearTimeout(tm);mode(i)});
@@ -492,8 +499,8 @@ function book(focus){
  if(S.step==1)el.innerHTML=exStep();
  if(S.step==2)el.innerHTML=dayStep(back);
  if(S.step==3)el.innerHTML=`<form class="step" id="qf"><h3>${w('q2')}</h3>${fld('sub',w('sub'),'sub','text','street-address')}${fld('nm',w('nm'),'name','text','name')}${fld('ph',w('ph'),'phone','tel','tel')}${fld('em',w('em'),'email','email','email')}<button class="btn">${w('next')}</button>${back}</form>`;
- if(S.step==4){const n=total();el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${on().length>1?'First inspection':w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}, ${esc(S.pc)}</dd>${S.rce?`<dt>Repair cost estimate</dt><dd>${money(RCE)} incl. GST</dd>`:''}<dt>${w('sPrice')}</dt><dd>${from()+money(n)}</dd></dl>
-<div class="tot"><span>${S.rce?'Deposit':w('dep')}</span><output>${money(insp()*RATE)}</output><span class="small">${w('depP')}${S.rce?' '+w('rceP'):''}</span></div>
+ if(S.step==4){const n=total();el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${on().length>1?'First inspection':w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}, ${esc(S.pc)}</dd>${S.rce?`<dt>Repair cost estimate, incl. GST</dt><dd>${rceT()}</dd>`:''}<dt>${w('sPrice')}</dt><dd>${from()+money(n)}</dd></dl>
+<div class="tot"><span>${S.rce?'Deposit':w('dep')}</span><output>${money(insp()*RATE)}</output><span class="small">${w('depP')}${S.rce?' '+w('rceP')+' '+w('rceR'):''}</span></div>
 <div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
 ${gar(S.rce)}${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(insp()*RATE)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
  if(S.step==5){let b={};try{b=JSON.parse(sessionStorage.dcb||'{}')}catch{}
