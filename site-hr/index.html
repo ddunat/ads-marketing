@@ -64,7 +64,7 @@ header img{height:46px;width:auto}
 .seg button:hover,.opts button:hover,.chips button:hover{border-color:var(--blue)}
 .seg [aria-pressed=true],.opts [aria-pressed=true],.chips [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{padding:8px 16px}.chips small{font-size:13px;font-weight:400}
-.lang{display:flex;gap:10px;align-items:center}.lang .btn{padding:8px 16px}.lang i{font-style:normal;text-transform:none}#lang{gap:0}
+.lang{display:flex;gap:10px;align-items:center}.lang .btn{padding:8px 16px}.ls{display:none}#lang{gap:0}
 input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer;margin:0}
 .tick{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.tick input{width:26px;height:26px;accent-color:var(--blue);flex:none}
 .tot output{font-size:clamp(46px,10vw,68px);font-weight:700;line-height:1;letter-spacing:-.04em;color:var(--blue);font-variant-numeric:tabular-nums}
@@ -136,7 +136,7 @@ footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-h
 .chk .ans{margin:0;padding:0;background:none;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}.chk .ans b{font-size:20px}.chk .ans span{grid-column:1/-1;font-size:15px;line-height:1.4}.chk .ans .btn{grid-column:1/-1;margin-top:8px}#cchg{display:block;font-size:15px}}
 @media(max-width:759px) and (max-height:760px){.hero{padding-top:10px;padding-bottom:12px}header{padding-bottom:10px}h1{font-size:clamp(28px,8.2vw,34px)}.hg p{font-size:15px;line-height:1.4;margin:8px 0 8px}.hg .chk{padding:10px 14px 12px}.chk label,.chk h3{font-size:18px;margin-bottom:8px!important}}
 @media(max-width:380px){.chk .chips{gap:6px}.chk .chips button{font-size:15px}.chk .chips small{font-size:11px}}
-@media(max-width:480px){.nav,.lang i{display:none}header{gap:10px}header img{height:auto;width:min(38vw,159px)}.lang{gap:8px}.lang .btn{padding:6px 12px;font-size:17px}.stick{padding-inline:12px;gap:8px}.stick .btn,.stick .btn:last-child{flex:1 1 auto;white-space:nowrap;padding:10px 8px;font-size:clamp(15px,4.4vw,18px)}}
+@media(max-width:480px){.nav,.ll{display:none}.ls{display:inline}header{gap:10px}header img{height:auto;width:min(38vw,159px)}.lang{gap:8px}.lang .btn{padding:6px 12px;font-size:17px}.stick{padding-inline:12px;gap:8px}.stick .btn,.stick .btn:last-child{flex:1 1 auto;white-space:nowrap;padding:10px 8px;font-size:clamp(15px,4.4vw,18px)}}
 .spl{position:fixed;z-index:99;width:0;height:0;pointer-events:none}.spl i{position:absolute;left:0;top:0;display:block;box-sizing:border-box;opacity:0}
 .spl .dr{width:22px;height:22px;background:#22c3ff;border:2.5px solid #141e2f;border-radius:0 50% 50% 50%}
 .spl .bt{width:12px;height:12px;background:#22c3ff;border:2px solid #141e2f;border-radius:50%}.spl .rg{width:92px;height:34px;border:3px solid #3483fa;border-radius:50%}
@@ -155,12 +155,16 @@ footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-h
 .brk{grid-template-columns:1fr auto;gap:8px 0;background:var(--cloud);border-radius:12px;padding:14px 16px}.brk dt{color:#48536a;padding-right:14px;line-height:1.35}.brk .inc{grid-column:1/-1;text-align:left;font-weight:400;font-size:14px;line-height:1.4;color:#48536a;margin-top:-6px}.brk .tt{color:var(--navy);font-weight:700;border-top:1px solid var(--smoke);padding-top:8px}
 .okh{display:flex;gap:14px;align-items:center}.okh svg{width:48px;height:48px;flex:none}
 @media(max-width:380px){.tiles{gap:6px}.tiles button{font-size:12.5px;letter-spacing:-.02em}.tabs button{padding:4px 11px;font-size:13px}.box{padding:16px}.pb{padding:10px 12px}}
+.sn:empty{display:none}.box .sn{display:flex;gap:10px;align-items:center;margin:0;padding:11px 14px;border-radius:12px;background:#e2f5ea;color:#0d5c32;font-weight:700;font-size:16px;line-height:1.35}.box .sn::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#128a4a}
+.gar{display:grid;gap:6px;border:2px solid #128a4a;border-radius:14px;padding:14px 16px;background:#fff}.gar b{font-size:19px;line-height:1.25;letter-spacing:-.01em}.gar .small{color:#48536a;line-height:1.45}
+.nxt{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:14px}.nxt li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;gap:12px;line-height:1.45}.nxt li::before{content:counter(n);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:700}
+.box .jobs{grid-template-columns:1fr 1fr;gap:12px;margin:0}.box .jobs h3{font-size:18px}.box .jobs div{padding:12px}
 @media(prefers-reduced-motion:reduce){.rw{overflow-x:auto}.rt figure[aria-hidden]{display:none}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <section class="band navy hero" id="top"><div class="in">
-<header><img src="img/logo.png" alt="DC Building Inspectors" width="837" height="200"><div class="lang"><button class="btn w" id="lang" type="button" lang="en" aria-label="English">EN<i>glish</i></button><a class="btn call" href="tel:+385992080227" data-en="Call us">Nazovite</a></div></header>
+<header><img src="img/logo.png" alt="DC Building Inspectors" width="837" height="200"><div class="lang"><button class="btn w" id="lang" type="button" lang="en" aria-label="English"><span class="ls">EN</span><span class="ll">English</span></button><a class="btn call" href="tel:+385992080227" data-en="Call us">Nazovite</a></div></header>
 <div class="hg">
 <h1 data-en="We find the leak|or you don’t pay.<a class=ast href=#uvjeti aria-label='Guarantee terms'>*</a>"><span class="b">Pronađemo curenje</span> ili ne plaćate.<a class="ast" href="#uvjeti" aria-label="Uvjeti jamstva">*</a></h1>
 <div class="m"><img src="img/mascot.webp" alt="" width="740" height="1000"></div>
@@ -171,7 +175,7 @@ footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-h
 </div></div></section>
 <section class="rev" aria-labelledby="rvT"><a class="rs" href="https://www.google.com/maps?cid=7437370209549429146" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><b data-en="4.8">4,8</b><span id="rvT"><i class="st" style="--p:96%" aria-hidden="true">★★★★★</i><span data-en="on Google, from 21 reviews">na Googleu, iz 21 recenzije</span></span></a>
 <div class="rw" id="rw"><div class="rt" id="rt"></div></div></section>
-<div class="facts"><ul><li data-en="From €220 + VAT">Od 220 € + PDV</li><li data-en="Neutral, blames nobody">Neutralno, bez prozivanja</li></ul></div>
+<div class="facts"><ul><li class="sn"></li><li data-en="From €220 + VAT">Od 220 € + PDV</li><li data-en="Neutral, blames nobody">Neutralno, bez prozivanja</li></ul></div>
 
 <section class="band" id="symptom"><div class="in est"><div><h2 data-en="What are|you seeing?"><span class="b">Što</span> primjećujete?</h2><p style="margin-top:16px" data-en="Pick the closest match and we'll show you where we'd usually start.">Odaberite ono što je najbliže i pokazat ćemo vam odakle obično krećemo.</p></div>
 <div class="pan"><div class="opts" id="syms"></div><div id="res" aria-live="polite"></div></div></div></section>
@@ -190,7 +194,7 @@ footer .m{width:250px}footer p{font-size:15px}footer .fine{font-size:13px;line-h
 
 <section class="band" id="buy"><div class="in q"><img src="img/kupnja.webp" alt="" width="800" height="600" loading="lazy" class="pic"><div><h2 data-en="Buying a house|here?"><span class="b">Kupujete</span> nekretninu?</h2><p style="margin:16px 0" data-en="The energy certificate covers consumption. It says nothing about damp, the roof, cracks, old wiring and pipes, or what was added later. We check those before you pay.">Energetski certifikat govori o potrošnji energije. Ne govori ništa o vlazi, krovu, pukotinama, starim instalacijama ni o onome što je naknadno dograđeno. To pregledamo prije nego što platite.</p><p style="margin-bottom:24px" data-en="The report comes in Croatian and English, with a photo for every finding and a clear order: what's urgent, what can wait and what needs a further check. We take no agency commission.">Izvještaj je na hrvatskom i engleskom, s fotografijom za svaki nalaz i jasnim redoslijedom: što je hitno, što može čekati i što treba dalje provjeriti. Ne uzimamo proviziju od agencija.</p><a class="btn call" href="tel:+385992080227" data-en="Call now">Nazovite sada</a></div></div></section>
 
-<section class="band" id="faq" style="background:var(--soft)"><div class="in faq"><div><h2 data-en="Good|questions."><span class="b">Česta</span> pitanja.</h2><p style="margin-top:16px"><span data-en="Something else? Call us Monday to Friday, 9am to 5pm:">Zanima vas nešto drugo? Zovite od ponedjeljka do petka, 9 do 17 sati:</span> <a class="tel" href="tel:+385992080227">099 2080 227</a></p></div><div id="fq"></div></div></section>
+<section class="band" id="faq" style="background:var(--soft)"><div class="in faq"><div><h2 data-en="Good|questions."><span class="b">Česta</span> pitanja.</h2><p style="margin-top:16px"><span data-en="You can book here at any time. For questions, call us Monday to Friday, 9am to 5pm:">Termin možete rezervirati ovdje u bilo koje doba. Za pitanja zovite od ponedjeljka do petka, 9 do 17 sati:</span> <a class="tel" href="tel:+385992080227">099 2080 227</a></p></div><div id="fq"></div></div></section>
 
 <footer class="band navy"><div class="in"><img class="m" src="img/badge.webp" alt="" width="900" height="900" loading="lazy"><h2 data-en="Hear dripping?|Call us."><span class="b">Čujete kapanje?</span> Javite se.</h2>
 <div class="acts" style="justify-content:center"><a class="btn" href="#termin" data-en="Book a visit">Rezervirajte termin</a><a class="btn call" href="tel:+385992080227">099 2080 227</a></div>
@@ -258,12 +262,14 @@ const past=[
 ['hr-racun',['Cijev pod zemljom','Leaking underground pipe'],['Curila je šest mjeseci. Račun za vodu: 80.000 €.','It leaked for six months. The water bill: €80,000.'],'DRkKMHZDGAe'],
 ['hr-prozor',['Vlaga oko prozora','Damp around a window'],['Novogradnja od tri mjeseca. Zid izgleda suho, a termokamera pokazuje da nije.','A three-month-old new build. The wall looks dry. The thermal camera shows it isn’t.'],'DQ1TpCMjEgJ'],
 ['hr-krov',['Voda uz rub krova','Water at the roof edge'],['Vijci u limu samo su zaliveni silikonom. Kad silikon popuca, voda ulazi.','The screws in the flashing were only covered with silicone. When it cracks, water gets in.'],'DgmyQP2MmNZ']];
+const reel=j=>`<a href="https://www.instagram.com/reel/${j[3]}/" target="_blank" rel="noopener"><span><img src="img/${j[0]}.webp" alt="" width="600" height="750" loading="lazy"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#3483fa" stroke="#fff" stroke-width="4"/><path d="M24 18 43 30 24 42z" fill="#fff"/></svg></span><div><h3>${L(j[1])}</h3><p>${L(j[2])}</p><b>${t('Pogledajte video','Watch the video')}</b></div></a>`;
 const extras=[
 ['geofon',['Geofon','Geophone'],['Osjetljiv mikrofon kojim slušamo vodu u cijevima pod tlakom. Nije za kanalizaciju ni odvode.','A sensitive microphone that listens for water in pressurised pipes. Not for drains or sewers.'],['+ 220 €','+ €220']],
 ['plin',['Plin za praćenje','Tracer gas'],['Cijev praznimo i punimo dušikom s malo vodika, pa detektorom tražimo gdje izlazi. Plin nije otrovan ni zapaljiv. Geofon je uključen.','We empty the pipe, fill it with nitrogen and a little hydrogen, then scan for where it escapes. The mix isn’t toxic or flammable. The geophone is included.'],['od 580 €','from €580']],
 ['tpo',['Buckleys Wet Roof Pro 2','Buckleys Wet Roof Pro 2'],['Za ravne krovove s TPO membranom. Krov namočimo, kroz vodu pustimo slabu struju i sondama je pratimo do mjesta gdje membrana propušta. Metoda je vrlo precizna, ali podloga ispod membrane mora provoditi struju.','For flat roofs with a TPO membrane. We wet the roof, pass a small current through the water and follow it with probes to where the membrane leaks. It’s highly accurate, but the layer under the membrane has to conduct electricity.'],['Po narudžbi','On request']],
 ['boja',['Test bojom ili probno plavljenje','Dye test or flood test'],['Jedno mjesto polijemo obojenom vodom i gledamo izlazi li boja ispod. Kod probnog plavljenja vodom punimo cijeli balkon ili terasu.','We splash one area with coloured water and look for the dye coming out below. For a flood test we fill the whole balcony or terrace with water.'],['od 180 €','from €180']]];
 const faqs=[
+[['Kada možete doći?','How soon can you come?'],['Slobodne termine vidite čim odaberete mjesto. <span class="sn"></span>','You see the free times as soon as you pick your area. <span class="sn"></span>']],
 [['Što ako ne pronađete curenje?','What if you don’t find the leak?'],['Ne plaćate pregled. Vraćamo vam ono što ste platili, uključujući predujam. Uvjeti jamstva nalaze se na dnu stranice.','You don’t pay for the inspection. We refund what you paid, including the deposit. The guarantee terms are at the bottom of the page.']],
 [['Morate li razbijati pločice?','Do you need to break tiles?'],['Ne. Curenje tražimo termovizijom i mjerenjem vlage, a po potrebi i ispitivanjem tlaka, geofonom ili plinom.','No. We look for leaks using thermal imaging and moisture readings, plus pressure tests, a geophone or gas when needed.']],
 [['Koliko traje pregled?','How long does it take?'],['Ovisi o veličini. Stan ili kuću obično pregledamo u jednom dolasku.','It depends on the size. A flat or house is usually done in one visit.']],
@@ -299,10 +305,12 @@ q1:['Koji vam dan odgovara?','Which day suits you?'],time:['U koliko sati?','Wha
 q2:['Gdje dolazimo?','Where are we going?'],sub:['Adresa nekretnine','Property address'],nm:['Vaše ime','Your name'],ph:['Vaš mobitel','Your mobile'],em:['Vaš e-mail','Your email'],badPh:['Upišite cijeli broj telefona.','Please enter your full phone number.'],
 q3:['Provjerite i platite predujam.','Check and pay the deposit.'],sJob:['Usluga','Service'],sDay:['Termin','Day'],sSub:['Adresa','Address'],sPrice:['Ukupno','Total'],
 dep:['Predujam','Deposit'],depP:['Odbija se od konačne cijene. Ostatak plaćate na dan pregleda, nakon pregleda.','It comes off the final price. You pay the rest on the day, after the inspection.'],pay:['Platite','Pay'],
-terms:['Plaćate karticom preko Stripea. Termin potvrđujemo nakon uplate. Ako vam ne možemo ponuditi termin, vraćamo cijeli predujam. Ako ne pronađemo curenje, ne plaćate.<a class="ast" href="#uvjeti" aria-label="Uvjeti jamstva">*</a>','You pay by card through Stripe. We confirm your booking after payment. If we can’t offer you a time, you get the full deposit back. If we don’t find the leak, you don’t pay.<a class=ast href=#uvjeti aria-label="Guarantee terms">*</a>'],
+terms:['Plaćate karticom preko Stripea. Termin potvrđujemo nakon uplate. Ako vam ne možemo ponuditi termin, vraćamo cijeli predujam.','You pay by card through Stripe. We confirm your booking after payment. If we can’t offer you a time, you get the full deposit back.'],
 off:['Plaćanje karticom još nije uključeno. Za termin nas nazovite.','Card payment isn’t switched on yet. Please call us to book.'],
 send:['Rezervacija nije prošla i ništa nije naplaćeno. Pokušajte ponovno ili nas nazovite.','The booking didn’t go through and nothing was charged. Try again or call us.'],
-done:['Hvala, predujam je plaćen.','Thank you, your deposit is paid.'],doneP:['Potvrda termina stiže e-mailom.','Your booking confirmation is coming by email.']};
+gar:['Pronađemo curenje ili ne plaćate.','We find the leak or you don’t pay.'],garP:['Ako ne pronađemo uzrok curenja ili vlage, vraćamo vam sve što ste platili za pregled, uključujući predujam od 50 €.','If we don’t find the cause of the leak or damp, we refund everything you paid for the inspection, including the €50 deposit.'],garS:['Povrat ovisi o dokazima i našoj procjeni te o tome da se popravci izvode u skladu s našim izvještajem i savjetima.','Refunds depend on the evidence and our assessment, and on repairs being carried out in line with our report and advice.'],
+done:['Hvala, predujam je plaćen.','Thank you, your deposit is paid.'],doneP:['Potvrda termina stiže e-mailom, obično za nekoliko minuta. Ako je ne vidite, provjerite neželjenu poštu.','Your booking confirmation is coming by email, usually within a few minutes. If you can’t see it, check your spam folder.']};
+const gar=()=>`<div class="gar"><b>${w('gar')}</b><span>${w('garP')}</span><span class="small">${w('garS')}</span></div>`;
 const w=k=>L(W[k]),LOC=()=>S.lang=='en'?'en-GB':'hr-HR',money=n=>n.toLocaleString(LOC(),{maximumFractionDigits:2})+' €';
 const area=()=>['zagreb','split','rijeka','osijek','istra','zadar','x'][S.city]||'',kind=()=>'all';
 const where=()=>`<div class="opts" id="wc">${cities.map((c,i)=>`<button type="button" aria-pressed="${i==S.city}">${place(c)}</button>`).join('')}</div>`;
@@ -344,7 +352,7 @@ const exStep=()=>`<form class="step" id="xf" novalidate><div class="qh"><span>${
 <div id="paid" class="step" style="animation:none"><h4>${t('Dodajte po želji','Add if you like')}</h4>
 ${extrasList().map(e=>`<div class="ex"><label class="sw"><span><b>${e[1]}</b><br><strong>${tag(e)}</strong></span><input type="checkbox" role="switch" data-x="${e[0]}"><span class="small">${e[2]}</span></label></div>`).join('')}
 <dl class="sum brk" id="brk"></dl>${farNote()}
-<button class="btn" id="xn">${t('Odaberite termin','Choose a time')}</button><p class="small">${t('Danas plaćate samo predujam od 50 €. Ostatak plaćate na dan pregleda, nakon pregleda. Ako ne pronađemo curenje, ne plaćate.','Today you only pay the €50 deposit. You pay the rest on the day, after the inspection. If we don’t find the leak, you don’t pay.')}<a class="ast" href="#uvjeti" aria-label="${t('Uvjeti jamstva','Guarantee terms')}">*</a></p></div>
+<p class="sn"></p><button class="btn" id="xn">${t('Odaberite termin','Choose a time')}</button><p class="small">${t('Danas plaćate samo predujam od 50 €. Ostatak plaćate na dan pregleda, nakon pregleda. Ako ne pronađemo curenje, ne plaćate.','Today you only pay the €50 deposit. You pay the rest on the day, after the inspection. If we don’t find the leak, you don’t pay.')}<a class="ast" href="#uvjeti" aria-label="${t('Uvjeti jamstva','Guarantee terms')}">*</a></p></div>
 <p id="byp" hidden>${w('noPriceP')}</p><a class="btn call" href="tel:${PHONE}">${t('Imate pitanje? Nazovite','Questions? Call us')}</a></form>`;
 let shown=0,ticker=0;
 function exUpd(from0){
@@ -464,6 +472,10 @@ function cal(){
  const on=(a,f)=>$('cal').querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>{const v=b.dataset[a];f(v);cal();$('cal').querySelector(`[data-${a}="${v}"]`)?.focus({preventScroll:true})});
  on('d',v=>S.day=v);on('t',v=>S.time=+v);if($('mr'))$('mr').onclick=()=>{S.more=1;cal()}}
 const dayText=(s,long)=>new Date(s+'T12:00').toLocaleDateString(LOC(),long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'});
+// The first free day from the live calendar: anywhere at first, then for the place that was picked. Shown wherever the page has an empty .sn.
+function first(){if(!A)return 0;if(area()&&1){const s=slots()[0];return s?[s[0],s[1][0]]:0}
+ const t=nowDay(),k=area()?Object.values(A.areas[area()]||{}).map(n=>A.sets[n]):A.sets,i=A.days.findIndex((d,i)=>d>t&&k.some(m=>m[i]));return i<0?0:[A.days[i],0]}
+function soon(){const f=first(),x=f?t('Prvi slobodan termin: ','First free visit: ')+dayText(f[0],1)+(f[1]?t(' u ',' at ')+f[1]+':00':t(', ovisno o mjestu',', depending on the area')):'';document.querySelectorAll('.sn').forEach(e=>e.textContent=x)}
 let busy=0;
 async function pay(trap){
  if(busy)return;
@@ -477,8 +489,12 @@ async function pay(trap){
  // Never take money for a booking we did not receive.
  if(!ok){S.err='send';return book(1)}
  // Kept in this tab only, so the thank-you page can show the booking.
- try{sessionStorage.dcb=JSON.stringify({day:S.day,time:S.time,sub:S.sub})}catch{}
+ try{sessionStorage.dcb=JSON.stringify({day:S.day,time:S.time,sub:S.sub,job:S.job})}catch{}
  S.err='';location.href=link+'?'+new URLSearchParams({client_reference_id:S.ref,prefilled_email:S.email,locale:S.lang||'en'})}
+// After the payment: what happens next, what we need, the guarantee again and two of our own jobs that fit the problem.
+const after=(job,day)=>`<h3>${t('Što slijedi','What happens next')}</h3><ol class="nxt">${day&&Date.parse(day)-Date.parse(nowDay())<1728e5?'':`<li><span>${t('<b>Dan prije</b> šaljemo vam podsjetnik e-mailom.','<b>The day before</b>, we email you a reminder.')}</span></li>`}<li><span>${t('<b>Na dan pregleda</b> tražimo uzrok i odmah vam objasnimo što smo pronašli.','<b>On the day</b>, we look for the cause and explain what we found straight away.')}</span></li><li><span>${t('<b>Nakon pregleda</b> plaćate ostatak.','<b>After the inspection</b>, you pay the rest.')}</span></li></ol>
+<h3>${t('Što trebamo od vas','What we need from you')}</h3><ol class="nxt"><li><span>${t('Pristup mjestu gdje se vidi vlaga ili curenje i vodomjeru, ako ga imate.','Access to the damp or leaking area, and to the water meter if you have one.')}</span></li><li><span>${t('Fotografije, ako ih imate. Pošaljite ih kao odgovor na naš e-mail.','Photos, if you have any. Send them by replying to our email.')}</span></li>${job=='floor'?`<li><span>${t('Uključite grijanje nekoliko sati prije našeg dolaska.','Turn the heating on a few hours before we arrive.')}</span></li>`:job=='above'?`<li><span>${t('Pristanak susjeda, jer pregledavamo oba stana.','Your neighbour’s agreement, because we inspect both flats.')}</span></li>`:''}</ol>
+${gar()}<h3>${t('Pogledajte kako radimo','See how we work')}</h3><div class="jobs">${({roof:[3,2],damp:[2,0],floor:[2,0]}[job]||[0,1]).map(i=>reel(past[i])).join('')}</div>`;
 function book(focus){
  const el=$('step'),call=`<a class="btn call" href="tel:${PHONE}">${w('call')}</a>`,back=S.step&&S.step<5?`<button type="button" class="back" id="bk">${w('back')}</button>`:'';$('bar').style.width=[20,40,60,80,95,100][S.step]+'%';
  const fld=(id,l,k,type,ac)=>`<div><label for="${id}">${l}</label><input type="${type}" id="${id}" autocomplete="${ac}" maxlength="120" required value="${esc(S[k])}"></div>`;
@@ -489,11 +505,11 @@ function book(focus){
  if(S.step==4){el.innerHTML=`<div class="step"><h3>${w('q3')}</h3><dl class="sum"><dt>${w('sJob')}</dt><dd>${jobText()}</dd><dt>${w('sDay')}</dt><dd>${dayText(S.day,1)}, ${S.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(S.sub)}</dd><dt>${t('Osnovni pregled','Standard inspection')}</dt><dd>${from()+span(here().p)}</dd>${picked().map(e=>`<dt>${e[1]}</dt><dd>${tag(e)}</dd>`).join('')}<dt>${w('sPrice')}</dt><dd>${from()+span(total())} + ${t('PDV','VAT')}<br><span class="small">${from()+span(total(),VAT)} ${t('s PDV-om','incl. VAT')}</span></dd></dl>${farNote()}
 <div class="tot"><span>${w('dep')}</span><output>${money(DEPOSIT)}</output><span class="small">${w('depP')}</span></div>
 <div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
-${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(DEPOSIT)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
+${gar()}${S.err?`<p class="err" role="alert">${w(S.err)}</p>`:''}<button type="button" class="btn" id="go">${w('pay')} ${money(DEPOSIT)}</button>${S.err?call:''}<p class="small">${w('terms')}</p>${back}</div>`}
  if(S.step==5){let b={};try{b=JSON.parse(sessionStorage.dcb||'{}')}catch{}
   const z=n=>b.day.replace(/-/g,'')+'T'+pad(b.time+n)+'0000';
-  el.innerHTML=`<div class="step"><div class="okh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#128a4a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${w('done')}</h3></div><p>${w('doneP')}</p>${b.day?`<dl class="sum brk"><dt>${w('sDay')}</dt><dd>${dayText(b.day,1)}, ${b.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(b.sub)}</dd><dt>${w('dep')}</dt><dd>${money(DEPOSIT)}</dd></dl><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${esc(new URLSearchParams({action:'TEMPLATE',text:'DC Building Inspectors',dates:z(0)+'/'+z(1),ctz:'Europe/Zagreb',location:b.sub}))}">${t('Dodajte u kalendar','Add to your calendar')}</a>`:''}${call}</div>`}
- if($('xf'))exBind();
+  el.innerHTML=`<div class="step"><div class="okh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#128a4a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${w('done')}</h3></div><p>${w('doneP')}</p>${b.day?`<dl class="sum brk" style="grid-template-columns:auto 1fr"><dt>${w('sDay')}</dt><dd>${dayText(b.day,1)}, ${b.time}:00</dd><dt>${w('sSub')}</dt><dd>${esc(b.sub)}</dd><dt>${w('dep')}</dt><dd>${money(DEPOSIT)}</dd></dl><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${esc(new URLSearchParams({action:'TEMPLATE',text:'DC Building Inspectors',dates:z(0)+'/'+z(1),ctz:'Europe/Zagreb',location:b.sub}))}">${t('Dodajte u kalendar','Add to your calendar')}</a>`:''}${after(b.job,b.day)}${call}</div>`}
+ if($('xf'))exBind();soon();
  if($('df')){cal();$('df').onsubmit=e=>{e.preventDefault();S.step=3;book(1)}}
  if($('bk'))$('bk').onclick=()=>{S.err='';S.step--;book(1)};
  if($('go'))$('go').onclick=e=>{const v=$('hp').value;e.currentTarget.disabled=true;e.currentTarget.textContent=w('wait');pay(v)};
@@ -509,18 +525,18 @@ addEventListener('scroll',()=>{const r=$('termin').getBoundingClientRect();docum
 // Tap the reviews to pause them, tap again to go on.
 $('rw').onclick=()=>$('rw').classList.toggle('off');
 function render(){
- const en=S.lang=='en';document.documentElement.lang=S.lang;$('lang').innerHTML=en?'HR<i>vatski</i>':'EN<i>glish</i>';$('lang').setAttribute('aria-label',en?'Hrvatski':'English');$('lang').lang=en?'hr':'en';
+ const en=S.lang=='en';document.documentElement.lang=S.lang;$('lang').innerHTML=en?'<span class="ls">HR</span><span class="ll">Hrvatski</span>':'<span class="ls">EN</span><span class="ll">English</span>';$('lang').setAttribute('aria-label',en?'Hrvatski':'English');$('lang').lang=en?'hr':'en';
  tr.forEach(([e,h,g])=>e.innerHTML=en?g:h);
  const cards=a=>a.map(s=>`<article><img src="img/${s[0]}.webp" alt="" width="800" height="600" loading="lazy"><div><h3>${L(s[1])}</h3><p>${L(s[2])}</p>${s[3]?`<strong>${L(s[3])}</strong>`:''}</div></article>`).join('');
  const rv=h=>revs.map(v=>`<figure${h}><figcaption>${v[0]}<i class="st" role="img" aria-label="5/5">★★★★★</i></figcaption><blockquote>${L(v[1])}</blockquote></figure>`).join('');$('rt').innerHTML=rv('')+rv(' aria-hidden="true"');
- $('vids').innerHTML=past.map(j=>`<a href="https://www.instagram.com/reel/${j[3]}/" target="_blank" rel="noopener"><span><img src="img/${j[0]}.webp" alt="" width="600" height="750" loading="lazy"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#3483fa" stroke="#fff" stroke-width="4"/><path d="M24 18 43 30 24 42z" fill="#fff"/></svg></span><div><h3>${L(j[1])}</h3><p>${L(j[2])}</p><b>${t('Pogledajte video','Watch the video')}</b></div></a>`).join('');
+ $('vids').innerHTML=past.map(reel).join('');
  $('car').innerHTML=cards(services);$('more').innerHTML=cards(extras);
  $('fq').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${L(f[0])}</summary><p>${L(f[1])}</p></details>`).join('');
  city();sym();book()}
 $('lang').onclick=()=>{S.lang=S.lang=='en'?'hr':'en';render()};
 // Add ?lang=en to the link to open the page in English.
 const start=d=>{const u=new URLSearchParams(location.search);if(u.get('lang')=='en')S.lang='en';Object.assign(S,d||{});if(u.has('paid'))S.step=5;render();if(S.step==5)$('termin').scrollIntoView()};
-loadA().then(()=>{if($('cal'))cal()});
+loadA().then(()=>{soon();if($('cal'))cal()});
 // A tap makes a water drop land and splash at the finger. It is only decoration: it never blocks a tap or delays a button.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('click',e=>{
  if(!e.clientX&&!e.clientY||e.target.closest?.('input,textarea,select'))return;
