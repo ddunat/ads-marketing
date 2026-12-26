@@ -8,6 +8,7 @@ Google Ads management for DC Building Inspectors (account 538-044-4374, campaign
 |---|---|
 | `ads-keyword-routine-prompt.md` | The daily 07:49 Melbourne keyword review: performance, search-term negatives, verification traps, keyword rules. The source of truth for the routine's prompt. |
 | `ads-dashboard.html` | Scale-or-hold dashboard (LTGP : CAC ≥ 3:1 gate), published as a claude.ai Artifact with live Windsor.ai data. Omits the `<!doctype>` skeleton, which the Artifact platform supplies. |
+| `plugins/video-to-skill/` | Claude plugin: watches a tutorial video two independent ways, reconciles them into a checked spec, and builds a skill from it. Source copy; save it to the claude.ai account to use it everywhere. |
 
 ## Change log
 - **7 Oct 2026** — Saturday removed from the ad schedule (Mon–Fri only, Friday −20%).

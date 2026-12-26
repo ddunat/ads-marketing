@@ -1,0 +1,5 @@
+{
+  "name": "video-to-skill",
+  "version": "0.1.0",
+  "description": "Watch a tutorial video or reel two independent ways, reconcile the reads into a checked spec, and turn it into a reusable Claude skill."
+}
