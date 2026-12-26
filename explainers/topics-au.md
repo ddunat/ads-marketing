@@ -24,12 +24,12 @@ Status: `todo` → `drafted YYYY-MM-DD` → `live` / `rejected`.
 | 6 | Weep holes: what they do and why burying them is a defect | NCC Housing Provisions, AS 4773 | none | drafted 2026-12-21 |
 | 7 | Weep hole and DPC clearance to finished ground | NCC Housing Provisions | 150 mm to ground, 75 mm to paving (confirm) | todo |
 | 8 | Damp-proof course: how it should be installed | AS 4773.2 / AS 3700, NCC | none | live 2026-12-22: [IG](https://www.instagram.com/reel/DhQ2LCIq0Il/) · [TikTok](https://www.tiktok.com/@dc.inspect/video/7722218418773953800) · [YouTube](https://www.youtube.com/shorts/QuknvLxTEa0) |
-| 9 | Bridged DPCs: garden beds, paving and render | NCC Housing Provisions | none | drafted 2026-12-23 |
+| 9 | Bridged DPCs: garden beds, paving and render | NCC Housing Provisions | none | live 2026-12-27 |
 | 10 | Slab edge exposure and termites | AS 3660.1 | 75 mm exposed slab edge (confirm) | todo |
-| 11 | The termite durable notice in the meter box | AS 3660.1 | none | drafted 2026-12-24 |
+| 11 | The termite durable notice in the meter box | AS 3660.1 | none | live 2026-12-27 |
 | 12 | How a pre-purchase building inspection works | AS 4349.1 | none | live 2026-12-26 |
-| 13 | How a timber pest inspection works | AS 4349.3 | none | drafted 2026-12-26 |
-| 14 | Building + pest together: what each one covers | AS 4349.1, AS 4349.3 | none | todo |
+| 13 | How a timber pest inspection works | AS 4349.3 | none | live 2026-12-27 |
+| 14 | Building + pest together: what each one covers | AS 4349.1, AS 4349.3 | none | drafted 2026-12-27 |
 | 15 | Construction stage inspections in Victoria: the five stages | Domestic Building Contracts Act 1995 (Vic) | none | todo |
 | 16 | Base / slab stage: what to check before the pour | AS 2870, AS 3660.1 | none | todo |
 | 17 | Frame stage: bracing, tie-downs and straightness | AS 1684 | none | todo |

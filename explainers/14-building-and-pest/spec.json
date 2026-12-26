@@ -1,0 +1,25 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "house.mp4", "in": 0.0, "start": 0.0, "end": 6.1, "ai": true, "hook": "Building and pest:\\Ntwo inspections, not one."},
+  {"src": "diag.mp4", "in": 0.0, "start": 6.1, "end": 23.0},
+  {"src": "sub.mp4", "in": 0.5, "start": 23.0, "end": 27.3, "ai": true},
+  {"src": "diag.mp4", "in": 16.9, "start": 27.3, "end": 34.8}
+ ],
+ "tail": {"src": "diag.mp4", "in": 24.35, "dur": 3.0},
+ "captions": [
+  [0.08, 3.14, "You'll hear about building and pest inspections as if they're one thing."],
+  [3.52, 5.82, "They're two, done to two different standards."],
+  [6.18, 9.30, "The building inspection, to AS 4349.1,"],
+  [9.62, 11.50, "looks at the structure and condition of the house:"],
+  [11.82, 15.06, "cracking, the roof, damp, drainage and safety hazards."],
+  [15.42, 18.82, "The timber pest inspection, to AS 4349.3,"],
+  [19.14, 22.72, "looks for termites, borers and rot, and the conditions that draw them in."],
+  [23.12, 24.52, "They're often done on the same visit,"],
+  [24.56, 27.02, "because each one catches what the other isn't looking for."],
+  [27.38, 29.40, "A sound frame can still have termites in it,"],
+  [29.64, 32.10, "and a termite-free house can still have a roof that leaks."],
+  [32.54, 34.68, "Skip one, and you've only seen half the house."]
+ ]
+}

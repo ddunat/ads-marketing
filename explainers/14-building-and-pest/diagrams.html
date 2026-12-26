@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.ok{color:#22C3FF}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+.col{position:absolute;top:430px;width:440px;height:820px;border-radius:24px;background:#2A2A33;padding:40px 36px;box-sizing:border-box}
+.col .t{font-size:46px;font-weight:800;line-height:1.1}
+.pill{display:inline-block;margin:18px 0 34px;padding:8px 20px;border-radius:999px;background:#3483FA;font-size:34px;font-weight:800}
+.r{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800;margin-bottom:28px;white-space:nowrap}
+.r i{width:30px;height:30px;border-radius:50%;background:#22C3FF;display:block;flex:0 0 auto}
+.card{position:absolute;left:90px;width:900px;border-radius:24px;background:#FAFBFF;color:#1E1E24;padding:40px 46px;box-sizing:border-box}
+.card .a{font-size:44px;font-weight:800}
+.card .b{font-size:44px;font-weight:800;color:#3483FA;margin-top:8px}
+.big{position:absolute;left:90px;top:1120px;font-size:56px;font-weight:800;line-height:1.15}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb"></div>
+  <div class="h" id="hd"></div>
+  <div class="col" id="L" style="left:70px"><div class="t">Building</div><div class="pill">AS 4349.1</div>
+    <div class="r" id="l1"><i></i>Cracking</div><div class="r" id="l2"><i></i>The roof</div><div class="r" id="l3"><i></i>Damp</div><div class="r" id="l4"><i></i>Drainage</div><div class="r" id="l5"><i></i>Safety hazards</div></div>
+  <div class="col" id="R" style="left:570px"><div class="t">Timber pest</div><div class="pill">AS 4349.3</div>
+    <div class="r" id="r1"><i></i>Termites</div><div class="r" id="r2"><i></i>Borers</div><div class="r" id="r3"><i></i>Rot</div><div class="r" id="r4"><i></i>What draws<br>them in</div></div>
+  <div class="card" id="k1" style="top:480px"><div class="a">A sound frame</div><div class="b">can still have termites in it</div></div>
+  <div class="card" id="k2" style="top:760px"><div class="a">A termite-free house</div><div class="b">can still have a roof that leaks</div></div>
+  <div class="big" id="k3">Skip one, and you've seen<br><span class="ok">half the house</span></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:690px;width:520px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=16.9,B=7.45;
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+var ALL=['hd','L','R','l1','l2','l3','l4','l5','r1','r2','r3','r4','k1','k2','k3'];
+function all0(){ALL.forEach(function(i){op(i,0)});}
+function head(e,h){el('eb').textContent=e;el('hd').textContent=h;}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    head('Building inspection explainer','Two inspections');
+    op('hd',p(t,0,.5));op('L',p(t,0.1,0.6));op('R',p(t,9.2,9.7));
+    [5.6,6.4,6.9,7.5,8.2].forEach(function(s,i){op('l'+(i+1),p(t,s,s+.4));});
+    [13.3,14.0,14.6,15.4].forEach(function(s,i){op('r'+(i+1),p(t,s,s+.4));});
+    return;}
+  t-=A;
+  if(t<B){
+    head('Two standards, two jobs','Why you need both');op('hd',p(t,0,.4));
+    op('k1',p(t,0.2,0.7));op('k2',p(t,2.4,2.9));op('k3',p(t,5.1,5.6));
+    el('k1').style.transform='translateY('+(30*(1-p(t,0.2,0.7)))+'px)';
+    el('k2').style.transform='translateY('+(30*(1-p(t,2.4,2.9)))+'px)';
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=B;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>
