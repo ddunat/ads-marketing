@@ -1,0 +1,61 @@
+{
+ "out_dir": "../renders/hr-v1-vikendica",
+ "cards": [
+  {
+   "photo": "../img-ai/v1-1.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Vikendica stoji|zatvorena?",
+   "sub": "Provjerite prije sezone.",
+   "pos": "top",
+   "size": 60
+  },
+  {
+   "photo": "../img-ai/v1-2.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Vlaga se skuplja|tiho",
+   "sub": "Mrlje uz pod, miris vlage, boja se ljušti.",
+   "pos": "top",
+   "size": 58
+  },
+  {
+   "photo": "../img-ai/v1-3.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "headline": "Pronađemo odakle|dolazi",
+   "sub": "Termovizija i mjerač vlage.",
+   "pos": "top",
+   "size": 58
+  },
+  {
+   "cta": true,
+   "bg": "ink",
+   "badge": "PISANI IZVJEŠTAJ",
+   "headline": "Pisani izvještaj|isti dan",
+   "lines": [
+    "Bez razbijanja",
+    "Odakle vlaga dolazi",
+    "Rješavamo i sanaciju"
+   ],
+   "sub": "Prije sezone, ne u lipnju",
+   "size": 60
+  },
+  {
+   "cta": true,
+   "headline": "13 Google ocjena,|sve 5 zvjezdica",
+   "lines": [
+    "Termovizija i mjerač vlage",
+    "Pisani izvještaj isti dan",
+    "Zatražite besplatnu ponudu"
+   ],
+   "sub": "25+ godina iskustva"
+  }
+ ]
+}
