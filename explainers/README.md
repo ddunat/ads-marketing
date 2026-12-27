@@ -26,7 +26,15 @@ Brand guide: Drive, *Logos & Branding / Branding / DC Building Inspectors.pdf*.
 - Tagline on the end card: **Inspect Confidently, Build Fearlessly**.
 - Voice: engaging and authoritative, friendly, a touch of humour, reassuring;
   breaks complex detail into simple insight. No selling, no hashtags, no CTA.
-- Logo: white mark on transparent, Arcads asset `58774318-0d61-49e2-92bc-d7eb5f069804`.
+- Logo: **the brand guide's horizontal lockup** - "DC" with the magnifying-glass C
+  and roof chevron, "Building Inspectors" to the right. On the dark end card it is
+  white with the roof chevron in brand blue, as on the guide's dark pages. Arcads
+  asset `e2bddfe9-7789-4c26-b6ed-928f74dae783`; file `explainers/brand/dc-logo-lockup-white-blue-roof.png`
+  (made from Drive *Logo files / PNGs - SVGs / 4x / Asset 1 and Asset 3*).
+  **Never** the old stacked mark (DC under a roof, "building inspectors"
+  underneath, asset `58774318-...`): David, 27 Dec 2026, "you're using the old
+  logo... it should be the updated logo, not the old." On the end card the logo is
+  `width:860px; top:800px` - see `explainers/brand/endcard.html`.
 
 ## Fixed IDs
 
@@ -35,7 +43,7 @@ Brand guide: Drive, *Logos & Branding / Branding / DC Building Inspectors.pdf*.
 | Arcads brand (productId) | `4bdc3af2-9a92-40e0-a844-8fb35c64e3c4` (DC Building Inspectors) |
 | Arcads project | `8d65e6aa-0a98-4391-a470-9b01cb9f4332` (DC AU explainer videos) |
 | Voice | `fRIFksKSP4VhNfOhW2M4`, "Matthew", Australian, middle-aged male, calm |
-| Logo asset | `58774318-0d61-49e2-92bc-d7eb5f069804` |
+| Logo asset | `e2bddfe9-7789-4c26-b6ed-928f74dae783` (brand-guide lockup; the old `58774318-...` is retired) |
 | GoHighLevel AU sub-account | `YGgCKbEtY4u8fRX0Zvfo` |
 
 ## Recipe, one video
@@ -60,7 +68,7 @@ video: spec, caption, diagram HTML, `record.json`.
 5. **Diagram scenes**: write one HTML animation (1080×1920, `window.render(t)`)
    in the style of `01-box-gutters/diagrams.html`: eyebrow, heading, line diagram
    in blue/cyan on `#1E1E24`, labels **above y≈1350** (the captions sit below),
-   then the end card (logo `{{image:0}}` + tagline) as the last 3 s. Check frames
+   then the end card (logo `{{image:0}}` at width 860, top 800, + tagline) as the last 3 s. Check frames
    locally with Playwright (`executable_path='/opt/pw-browsers/chromium'`),
    fix, then `arcads_html_to_video` once with `images: [logo asset id]`.
    Diagrams carry the standard and its figures; generated footage never does.

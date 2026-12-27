@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;width:1080px;height:1920px;background:#000;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}</style></head><body>
+<img src="dc-logo-lockup-white-blue-roof.png" id="Elogo" style="position:absolute;left:50%;top:800px;width:860px;transform:translateX(-50%)">
+<div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+<div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+<script>
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+window.render=function(t){document.getElementById('Elogo').style.opacity=p(t,0,.6);document.getElementById('Etag').style.opacity=p(t,.4,1.0);};
+window.render(0);
+</script></body></html>
