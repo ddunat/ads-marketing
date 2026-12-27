@@ -1,0 +1,28 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "frame_slow.mp4", "in": 0.0, "start": 0.0, "end": 7.0, "ai": true, "hook": "Check each stage\\Nbefore it's covered up."},
+  {"src": "diag.mp4", "in": 0.0, "start": 7.0, "end": 16.9},
+  {"src": "stud.mp4", "in": 0.0, "start": 16.9, "end": 19.6, "ai": true},
+  {"src": "diag.mp4", "in": 12.6, "start": 19.6, "end": 42.6}
+ ],
+ "tail": {"src": "diag.mp4", "in": 35.6, "dur": 3.0},
+ "captions": [
+  [0.10, 1.46, "Building a new home in Victoria?"],
+  [1.92, 3.38, "Your builder is paid in stages,"],
+  [3.56, 6.72, "and every stage is a chance to check the work before it's covered up."],
+  [7.08, 8.80, "Under the Domestic Building Contracts Act,"],
+  [9.06, 13.08, "the stages are base, frame, lock-up, fixing, and completion."],
+  [13.44, 16.62, "At base, it's the slab or footings, before the frame hides them."],
+  [16.96, 20.48, "At frame, the bracing, the tie-downs, and how straight the frame is."],
+  [20.86, 22.76, "At lock-up, the roof, the cladding,"],
+  [22.98, 25.46, "and the windows and external doors that close the house in."],
+  [25.80, 29.38, "At fixing, the internal linings, doors, cabinets and fixtures."],
+  [29.72, 31.48, "And at completion, the whole house,"],
+  [31.74, 33.92, "before handover and before the final payment."],
+  [34.30, 36.16, "An independent inspection at each stage"],
+  [36.22, 38.58, "gets defects fixed while they're still easy to reach."],
+  [38.98, 42.38, "Pay first and check later, and the problem is already behind the plaster."]
+ ]
+}

@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.ok{color:#22C3FF}
+.pill{position:absolute;left:90px;top:400px;display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;font-size:34px;font-weight:800;white-space:nowrap}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+.st{position:absolute;left:90px;right:60px;height:140px}
+.st i{position:absolute;left:0;top:14px;width:40px;height:40px;border-radius:50%;background:#6E7180}
+.st .n{position:absolute;left:70px;top:0;font-size:54px;font-weight:800;color:#9DA2B3;white-space:nowrap}
+.st .d{position:absolute;left:70px;top:72px;font-size:36px;font-weight:700;color:#FAFBFF;white-space:nowrap}
+.st.on i{background:#22C3FF}.st.on .n{color:#FAFBFF}
+.line{position:absolute;left:109px;top:560px;width:2px;height:600px;background:#40424D}
+.card{position:absolute;left:90px;width:900px;border-radius:24px;background:#FAFBFF;color:#1E1E24;padding:40px 46px;box-sizing:border-box}
+.card .a{font-size:46px;font-weight:800}
+.card .b{font-size:44px;font-weight:800;color:#3483FA;margin-top:8px}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb"></div>
+  <div class="h" id="hd"></div>
+  <div class="pill" id="act">Domestic Building Contracts Act (Vic)</div>
+  <div class="line" id="ln"></div>
+  <div class="st" id="s0" style="top:540px"><i></i><div class="n">Base</div><div class="d" id="d0">Slab or footings</div></div>
+  <div class="st" id="s1" style="top:690px"><i></i><div class="n">Frame</div><div class="d" id="d1">Bracing, tie-downs, straightness</div></div>
+  <div class="st" id="s2" style="top:840px"><i></i><div class="n">Lock-up</div><div class="d" id="d2">Roof, cladding, windows, doors</div></div>
+  <div class="st" id="s3" style="top:990px"><i></i><div class="n">Fixing</div><div class="d" id="d3">Linings, doors, cabinets, fixtures</div></div>
+  <div class="st" id="s4" style="top:1140px"><i></i><div class="n">Completion</div><div class="d" id="d4">The whole house, before the final payment</div></div>
+  <div class="card" id="k1" style="top:500px"><div class="a">Check at each stage</div><div class="b">Fixed while it's easy to reach</div></div>
+  <div class="card" id="k2" style="top:790px"><div class="a">Pay first, check later</div><div class="b">It's already behind the plaster</div></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:800px;width:860px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=27.3,B=8.3;
+var NAME=[2.8,3.5,4.2,4.9,5.6], DET=[6.4,10.0,13.9,18.8,22.7];
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+var ALL=['hd','act','ln','s0','s1','s2','s3','s4','d0','d1','d2','d3','d4','k1','k2'];
+function all0(){ALL.forEach(function(i){op(i,0)});}
+function head(e,h){el('eb').textContent=e;el('hd').textContent=h;}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    head('Construction stage inspections','Paid in stages');
+    op('hd',p(t,0,.5));op('act',p(t,0.4,0.9));op('ln',p(t,2.6,3.2));
+    var active=-1; for(var k=0;k<5;k++){ if(t>=DET[k]) active=k; }
+    for(var k=0;k<5;k++){
+      op('s'+k,p(t,NAME[k],NAME[k]+.4));
+      el('s'+k).className='st'+(k===active?' on':'');
+      op('d'+k,p(t,DET[k],DET[k]+.4));
+    }
+    return;}
+  t-=A;
+  if(t<B){
+    head('Victoria, new homes','Before it is covered up');op('hd',p(t,0,.4));
+    op('k1',p(t,0.2,0.7));op('k2',p(t,4.7,5.2));
+    el('k1').style.transform='translateY('+(30*(1-p(t,0.2,0.7)))+'px)';
+    el('k2').style.transform='translateY('+(30*(1-p(t,4.7,5.2)))+'px)';
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=B;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>
