@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.ok{color:#22C3FF}
+.pill{position:absolute;top:400px;display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;font-size:36px;font-weight:800;white-space:nowrap}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+svg{position:absolute;left:0;top:0}
+.row{position:absolute;left:90px;font-size:42px;font-weight:800;display:flex;align-items:center;gap:24px;white-space:nowrap;color:#9DA2B3}
+.row i{display:block;width:38px;height:38px;border-radius:50%;background:#6E7180;flex:0 0 auto}
+.row.on{color:#FAFBFF}.row.on i{background:#22C3FF}
+.lbl{position:absolute;font-size:32px;font-weight:700;white-space:nowrap}
+.card{position:absolute;left:90px;width:900px;border-radius:24px;background:#FAFBFF;color:#1E1E24;padding:40px 46px;box-sizing:border-box}
+.card .a{font-size:46px;font-weight:800}
+.card .b{font-size:44px;font-weight:800;color:#3483FA;margin-top:8px}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb"></div>
+  <div class="h" id="hd"></div>
+  <div class="pill" id="p1" style="left:90px">AS 2870</div>
+  <div class="pill" id="p2" style="left:330px">AS 3660.1</div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="sec">
+    <rect x="60" y="600" width="960" height="380" fill="#2A2A33"/>
+    <path d="M60 640 H1020" stroke="#6E7180" stroke-width="4"/>
+    <!-- slab outline (not yet poured) -->
+    <path id="slab" d="M140 640 H940 V900 H860 V780 H220 V900 H140 Z" fill="none" stroke="#9DA2B3" stroke-width="5" stroke-dasharray="18 12"/>
+    <!-- edge beams highlight -->
+    <g id="hEdge" fill="#22C3FF" fill-opacity=".35"><rect x="140" y="640" width="80" height="260"/><rect x="860" y="640" width="80" height="260"/></g>
+    <!-- membrane -->
+    <path id="mem" d="M140 640 V900 H220 V780 H860 V900 H940 V640" fill="none" stroke="#4A4E5E" stroke-width="10"/>
+    <path id="memH" d="M140 640 V900 H220 V780 H860 V900 H940 V640" fill="none" stroke="#22C3FF" stroke-width="10"/>
+    <!-- reinforcement -->
+    <g id="reo"><path d="M160 735 H920" stroke="#BCBFCC" stroke-width="7"/>
+      <g fill="#BCBFCC"><circle cx="165" cy="870" r="9"/><circle cx="195" cy="870" r="9"/><circle cx="885" cy="870" r="9"/><circle cx="915" cy="870" r="9"/></g>
+      <g fill="#6E7180"><path d="M290 780 l14 -40 l14 40Z"/><path d="M430 780 l14 -40 l14 40Z"/><path d="M570 780 l14 -40 l14 40Z"/><path d="M710 780 l14 -40 l14 40Z"/></g></g>
+    <g id="reoH"><path d="M160 735 H920" stroke="#22C3FF" stroke-width="7"/>
+      <g fill="#22C3FF"><circle cx="165" cy="870" r="9"/><circle cx="195" cy="870" r="9"/><circle cx="885" cy="870" r="9"/><circle cx="915" cy="870" r="9"/></g></g>
+    <g id="chairH" fill="#22C3FF"><path d="M290 780 l14 -40 l14 40Z"/><path d="M430 780 l14 -40 l14 40Z"/><path d="M570 780 l14 -40 l14 40Z"/><path d="M710 780 l14 -40 l14 40Z"/></g>
+    <!-- pipe penetration -->
+    <rect x="628" y="660" width="34" height="320" fill="#6E7180"/>
+    <rect id="collar" x="612" y="762" width="66" height="34" rx="8" fill="#22C3FF"/>
+    <text x="70" y="1010" fill="#6E7180" font-size="28" font-family="Manrope" font-weight="700">ground</text>
+  </svg>
+  <div class="lbl" id="lReo" style="left:330px;top:686px">Reinforcement</div>
+  <div class="lbl" id="lChair" style="left:330px;top:790px">Bar chairs</div>
+  <div class="lbl" id="lMem" style="left:240px;top:910px">Vapour barrier</div>
+  <div class="lbl" id="lEdge" style="left:720px;top:910px">Edge beam</div>
+  <div class="lbl" id="lPipe" style="left:690px;top:690px">Pipe protection</div>
+  <div class="row" id="r1" style="top:1060px"><i></i>Reinforcement, up on bar chairs</div>
+  <div class="row" id="r2" style="top:1130px"><i></i>Vapour barrier lapped and taped</div>
+  <div class="row" id="r3" style="top:1200px"><i></i>Edge beams and set-downs</div>
+  <div class="row" id="r4" style="top:1270px"><i></i>Pipes through the slab protected</div>
+  <div class="card" id="k1" style="top:560px"><div class="a">Pour over a mistake</div><div class="b">and the fix is a jackhammer</div></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:800px;width:860px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=27.3,B=3.15;
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+var ALL=['hd','p1','p2','sec','reoH','chairH','memH','hEdge','collar','lReo','lChair','lMem','lEdge','lPipe','r1','r2','r3','r4','k1'];
+function all0(){ALL.forEach(function(i){op(i,0)});}
+function head(e,h){el('eb').textContent=e;el('hd').textContent=h;}
+function on(id,a,b){ /* visible from a, dims at b */ return p(0,0,1); }
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    head('Base stage inspection','Before the pour');
+    op('hd',p(t,0,.5));op('p1',p(t,1.5,2.0));op('sec',p(t,4.0,4.6));
+    op('p2',p(t,24.7,25.2));
+    var S=[7.2,10.4,13.4,17.7,22.7,99];
+    function seg(i){return p(t,S[i],S[i]+.4)*(1-0.7*p(t,S[i+1],S[i+1]+.4));}
+    op('reoH',seg(0));op('lReo',p(t,S[0],S[0]+.4));
+    op('chairH',seg(1));op('lChair',p(t,S[1],S[1]+.4));
+    op('memH',seg(2));op('lMem',p(t,S[2],S[2]+.4));
+    op("hEdge",seg(3));op('lEdge',p(t,S[3],S[3]+.4));
+    op('collar',p(t,S[4],S[4]+.4));op('lPipe',p(t,S[4],S[4]+.4));
+    var R=[7.2,13.4,17.7,22.7];
+    for(var k=0;k<4;k++){op('r'+(k+1),p(t,R[k],R[k]+.4));el('r'+(k+1)).className='row'+((t>=R[k]&&(k==3||t<R[k+1]))?' on':'');}
+    return;}
+  t-=A;
+  if(t<B){
+    head('Base stage inspection','After the pour');op('hd',1);
+    op('k1',p(t,0.1,0.6));el('k1').style.transform='translateY('+(30*(1-p(t,0.1,0.6)))+'px)';
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=B;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>

@@ -1,0 +1,82 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {
+   "src": "slab_slow.mp4",
+   "in": 0.0,
+   "start": 0.0,
+   "end": 6.3,
+   "ai": true,
+   "hook": "Once it's poured,\\Nit's gone for good."
+  },
+  {
+   "src": "diag.mp4",
+   "in": 0.0,
+   "start": 6.3,
+   "end": 36.75
+  }
+ ],
+ "tail": {
+  "src": "diag.mp4",
+  "in": 30.45,
+  "dur": 3.0
+ },
+ "captions": [
+  [
+   0.06,
+   3.22,
+   "Once the concrete's poured, everything under it is gone for good."
+  ],
+  [
+   3.64,
+   6.1,
+   "That's why the base stage check happens before the pour."
+  ],
+  [
+   6.52,
+   9.84,
+   "A house slab is designed to AS 2870 for the site's soil,"
+  ],
+  [
+   10.1,
+   12.7,
+   "and the engineer's drawings say exactly what goes in."
+  ],
+  [
+   13.08,
+   16.36,
+   "We check the reinforcement is the size and in the place the drawings show,"
+  ],
+  [
+   16.66,
+   18.9,
+   "sitting up on bar chairs, not lying in the dirt."
+  ],
+  [
+   19.28,
+   23.14,
+   "We check the vapour barrier under the slab is lapped and taped, with no tears."
+  ],
+  [
+   23.52,
+   25.96,
+   "We check the edge beams and set-downs match the plans."
+  ],
+  [
+   26.28,
+   28.34,
+   "And because termites can come up through the slab,"
+  ],
+  [
+   28.58,
+   33.18,
+   "we check the pipes coming through it are protected the way AS 3660.1 calls for."
+  ],
+  [
+   33.58,
+   36.64,
+   "Pour over a mistake, and the only way to fix it is a jackhammer."
+  ]
+ ]
+}
