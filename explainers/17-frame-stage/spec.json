@@ -1,0 +1,23 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "trusses.mp4", "in": 0.8, "start": 0.0, "end": 4.9, "ai": true, "hook": "Once the plaster's on,\\Nnobody sees the frame."},
+  {"src": "diag.mp4", "in": 0.0, "start": 4.9, "end": 34.6}
+ ],
+ "tail": {"src": "diag.mp4", "in": 29.7, "dur": 3.0},
+ "captions": [
+  [0.08, 1.88, "The frame is the skeleton of the house,"],
+  [2.18, 4.58, "and once the plaster goes on, nobody sees it again."],
+  [5.02, 8.28, "In Australia, timber framing is built to AS 1684,"],
+  [8.54, 9.84, "or to the engineer's design."],
+  [10.20, 14.26, "At frame stage, we check the bracing that stops the walls racking sideways in the wind."],
+  [14.60, 16.68, "We check the tie-downs, the straps and rods"],
+  [16.74, 19.16, "that hold the roof to the walls, and the walls to the slab."],
+  [19.50, 21.52, "We check the lintels over the windows and doors,"],
+  [21.78, 25.02, "and that the roof trusses are installed and braced the way the layout shows."],
+  [25.40, 27.24, "And we check the walls are straight and plumb,"],
+  [27.48, 31.52, "because a bowed frame turns up later as cracked plaster and doors that won't close."],
+  [31.90, 34.48, "Miss it at frame, and it's behind the plasterboard for good."]
+ ]
+}

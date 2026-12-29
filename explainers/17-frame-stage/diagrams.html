@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.pill{position:absolute;top:400px;display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;font-size:36px;font-weight:800;white-space:nowrap}
+.sub{position:absolute;left:330px;top:410px;font-size:34px;font-weight:700;color:#9DA2B3;white-space:nowrap}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+svg{position:absolute;left:0;top:0}
+.row{position:absolute;left:90px;font-size:40px;font-weight:800;display:flex;align-items:center;gap:22px;white-space:nowrap;color:#9DA2B3}
+.row i{display:block;width:34px;height:34px;border-radius:50%;background:#6E7180;flex:0 0 auto}
+.row.on{color:#FAFBFF}.row.on i{background:#22C3FF}
+.card{position:absolute;left:90px;width:900px;border-radius:24px;background:#FAFBFF;color:#1E1E24;padding:40px 46px;box-sizing:border-box}
+.card .a{font-size:46px;font-weight:800}
+.card .b{font-size:44px;font-weight:800;color:#3483FA;margin-top:8px}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb"></div>
+  <div class="h" id="hd"></div>
+  <div class="pill" id="p1" style="left:90px">AS 1684</div>
+  <div class="sub" id="p2">or the engineer's design</div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="fr">
+    <!-- slab -->
+    <rect x="90" y="950" width="900" height="40" fill="#40424D"/>
+    <!-- truss -->
+    <g id="truss" fill="none" stroke="#9DA2B3" stroke-width="8"><path d="M130 640 L540 500 L950 640 Z"/><path d="M335 640 L540 500 M745 640 L540 500 M335 640 L440 570 M745 640 L640 570"/></g>
+    <!-- plates and studs -->
+    <g fill="#C9A26B">
+      <rect x="130" y="640" width="820" height="18"/><rect x="130" y="924" width="820" height="18"/>
+      <rect x="130" y="658" width="16" height="266"/><rect x="230" y="658" width="16" height="266"/><rect x="330" y="658" width="16" height="266"/>
+      <rect x="640" y="658" width="16" height="266"/><rect x="740" y="658" width="16" height="266"/><rect x="840" y="658" width="16" height="266"/><rect x="934" y="658" width="16" height="266"/>
+      <rect x="430" y="658" width="16" height="266"/><rect x="560" y="658" width="16" height="266"/>
+    </g>
+    <!-- window opening + lintel -->
+    <rect x="446" y="720" width="114" height="130" fill="#1E1E24"/>
+    <rect id="lint" x="430" y="690" width="146" height="30" fill="#C9A26B"/>
+    <rect id="lintH" x="430" y="690" width="146" height="30" fill="#22C3FF"/>
+    <!-- bracing strap -->
+    <path id="brace" d="M146 920 L420 665" stroke="#BCBFCC" stroke-width="6"/>
+    <path id="braceH" d="M146 920 L420 665" stroke="#22C3FF" stroke-width="8"/>
+    <!-- tie-downs -->
+    <g id="tieH" stroke="#22C3FF" stroke-width="8"><path d="M238 626 V670"/><path d="M748 626 V670"/><path d="M238 910 V975"/><path d="M748 910 V975"/></g>
+    <g id="trussH" fill="none" stroke="#22C3FF" stroke-width="8"><path d="M130 640 L540 500 L950 640 Z"/><path d="M335 640 L540 500 M745 640 L540 500 M335 640 L440 570 M745 640 L640 570"/></g>
+    <!-- plumb line -->
+    <g id="plumb"><path d="M1000 640 V940" stroke="#22C3FF" stroke-width="4" stroke-dasharray="14 10"/><circle cx="1000" cy="940" r="12" fill="#22C3FF"/></g>
+  </svg>
+  <div class="row" id="r1" style="top:1040px"><i></i>Bracing against racking</div>
+  <div class="row" id="r2" style="top:1096px"><i></i>Tie-downs, roof to wall to slab</div>
+  <div class="row" id="r3" style="top:1152px"><i></i>Lintels over openings</div>
+  <div class="row" id="r4" style="top:1208px"><i></i>Trusses installed and braced</div>
+  <div class="row" id="r5" style="top:1264px"><i></i>Walls straight and plumb</div>
+  <div class="card" id="k0" style="top:560px"><div class="a">A bowed frame turns up later</div><div class="b">as cracked plaster and sticking doors</div></div>
+  <div class="card" id="k1" style="top:840px"><div class="a">Miss it at frame</div><div class="b">and it's behind the plasterboard</div></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:800px;width:860px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=24.4,B=5.3;
+var S=[6.7,10.1,15.0,17.5,21.5,99];
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+var ALL=['hd','p1','p2','fr','braceH','tieH','lintH','trussH','plumb','r1','r2','r3','r4','r5','k0','k1'];
+function all0(){ALL.forEach(function(i){op(i,0)});}
+function head(e,h){el('eb').textContent=e;el('hd').textContent=h;}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    head('Frame stage inspection','The house skeleton');
+    op('hd',p(t,0,.5));op('fr',p(t,0.3,0.9));op('p1',p(t,2.1,2.6));op('p2',p(t,4.1,4.6));
+    function seg(i){return p(t,S[i],S[i]+.4)*(1-0.6*p(t,S[i+1],S[i+1]+.4));}
+    op('braceH',seg(0));op('tieH',seg(1));op('lintH',seg(2));op('trussH',seg(3));op('plumb',p(t,S[4],S[4]+.4));
+    for(var k=0;k<5;k++){op('r'+(k+1),p(t,S[k],S[k]+.4));el('r'+(k+1)).className='row'+((t>=S[k]&&t<S[k+1])?' on':'');}
+    return;}
+  t-=A;
+  if(t<B){
+    head('Frame stage inspection','Why it matters');op('hd',1);
+    op('k0',p(t,0.1,0.6));op('k1',p(t,2.6,3.1));
+    el('k0').style.transform='translateY('+(30*(1-p(t,0.1,0.6)))+'px)';
+    el('k1').style.transform='translateY('+(30*(1-p(t,2.6,3.1)))+'px)';
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=B;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>
