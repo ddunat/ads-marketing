@@ -1,0 +1,25 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "house_slow.mp4", "in": 0.0, "start": 0.0, "end": 6.2, "ai": true, "hook": "Get lock-up wrong and\\Nwater finds the new plaster."},
+  {"src": "diag.mp4", "in": 0.0, "start": 6.2, "end": 11.0},
+  {"src": "flash.mp4", "in": 0.6, "start": 11.0, "end": 15.9, "ai": true},
+  {"src": "diag.mp4", "in": 9.7, "start": 15.9, "end": 36.73}
+ ],
+ "tail": {"src": "diag.mp4", "in": 30.5, "dur": 3.0},
+ "captions": [
+  [0.10, 2.06, "Lock-up is when the house is closed in."],
+  [2.42, 6.16, "The roof is on, the cladding is up, and the windows and external doors are fitted."],
+  [6.58, 10.60, "It's also the last chance to see how they keep water out before the inside is lined."],
+  [10.98, 12.60, "We check the windows and doors are flashed,"],
+  [12.86, 15.70, "so water running down the wall is turned out, not in."],
+  [16.06, 18.82, "We check the wall wrap behind the cladding is lapped the right way,"],
+  [19.14, 21.14, "top over bottom, so it sheds water."],
+  [21.56, 24.26, "On brick veneer, built to AS 4773,"],
+  [24.64, 27.58, "we check the cavity is clear of mortar and the weep holes are open."],
+  [28.06, 31.22, "And we check the roof covering and its flashings are fixed and sealed."],
+  [31.66, 34.94, "Get it wrong here, and the first sign is a stain on new plaster,"],
+  [35.32, 36.58, "long after the trades have gone."]
+ ]
+}
