@@ -32,9 +32,9 @@ Status: `todo` → `drafted YYYY-MM-DD` → `live` / `rejected`.
 | 14 | Building + pest together: what each one covers | AS 4349.1, AS 4349.3 | none | live 2026-12-28 |
 | 15 | Construction stage inspections in Victoria: the five stages | Domestic Building Contracts Act 1995 (Vic) | none | live 2026-12-29 |
 | 16 | Base / slab stage: what to check before the pour | AS 2870, AS 3660.1 | none | live 2026-12-30 |
-| 17 | Frame stage: bracing, tie-downs and straightness | AS 1684 | none | approved, queued 2026-12-31 7:30am |
+| 17 | Frame stage: bracing, tie-downs and straightness | AS 1684 | none | live 2026-12-31 |
 | 18 | Lock-up stage: cladding, windows and flashings | NCC, AS 4773 | none | drafted 2026-12-31 |
-| 19 | Pre-plaster / fixing: the last look inside the walls | NCC | none | todo |
+| 19 | Pre-plaster / fixing: the last look inside the walls | NCC | none | drafted 2027-01-01 |
 | 20 | Practical completion (PCI / handover): what to check before you pay | DBCA 1995 (Vic) | none | todo |
 | 21 | Wet area waterproofing: what the membrane must do | AS 3740 | none | todo |
 | 22 | Shower falls and why silicone is not waterproofing | AS 3740 | none | todo |

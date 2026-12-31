@@ -1,0 +1,22 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "batts_slow.mp4", "in": 0.0, "start": 0.0, "end": 7.2, "ai": true, "hook": "Once the plasterboard's up,\\Nnobody sees this again."},
+  {"src": "diag.mp4", "in": 0.0, "start": 7.2, "end": 16.4},
+  {"src": "services.mp4", "in": 0.0, "start": 16.4, "end": 22.5, "ai": true},
+  {"src": "diag.mp4", "in": 15.3, "start": 22.5, "end": 33.32}
+ ],
+ "tail": {"src": "diag.mp4", "in": 27.2, "dur": 3.0},
+ "captions": [
+  [0.04, 3.22, "Pre-plaster is the last time anyone sees inside the walls."],
+  [3.62, 6.82, "Once the plasterboard goes up, it's sealed in for the life of the house."],
+  [7.22, 11.42, "We check the insulation is fitted snugly, with no gaps, folds or missing batts,"],
+  [11.72, 16.06, "because a gap leaks heat, and the NCC sets the energy rules the house is built to."],
+  [16.46, 18.78, "We check pipes and cables are fixed and protected,"],
+  [19.04, 22.38, "and that studs haven't been notched or drilled more than the framing allows."],
+  [22.70, 26.24, "We check the noggings are in for the cabinets, rails and basins still to come."],
+  [26.62, 29.66, "And we check the defects from frame stage were actually fixed."],
+  [30.10, 33.20, "After this, finding a problem means cutting open a finished wall."]
+ ]
+}
