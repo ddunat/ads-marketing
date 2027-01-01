@@ -35,7 +35,7 @@ Status: `todo` → `drafted YYYY-MM-DD` → `live` / `rejected`.
 | 17 | Frame stage: bracing, tie-downs and straightness | AS 1684 | none | live 2026-12-31 |
 | 18 | Lock-up stage: cladding, windows and flashings | NCC, AS 4773 | none | drafted 2026-12-31 |
 | 19 | Pre-plaster / fixing: the last look inside the walls | NCC | none | drafted 2027-01-01 |
-| 20 | Practical completion (PCI / handover): what to check before you pay | DBCA 1995 (Vic) | none | todo |
+| 20 | Practical completion (PCI / handover): what to check before you pay | DBCA 1995 (Vic) | none | drafted 2027-01-02 |
 | 21 | Wet area waterproofing: what the membrane must do | AS 3740 | none | todo |
 | 22 | Shower falls and why silicone is not waterproofing | AS 3740 | none | todo |
 | 23 | Subfloor ventilation and why blocked vents rot floors | NCC Housing Provisions | none | todo |

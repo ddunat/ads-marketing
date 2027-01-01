@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#1E1E24;overflow:hidden;font-family:Manrope,sans-serif;color:#FAFBFF}
+.eyebrow{position:absolute;left:90px;top:190px;font-size:34px;font-weight:800;letter-spacing:.14em;color:#22C3FF;text-transform:uppercase}
+.h{position:absolute;left:90px;right:90px;top:250px;font-size:76px;line-height:1.08;font-weight:800}
+.pill{position:absolute;top:400px;left:90px;display:inline-block;padding:10px 22px;border-radius:999px;background:#3483FA;font-size:36px;font-weight:800;white-space:nowrap}
+.brandbar{position:absolute;left:90px;bottom:120px;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3483FA,#22C3FF)}
+#E{position:absolute;inset:0;background:#000;display:none}
+svg{position:absolute;left:0;top:0}
+.row{position:absolute;left:90px;font-size:40px;font-weight:800;display:flex;align-items:center;gap:22px;white-space:nowrap;color:#9DA2B3}
+.row i{display:block;width:34px;height:34px;border-radius:50%;background:#6E7180;flex:0 0 auto}
+.row.on{color:#FAFBFF}.row.on i{background:#22C3FF}
+.lbl{position:absolute;font-size:30px;font-weight:700;white-space:nowrap;color:#9DA2B3}
+.card{position:absolute;left:90px;width:900px;border-radius:24px;background:#FAFBFF;color:#1E1E24;padding:40px 46px;box-sizing:border-box}
+.card .a{font-size:46px;font-weight:800}
+.card .b{font-size:44px;font-weight:800;color:#3483FA;margin-top:8px}
+</style></head><body>
+<div id="D">
+  <div class="eyebrow" id="eb"></div>
+  <div class="h" id="hd"></div>
+  <div class="pill" id="p1">Domestic Building Contracts Act</div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="sec">
+    <rect id="outH" x="150" y="500" width="620" height="480" fill="none" stroke="#22C3FF" stroke-width="40" stroke-opacity=".35"/>
+    <rect x="170" y="520" width="580" height="440" fill="#2A2B33" stroke="#BCBFCC" stroke-width="8"/>
+    <rect id="intH" x="174" y="524" width="376" height="432" fill="#22C3FF" fill-opacity=".28"/>
+    <rect id="wetH" x="554" y="524" width="192" height="180" fill="#22C3FF" fill-opacity=".28"/>
+    <path d="M550 520 V960 M550 704 H750" stroke="#BCBFCC" stroke-width="6"/>
+    <path d="M300 960 v-10 M390 960 v-10" stroke="#2A2B33" stroke-width="10"/>
+    <path d="M550 800 v60" stroke="#2A2B33" stroke-width="10"/>
+    <circle cx="650" cy="614" r="12" fill="none" stroke="#BCBFCC" stroke-width="5"/>
+    <g id="doc"><rect x="820" y="640" width="150" height="190" rx="10" fill="#FAFBFF"/><path d="M846 690 h98 M846 725 h98 M846 760 h70" stroke="#9DA2B3" stroke-width="10"/></g>
+    <g id="docH"><rect x="820" y="640" width="150" height="190" rx="10" fill="none" stroke="#22C3FF" stroke-width="10"/><path d="M846 690 h98 M846 725 h98 M846 760 h70" stroke="#22C3FF" stroke-width="10"/></g>
+  </svg>
+  <div class="lbl" style="left:290px;top:720px">Living</div>
+  <div class="lbl" style="left:584px;top:560px">Bath</div>
+  <div class="row" id="r1" style="top:1080px"><i></i>Finishes, joinery and doors</div>
+  <div class="row" id="r2" style="top:1140px"><i></i>Wet areas, falls and silicone</div>
+  <div class="row" id="r3" style="top:1200px"><i></i>Drainage, paving and weep holes</div>
+  <div class="row" id="r4" style="top:1260px"><i></i>Defects list and paperwork</div>
+  <div class="card" id="k1" style="top:560px"><div class="a">Pay first</div><div class="b">and you're asking for favours instead of fixes</div></div>
+  <div class="brandbar"></div>
+</div>
+<div id="E">
+  <img src="{{image:0}}" id="Elogo" style="position:absolute;left:50%;top:800px;width:860px;transform:translateX(-50%)">
+  <div id="Etag" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:52px;font-weight:800;line-height:1.2">Inspect Confidently,<br><span style="color:#22C3FF">Build Fearlessly</span></div>
+  <div style="position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:34px;font-weight:700;color:#9DA2B3">Melbourne building &amp; pest inspections</div>
+</div>
+<script>
+var A=23.8,B=3.0;
+var R=[2.6,8.1,12.1,17.3,99];
+function ease(x){return x<=0?0:x>=1?1:1-Math.pow(1-x,3)}
+function p(t,a,b){return ease((t-a)/(b-a))}
+function el(i){return document.getElementById(i)}
+function op(i,v){el(i).style.opacity=v}
+var ALL=['hd','p1','sec','intH','wetH','outH','docH','r1','r2','r3','r4','k1'];
+function all0(){ALL.forEach(function(i){op(i,0)});}
+function head(e,h){el('eb').textContent=e;el('hd').textContent=h;}
+window.render=function(t){
+  el('D').style.display='block';el('E').style.display='none';all0();
+  if(t<A){
+    head('Practical completion','Before you pay');
+    op('hd',p(t,0,.4));op('sec',p(t,0,.5));op('p1',p(t,21.8,22.3));
+    function seg(a,b){return p(t,a,a+.4)*(1-p(t,b,b+.4));}
+    op('intH',seg(R[0],R[1]));op('wetH',seg(R[1],R[2]));op('outH',seg(R[2],R[3]));op('docH',p(t,R[3],R[3]+.4));
+    for(var k=0;k<4;k++){op('r'+(k+1),p(t,R[k],R[k]+.4));el('r'+(k+1)).className='row'+((t>=R[k]&&t<R[k+1])?' on':'');}
+    return;}
+  t-=A;
+  if(t<B){
+    head('Practical completion','Why it matters');op('hd',1);
+    op('k1',p(t,0.1,0.6));el('k1').style.transform='translateY('+(30*(1-p(t,0.1,0.6)))+'px)';
+    return;}
+  el('D').style.display='none';el('E').style.display='block';t-=B;
+  op('Elogo',p(t,0,.6));op('Etag',p(t,.4,1.0));
+};
+window.render(0);
+</script></body></html>

@@ -1,0 +1,23 @@
+{
+ "vo": "vo.wav",
+ "fonts": "/tmp/claude-0/s/410466953149/scratchpad/fonts",
+ "segments": [
+  {"src": "room_slow.mp4", "in": 0.0, "start": 0.0, "end": 8.6, "ai": true, "hook": "Pay before the defects are fixed\\Nand your leverage is gone."},
+  {"src": "diag.mp4", "in": 0.0, "start": 8.6, "end": 16.76},
+  {"src": "shower.mp4", "in": 1.0, "start": 16.76, "end": 20.6, "ai": true},
+  {"src": "diag.mp4", "in": 12.0, "start": 20.6, "end": 35.35}
+ ],
+ "tail": {"src": "diag.mp4", "in": 27.1, "dur": 3.0},
+ "captions": [
+  [0.04, 4.54, "Practical completion is when the builder says the house is finished and asks for the final payment."],
+  [4.98, 8.12, "Once you've paid, your leverage to get defects fixed drops away."],
+  [8.60, 10.92, "So before you pay, we walk the whole house."],
+  [11.22, 14.54, "We check the finishes: paint, plaster, tiling, joinery,"],
+  [14.82, 16.38, "and doors that open and close properly."],
+  [16.76, 20.30, "We check the wet areas, the falls to the waste, and the silicone around the shower."],
+  [20.74, 25.50, "Outside, we check the drainage, that the paving falls away from the house, and that the weep holes are clear."],
+  [25.88, 27.92, "You get a written defects list to hand the builder,"],
+  [28.14, 32.00, "and we check the paperwork your contract calls for under the Domestic Building Contracts Act."],
+  [32.40, 35.24, "Pay first, and you're asking for favours instead of fixes."]
+ ]
+}
